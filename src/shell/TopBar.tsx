@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Upload, Download, Save, FileText, Undo2, Redo2, Search, Type, Menu, Sun, Moon, Settings, MoreHorizontal } from 'lucide-react';
+import { Upload, Download, Save, FileText, Undo2, Redo2, Search, Type, Menu, Sun, Moon, Settings, MoreHorizontal, Printer } from 'lucide-react';
+import { printCurrentDocument } from '@/core/pdf/printDocument';
 import { useStore } from '@/stores';
 import { Button } from '@/ui/Button';
 import { Tooltip } from '@/ui/Tooltip';
@@ -116,6 +117,11 @@ export function TopBar({ onFind }: { onFind?: () => void } = {}) {
         <Tooltip label="Find (Cmd/Ctrl+F)">
           <Button size="icon" variant="ghost" onClick={() => onFind?.()}>
             <Search size={14} />
+          </Button>
+        </Tooltip>
+        <Tooltip label="Print (Cmd/Ctrl+P)">
+          <Button size="icon" variant="ghost" disabled={!doc} onClick={() => printCurrentDocument().catch((e) => toast(`Print failed: ${e?.message ?? e}`, 'error'))}>
+            <Printer size={14} />
           </Button>
         </Tooltip>
         <Tooltip label="Toggle theme">
