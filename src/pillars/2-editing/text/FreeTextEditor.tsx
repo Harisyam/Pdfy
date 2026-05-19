@@ -86,6 +86,9 @@ export function FreeTextEditor({ pageIndex, width, height, scale }: Props) {
         <textarea
           ref={inputRef}
           value={annot.text}
+          spellCheck
+          autoCorrect="on"
+          autoCapitalize="sentences"
           onChange={(e) => patch({ text: e.target.value })}
           onBlur={(e) => {
             const next = e.relatedTarget as HTMLElement | null;
