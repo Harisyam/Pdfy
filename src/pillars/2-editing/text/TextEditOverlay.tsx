@@ -51,6 +51,8 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       setEditing(null);
       return;
     }
+    // Record text edit so the export can do a true content-stream replacement.
+    useStore.getState().addTextEdit(pageIndex, r.text, newText);
     const now = Date.now();
     // Find all runs on the same visual line (within 0.4*height of this run's y), so a clicked word
     // covers the entire heading/line, not just one PDF text item.

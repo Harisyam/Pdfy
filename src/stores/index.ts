@@ -108,6 +108,10 @@ export interface OcrState {
   preprocessing: { deskew: boolean; binarize: boolean; denoise: boolean };
 }
 
+export interface TextEditState {
+  edits: Array<{ id: string; pageIndex: number; original: string; replacement: string; coverAnnotId?: string; freetextAnnotId?: string }>;
+}
+
 export interface HistoryStateSlice {
   canUndo: boolean;
   canRedo: boolean;
@@ -125,6 +129,7 @@ export interface RootState {
   forms: FormsState;
   security: SecurityState;
   ocr: OcrState;
+  textEdits: TextEditState;
   history: HistoryStateSlice;
 
   // Actions (mutators; effects orchestrated via /core)
@@ -175,6 +180,9 @@ export interface RootState {
   setOcrLanguage(lang: string): void;
 
   setHistoryFlags(flags: Partial<HistoryStateSlice>): void;
+
+  addTextEdit(pageIndex: number, original: string, replacement: string, coverAnnotId?: string, freetextAnnotId?: string): void;
+  clearTextEdits(): void;
 }
 
 const initialUi: UIState = {
@@ -216,6 +224,7 @@ const initialComments: CommentsState = { replies: {}, statuses: {} };
 const initialForms: FormsState = { fields: {}, values: {}, errors: {}, dependencyGraph: {} };
 const initialSecurity: SecurityState = { hasPassword: false, redactionMarkers: [], signatureRequests: [] };
 const initialOcr: OcrState = { jobs: {}, language: 'eng', preprocessing: { deskew: true, binarize: true, denoise: false } };
+const initialTextEdits: TextEditState = { edits: [] };
 const initialHistory: HistoryStateSlice = { canUndo: false, canRedo: false, lastLabel: null };
 
 export const useStore = create<RootState>()(
@@ -231,6 +240,7 @@ export const useStore = create<RootState>()(
       forms: initialForms,
       security: initialSecurity,
       ocr: initialOcr,
+      textEdits: initialTextEdits,
       history: initialHistory,
 
       openDocument(doc, name, size) {
@@ -536,6 +546,18 @@ export const useStore = create<RootState>()(
       setHistoryFlags(flags) {
         set((s) => {
           Object.assign(s.history, flags);
+        });
+      },
+
+      addTextEdit(pageIndex: number, original: string, replacement: string, coverAnnotId?: string, freetextAnnotId?: string) {
+        set((s) => {
+          s.textEdits.edits.push({ id: newId('txt'), pageIndex, original, replacement, coverAnnotId, freetextAnnotId });
+          if (s.doc) s.doc.dirty = true;
+        });
+      },
+      clearTextEdits() {
+        set((s) => {
+          s.textEdits.edits = [];
         });
       },
     }))
