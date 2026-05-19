@@ -95,6 +95,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
   }
 
   const moveStateRef = useRef<{ id: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
+  const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
 
   function onStageMouseDown(e: Konva.KonvaEventObject<MouseEvent>) {
     if (isSelectTool) {
@@ -102,8 +103,15 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       const hit = annotations.find((a) =>
         p.x >= a.rect.x && p.x <= a.rect.x + a.rect.width && p.y >= a.rect.y && p.y <= a.rect.y + a.rect.height
       );
-      setSelection(hit ? hit.id : null);
-      if (hit && !hit.locked) {
+      if (!hit) {
+        // Begin marquee selection in empty space
+        setMarquee({ x0: p.x, y0: p.y, x1: p.x, y1: p.y });
+        useStore.setState((s) => { s.selection.annotationIds = []; });
+        moveStateRef.current = null;
+        return;
+      }
+      setSelection(hit.id);
+      if (!hit.locked) {
         moveStateRef.current = { id: hit.id, startX: p.x, startY: p.y, origX: hit.rect.x, origY: hit.rect.y };
       } else {
         moveStateRef.current = null;
@@ -221,6 +229,11 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       });
       return;
     }
+    if (marquee && isSelectTool) {
+      const p = pxToPage(getStagePos(e));
+      setMarquee({ ...marquee, x1: p.x, y1: p.y });
+      return;
+    }
     if (!draft) return;
     const p = pxToPage(getStagePos(e));
     if (
@@ -242,6 +255,20 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
   function onStageMouseUp() {
     if (moveStateRef.current) {
       moveStateRef.current = null;
+      return;
+    }
+    if (marquee) {
+      const x = Math.min(marquee.x0, marquee.x1);
+      const y = Math.min(marquee.y0, marquee.y1);
+      const w = Math.abs(marquee.x1 - marquee.x0);
+      const h = Math.abs(marquee.y1 - marquee.y0);
+      if (w > 2 && h > 2) {
+        const picked = annotations
+          .filter((a) => a.rect.x < x + w && a.rect.x + a.rect.width > x && a.rect.y < y + h && a.rect.y + a.rect.height > y)
+          .map((a) => a.id);
+        useStore.setState((s) => { s.selection.annotationIds = picked; });
+      }
+      setMarquee(null);
       return;
     }
     if (!draft) return;
@@ -665,6 +692,18 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       <Layer listening={false}>
         {annotations.map(renderAnnot)}
         {renderDraft()}
+        {marquee && (
+          <KRect
+            x={Math.min(marquee.x0, marquee.x1) * scale}
+            y={Math.min(marquee.y0, marquee.y1) * scale}
+            width={Math.abs(marquee.x1 - marquee.x0) * scale}
+            height={Math.abs(marquee.y1 - marquee.y0) * scale}
+            stroke="#60a5fa"
+            strokeWidth={1}
+            dash={[4, 4]}
+            fill="rgba(96, 165, 250, 0.08)"
+          />
+        )}
       </Layer>
     </Stage>
   );
