@@ -7,6 +7,7 @@ import { AnnotationOverlay } from '@/pillars/3-annotation/overlay/AnnotationOver
 import { FormFieldsOverlay } from '@/pillars/4-forms/builder/FormFieldsOverlay';
 import { RedactionOverlay } from '@/pillars/6-security/redaction/RedactionOverlay';
 import { TextEditOverlay } from '@/pillars/2-editing/text/TextEditOverlay';
+import { FreeTextEditor } from '@/pillars/2-editing/text/FreeTextEditor';
 import { TransformHandles } from '@/pillars/2-editing/objects/TransformHandles';
 import { ImageEditOverlay } from '@/pillars/2-editing/objects/ImageEditOverlay';
 import { InsertImageOverlay } from '@/pillars/2-editing/objects/InsertImageOverlay';
@@ -217,6 +218,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                       <FormFieldsOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <RedactionOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <TextEditOverlay doc={doc} pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <FreeTextEditor pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <ImageEditOverlay doc={doc} pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <InsertImageOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <TransformHandles pageIndex={p.pageIndex} width={width} height={height} scale={scale} />

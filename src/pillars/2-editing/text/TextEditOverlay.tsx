@@ -52,7 +52,16 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       return;
     }
     const now = Date.now();
-    const padding = 2;
+    // Find all runs on the same visual line (within 0.4*height of this run's y), so a clicked word
+    // covers the entire heading/line, not just one PDF text item.
+    const allRuns = runs ?? [];
+    const sameLine = allRuns.filter((rr) => Math.abs(rr.y - r.y) < r.height * 0.6 && rr.fontSize >= r.fontSize * 0.8 && rr.fontSize <= r.fontSize * 1.2);
+    const xMin = sameLine.length ? Math.min(...sameLine.map((rr) => rr.x)) : r.x;
+    const xMax = sameLine.length ? Math.max(...sameLine.map((rr) => rr.x + rr.width)) : r.x + r.width;
+    // Generous side padding — PDF glyphs can have negative left side-bearings
+    const padX = Math.max(10, r.height * 0.3);
+    const padTop = r.height * 0.8;
+    const padBottom = r.height * 0.6;
     const cover: ShapeAnnot = {
       id: newId('a'),
       type: 'rect',
@@ -61,7 +70,12 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       modifiedAt: now,
       color: '#ffffff',
       opacity: 1,
-      rect: { x: r.x - padding, y: r.y - padding, width: r.width + padding * 2, height: r.height * 1.3 + padding * 2 },
+      rect: {
+        x: xMin - padX,
+        y: r.y - padTop,
+        width: (xMax - xMin) + padX * 2,
+        height: r.height + padTop + padBottom,
+      },
       strokeWidth: 0,
       fill: '#ffffff',
     };
@@ -92,9 +106,59 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     setEditing(null);
   }
 
-  function openEditor(run: TextRun, anchorEl: HTMLElement) {
+  async function sampleRunColor(run: TextRun): Promise<string> {
+    try {
+      const page = await doc.getPage(pageIndex);
+      const vp = page.getViewport({ scale: 1.5 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(vp.width);
+      canvas.height = Math.ceil(vp.height);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return '#000000';
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      // Convert run rect (top-left, page units) to canvas pixels
+      const k = 1.5;
+      const sx = Math.max(0, Math.floor(run.x * k));
+      const sy = Math.max(0, Math.floor(run.y * k));
+      const sw = Math.min(canvas.width - sx, Math.ceil(run.width * k));
+      const sh = Math.min(canvas.height - sy, Math.ceil(run.height * k * 1.4));
+      if (sw <= 0 || sh <= 0) return '#000000';
+      const img = ctx.getImageData(sx, sy, sw, sh).data;
+      // Collect non-white pixels; bucket by quantized color
+      const bucket = new Map<string, { r: number; g: number; b: number; n: number }>();
+      for (let i = 0; i < img.length; i += 4) {
+        const r = img[i]!;
+        const g = img[i + 1]!;
+        const b = img[i + 2]!;
+        const a = img[i + 3]!;
+        if (a < 128) continue;
+        // skip near-white
+        if (r > 235 && g > 235 && b > 235) continue;
+        const qk = `${Math.round(r / 16)}-${Math.round(g / 16)}-${Math.round(b / 16)}`;
+        const e = bucket.get(qk);
+        if (e) {
+          e.r += r; e.g += g; e.b += b; e.n += 1;
+        } else {
+          bucket.set(qk, { r, g, b, n: 1 });
+        }
+      }
+      if (!bucket.size) return '#000000';
+      // Pick the bucket with the most pixels
+      let best: { r: number; g: number; b: number; n: number } | null = null;
+      for (const v of bucket.values()) if (!best || v.n > best.n) best = v;
+      if (!best) return '#000000';
+      const hex = (n: number) => Math.round(n / best!.n).toString(16).padStart(2, '0');
+      return `#${hex(best.r)}${hex(best.g)}${hex(best.b)}`;
+    } catch {
+      return '#000000';
+    }
+  }
+
+  async function openEditor(run: TextRun, anchorEl: HTMLElement) {
     const rect = anchorEl.getBoundingClientRect();
-    const defaultStyle: TextStyle = {
+    const baseStyle: TextStyle = {
       fontFamily: resolveFontFromName(run.fontName).family,
       fontSize: Math.round(run.fontSize),
       bold: /bold/i.test(run.fontName),
@@ -104,8 +168,11 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       align: 'left',
       color: '#000000',
     };
-    setEditing({ run, value: run.text, style: defaultStyle, anchor: { x: rect.left, y: rect.top } });
+    // Set the editor immediately so the input opens; sample color async
+    setEditing({ run, value: run.text, style: baseStyle, anchor: { x: rect.left, y: rect.top } });
     requestAnimationFrame(() => inputRef.current?.focus());
+    const color = await sampleRunColor(run);
+    setEditing((cur) => (cur && cur.run === run ? { ...cur, style: { ...cur.style, color } } : cur));
   }
 
   if (tool !== 'edit-text' || !runs) return null;
