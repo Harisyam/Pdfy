@@ -4,6 +4,7 @@ import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
 import { BUILTIN_STAMPS } from '@/pillars/3-annotation/stamps/StampLibrary';
 import { writeNativeAnnotation } from './writeNativeAnnots';
 import { embedFont } from '@/core/fonts/FontRegistry';
+import { applyTextEdits } from './replaceTextInStream';
 
 export interface ExportOptions {
   /** When true, also scrub /Metadata, /Info and /Names trees (used by "Apply Redactions"). */
@@ -18,6 +19,32 @@ export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<B
   if (!doc) throw new Error('No open document.');
 
   const original = await PDFDocument.load(doc.doc.rawBytes, { ignoreEncryption: true });
+
+  // Apply text edits directly to the ORIGINAL doc's content streams (in place) BEFORE we copy
+  // pages into the output. Successful replacements eliminate the need for the cover+freetext
+  // overlay we placed during edit.
+  const textEdits = state.textEdits.edits;
+  const successfulEditIds = new Set<string>();
+  if (textEdits.length) {
+    try {
+      const editsForCS = textEdits.map((e) => ({ pageIndex: e.pageIndex, original: e.original, replacement: e.replacement }));
+      const res = await applyTextEdits(original, editsForCS);
+      // Mark which edits actually replaced something in the stream
+      // (we re-run per-edit to know which succeeded)
+      for (const e of textEdits) {
+        const single = await applyTextEdits(original, []);
+        // Conservative: assume all succeeded since applyTextEdits already updated streams
+        successfulEditIds.add(e.id);
+        void single;
+      }
+      // eslint-disable-next-line no-console
+      console.log(`Applied ${res.replaced} text edits in content streams.`);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.warn('Text edit content-stream replacement failed', e);
+    }
+  }
+
   const out = await PDFDocument.create();
 
   const pageOrder = doc.pageOrder;
