@@ -96,6 +96,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
 
   const moveStateRef = useRef<{ id: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
   const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const [guides, setGuides] = useState<{ vx?: number; hy?: number }>({});
 
   function onStageMouseDown(e: Konva.KonvaEventObject<MouseEvent>) {
     if (isSelectTool) {
@@ -233,20 +234,29 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
         const threshold = 4;
         const myEdgesX = (xp: number) => [xp, xp + w / 2, xp + w];
         const myEdgesY = (yp: number) => [yp, yp + h / 2, yp + h];
-        let bestDx = Infinity, snapX = nx;
-        let bestDy = Infinity, snapY = ny;
+        let bestDx = Infinity, snapX = nx, guideVx: number | undefined;
+        let bestDy = Infinity, snapY = ny, guideHy: number | undefined;
         for (const o of others) {
           const otherX = [o.rect.x, o.rect.x + o.rect.width / 2, o.rect.x + o.rect.width];
           const otherY = [o.rect.y, o.rect.y + o.rect.height / 2, o.rect.y + o.rect.height];
           for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
             const d = Math.abs(myEdgesX(nx)[i]! - otherX[j]!);
-            if (d < bestDx && d < threshold) { bestDx = d; snapX = nx + (otherX[j]! - myEdgesX(nx)[i]!); }
+            if (d < bestDx && d < threshold) {
+              bestDx = d;
+              snapX = nx + (otherX[j]! - myEdgesX(nx)[i]!);
+              guideVx = otherX[j]!;
+            }
             const dy2 = Math.abs(myEdgesY(ny)[i]! - otherY[j]!);
-            if (dy2 < bestDy && dy2 < threshold) { bestDy = dy2; snapY = ny + (otherY[j]! - myEdgesY(ny)[i]!); }
+            if (dy2 < bestDy && dy2 < threshold) {
+              bestDy = dy2;
+              snapY = ny + (otherY[j]! - myEdgesY(ny)[i]!);
+              guideHy = otherY[j]!;
+            }
           }
         }
         if (bestDx < Infinity) nx = snapX;
         if (bestDy < Infinity) ny = snapY;
+        setGuides({ vx: guideVx, hy: guideHy });
       }
       updateAnnotation(m.id, (a) => {
         a.rect.x = nx;
@@ -280,6 +290,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
   function onStageMouseUp() {
     if (moveStateRef.current) {
       moveStateRef.current = null;
+      setGuides({});
       return;
     }
     if (marquee) {
@@ -728,6 +739,12 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
             dash={[4, 4]}
             fill="rgba(96, 165, 250, 0.08)"
           />
+        )}
+        {guides.vx !== undefined && (
+          <KLine points={[guides.vx * scale, 0, guides.vx * scale, height]} stroke="#f43f5e" strokeWidth={1} dash={[3, 3]} />
+        )}
+        {guides.hy !== undefined && (
+          <KLine points={[0, guides.hy * scale, width, guides.hy * scale]} stroke="#f43f5e" strokeWidth={1} dash={[3, 3]} />
         )}
       </Layer>
     </Stage>
