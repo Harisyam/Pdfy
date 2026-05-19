@@ -3,7 +3,7 @@ import { Upload, Download, Save, FileText, Undo2, Redo2, Search, Type, Menu, Sun
 import { useStore } from '@/stores';
 import { Button } from '@/ui/Button';
 import { Tooltip } from '@/ui/Tooltip';
-import { openFileAndLoad } from '@/core/pdf/openDocument';
+import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
 import { PageNavigator } from '@/pillars/1-viewing/components/PageNavigator';
 import { ZoomControl } from '@/pillars/1-viewing/components/ZoomControl';
@@ -23,8 +23,9 @@ export function TopBar() {
   async function onOpen(file: File) {
     setBusy(true);
     try {
-      const doc = await openFileAndLoad(file);
+      const { doc, bytes } = await openFileAndLoad(file);
       openDocument(doc, file.name, file.size);
+      await finishDocumentHydration(bytes);
       toast(`Opened ${file.name}`, 'success');
     } catch (e: any) {
       // eslint-disable-next-line no-console

@@ -3,8 +3,15 @@ import { sha256Hex, DocumentStore } from '@/core/storage/DocumentStore';
 import { newId } from '@/lib/id';
 import { detectAcroForm } from '@/pillars/4-forms/detection/AcroFormParser';
 import { useStore } from '@/stores';
+import { rehydrateAnnotations } from './rehydrateAnnots';
 
-export async function openFileAndLoad(file: File, password?: string): Promise<PdfDocument> {
+/** Side-effecting bag passed back so callers can finish hydration AFTER they call openDocument(store action). */
+export interface LoadResult {
+  doc: PdfDocument;
+  bytes: Uint8Array;
+}
+
+export async function openFileAndLoad(file: File, password?: string): Promise<LoadResult> {
   const buf = await file.arrayBuffer();
   const hash = await sha256Hex(buf);
   const id = `doc_${hash.slice(0, 12)}_${newId('')}`;
@@ -30,14 +37,29 @@ export async function openFileAndLoad(file: File, password?: string): Promise<Pd
     /* storage best-effort */
   }
 
+  return { doc, bytes: new Uint8Array(buf) };
+}
+
+/** Run after the store's openDocument action has set state.doc. */
+export async function finishDocumentHydration(bytes: Uint8Array): Promise<void> {
   // Auto-detect AcroForm fields and hydrate forms slice
   try {
-    const fields = await detectAcroForm(new Uint8Array(buf));
+    const fields = await detectAcroForm(bytes);
     for (const f of fields) useStore.getState().upsertField(f);
   } catch (e) {
     // eslint-disable-next-line no-console
     console.warn('AcroForm detection failed', e);
   }
-
-  return doc;
+  try {
+    const perPage = await rehydrateAnnotations(bytes);
+    for (const [pageIdxStr, anns] of Object.entries(perPage)) {
+      for (const a of anns) {
+        a.pageIndex = parseInt(pageIdxStr, 10);
+        useStore.getState().addAnnotation(a);
+      }
+    }
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn('Annotation rehydration failed', e);
+  }
 }

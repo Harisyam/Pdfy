@@ -2,7 +2,7 @@ import { useRef, useState, useCallback } from 'react';
 import { Upload, FileText, Sparkles, ShieldCheck, ScanLine, Stamp, Edit3, ListChecks, Layers } from 'lucide-react';
 import { Button } from '@/ui/Button';
 import { useStore } from '@/stores';
-import { openFileAndLoad } from '@/core/pdf/openDocument';
+import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
 
 const FEATURES = [
   { icon: Edit3, label: 'Edit text & objects' },
@@ -24,8 +24,9 @@ export function HomeRoute() {
     async (file: File) => {
       setBusy(true);
       try {
-        const doc = await openFileAndLoad(file);
+        const { doc, bytes } = await openFileAndLoad(file);
         openDocument(doc, file.name, file.size);
+        await finishDocumentHydration(bytes);
         toast(`Opened ${file.name}`, 'success');
       } catch (e: any) {
         // eslint-disable-next-line no-console
