@@ -21,9 +21,9 @@ export function useKeyboardShortcuts() {
           const f = input.files?.[0];
           if (!f) return;
           try {
-            const { doc, bytes } = await openFileAndLoad(f);
+            const { doc, bytes, contentHash } = await openFileAndLoad(f);
             state.openDocument(doc, f.name, f.size);
-            await finishDocumentHydration(bytes);
+            await finishDocumentHydration(bytes, contentHash);
             state.toast(`Opened ${f.name}`, 'success');
           } catch (err: any) {
             state.toast(`Open failed: ${err?.message ?? err}`, 'error');
