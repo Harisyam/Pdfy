@@ -110,25 +110,33 @@ export function ToolRail() {
   const setActive = useStore((s) => s.setActiveTool);
 
   return (
-    <aside className="w-12 shrink-0 border-r border-ink-700 bg-ink-900 flex flex-col items-center py-2 gap-0.5 overflow-y-auto" data-testid="toolrail">
+    <aside
+      className="group/rail w-12 hover:w-44 transition-[width] duration-200 shrink-0 border-r border-ink-700 bg-ink-900/95 backdrop-blur flex flex-col py-2 overflow-y-auto overflow-x-hidden"
+      data-testid="toolrail"
+    >
       {TOOL_GROUPS.map((group, gi) => (
-        <div key={group.id} className="flex flex-col gap-0.5">
-          {gi > 0 && <div className="my-1 h-px w-6 bg-ink-700" />}
+        <div key={group.id} className="flex flex-col gap-0.5 px-1.5">
+          {gi > 0 && <div className="my-1 h-px bg-ink-700 mx-1" />}
+          <div className="px-2 py-1 text-[9px] uppercase tracking-wider text-ink-500 opacity-0 group-hover/rail:opacity-100 transition-opacity">
+            {group.label}
+          </div>
           {group.tools.map((t) => {
             const Icon = ICONS[t] ?? MousePointer2;
+            const isActive = active === t;
             return (
               <Tooltip key={t} label={LABELS[t]} side="right">
                 <button
                   onClick={() => setActive(t)}
                   className={cn(
-                    'w-9 h-9 grid place-items-center rounded transition-colors',
-                    active === t ? 'bg-accent-500/20 text-accent-300' : 'text-ink-300 hover:bg-ink-700'
+                    'flex items-center gap-2.5 px-2 py-1.5 rounded-md transition-colors text-left whitespace-nowrap',
+                    isActive ? 'bg-accent-500/20 text-accent-300 shadow-sm shadow-accent-500/20' : 'text-ink-300 hover:bg-ink-700/70'
                   )}
                   data-tool={t}
-                  aria-pressed={active === t}
+                  aria-pressed={isActive}
                   aria-label={LABELS[t]}
                 >
-                  <Icon size={16} />
+                  <Icon size={15} className="shrink-0" />
+                  <span className="text-[12px] opacity-0 group-hover/rail:opacity-100 transition-opacity">{LABELS[t]}</span>
                 </button>
               </Tooltip>
             );
