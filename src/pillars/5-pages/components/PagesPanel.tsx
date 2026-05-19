@@ -50,13 +50,12 @@ export function PagesPanel() {
           size="sm"
           variant="secondary"
           onClick={() => {
-            // Insert blank page
-            // We simply trigger reorder/insertion via store: append a blank slot by recreating order with a null-like marker is complex.
-            // For now: surface that this command will be wired with mupdf engine; v1 supports rotate/delete/reorder.
-            useStore.getState().toast('Insert blank page is available in the Pages dialog (coming next).', 'info');
+            const s = useStore.getState();
+            s.insertBlankPage(cur + 1);
+            s.toast(`Inserted blank page after page ${cur + 1}.`, 'success');
           }}
         >
-          <FilePlus2 size={12} /> Insert blank
+          <FilePlus2 size={12} /> Insert blank after current
         </Button>
         <Button
           size="sm"

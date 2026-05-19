@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
 import { Stage, Layer, Rect as KRect, Ellipse as KEllipse, Line as KLine, Group, Text as KText, Path as KPath } from 'react-konva';
 import Konva from 'konva';
 import { useStore, selectAnnotationsForPage } from '@/stores';
@@ -28,7 +28,7 @@ interface Props {
 type DraftKind =
   | { kind: 'sticky' }
   | { kind: 'freetext'; x: number; y: number }
-  | { kind: 'highlight' | 'underline' | 'strikeout' | 'squiggly' }
+  | { kind: 'highlight' | 'underline' | 'strikeout' | 'squiggly'; x0: number; y0: number; x1: number; y1: number }
   | { kind: 'rect' | 'ellipse'; x0: number; y0: number; x1: number; y1: number }
   | { kind: 'line' | 'arrow'; x0: number; y0: number; x1: number; y1: number }
   | { kind: 'ink'; strokes: { x: number; y: number }[][] }
@@ -94,6 +94,8 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
     setDraft(null);
   }
 
+  const moveStateRef = useRef<{ id: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
+
   function onStageMouseDown(e: Konva.KonvaEventObject<MouseEvent>) {
     if (isSelectTool) {
       const p = pxToPage(getStagePos(e));
@@ -101,6 +103,11 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
         p.x >= a.rect.x && p.x <= a.rect.x + a.rect.width && p.y >= a.rect.y && p.y <= a.rect.y + a.rect.height
       );
       setSelection(hit ? hit.id : null);
+      if (hit) {
+        moveStateRef.current = { id: hit.id, startX: p.x, startY: p.y, origX: hit.rect.x, origY: hit.rect.y };
+      } else {
+        moveStateRef.current = null;
+      }
       return;
     }
     if (!isAnnotateTool) return;
@@ -176,7 +183,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       case 'underline':
       case 'strikeout':
       case 'squiggly':
-        setDraft({ kind: activeTool });
+        setDraft({ kind: activeTool, x0: p.x, y0: p.y, x1: p.x, y1: p.y });
         break;
       case 'polygon':
       case 'polyline':
@@ -193,9 +200,30 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
   }
 
   function onStageMouseMove(e: Konva.KonvaEventObject<MouseEvent>) {
+    const m = moveStateRef.current;
+    if (m && isSelectTool) {
+      const p = pxToPage(getStagePos(e));
+      const dx = p.x - m.startX;
+      const dy = p.y - m.startY;
+      updateAnnotation(m.id, (a) => {
+        const orig = m;
+        a.rect.x = orig.origX + dx;
+        a.rect.y = orig.origY + dy;
+      });
+      return;
+    }
     if (!draft) return;
     const p = pxToPage(getStagePos(e));
-    if (draft.kind === 'rect' || draft.kind === 'ellipse' || draft.kind === 'line' || draft.kind === 'arrow') {
+    if (
+      draft.kind === 'rect' ||
+      draft.kind === 'ellipse' ||
+      draft.kind === 'line' ||
+      draft.kind === 'arrow' ||
+      draft.kind === 'highlight' ||
+      draft.kind === 'underline' ||
+      draft.kind === 'strikeout' ||
+      draft.kind === 'squiggly'
+    ) {
       setDraft({ ...draft, x1: p.x, y1: p.y });
     } else if (draft.kind === 'ink') {
       setDraft({ kind: 'ink', strokes: [[...(draft.strokes[0] ?? []), p]] });
@@ -203,6 +231,10 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
   }
 
   function onStageMouseUp() {
+    if (moveStateRef.current) {
+      moveStateRef.current = null;
+      return;
+    }
     if (!draft) return;
     const color = (toolOpts.color as string) ?? '#ffeb3b';
     const opacity = (toolOpts.opacity as number) ?? 1;
@@ -275,6 +307,31 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
         strokes: draft.strokes,
         strokeWidth,
       } satisfies InkAnnot);
+    } else if (
+      draft.kind === 'highlight' ||
+      draft.kind === 'underline' ||
+      draft.kind === 'strikeout' ||
+      draft.kind === 'squiggly'
+    ) {
+      const x = Math.min(draft.x0, draft.x1);
+      const y = Math.min(draft.y0, draft.y1);
+      const w = Math.abs(draft.x1 - draft.x0);
+      const h = Math.abs(draft.y1 - draft.y0);
+      if (w < 4 || h < 4) {
+        setDraft(null);
+        return;
+      }
+      commit({
+        id: newId('a'),
+        type: draft.kind,
+        pageIndex,
+        createdAt: now,
+        modifiedAt: now,
+        color,
+        opacity,
+        rect: { x, y, width: w, height: h },
+        quads: [{ x, y, width: w, height: h }],
+      } as any);
     } else if (draft.kind === 'polygon' || draft.kind === 'polyline') {
       // commit on double-click instead
       return;
@@ -451,6 +508,55 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
           </Group>
         );
       }
+      case 'measure-distance':
+      case 'measure-perimeter':
+      case 'measure-area': {
+        const pts = a.points.flatMap((p) => [p.x * scale, p.y * scale]);
+        return (
+          <Group key={a.id}>
+            <KLine
+              points={a.type === 'measure-area' ? pts : pts}
+              stroke={a.color}
+              strokeWidth={1.5}
+              closed={a.type === 'measure-area'}
+              fill={a.type === 'measure-area' ? `${a.color}33` : undefined}
+            />
+            <KText
+              text={`${a.value.toFixed(2)} ${a.unit}${a.type === 'measure-area' ? '²' : ''}`}
+              fontSize={11}
+              fontFamily="Inter"
+              fontStyle="bold"
+              fill={a.color}
+              x={a.points[0]!.x * scale + 6}
+              y={a.points[0]!.y * scale - 14}
+            />
+          </Group>
+        );
+      }
+      case 'callout': {
+        return (
+          <Group key={a.id} x={a.rect.x * scale} y={a.rect.y * scale}>
+            <KRect width={a.rect.width * scale} height={a.rect.height * scale} stroke={a.color} strokeWidth={1} fill="#ffffffaa" />
+            <KText text={(a as any).text ?? ''} fontSize={((a as any).fontSize ?? 12) * scale} fontFamily="Inter" fill="#111" padding={4} />
+          </Group>
+        );
+      }
+      case 'attachment':
+        return (
+          <KRect
+            key={a.id}
+            x={a.rect.x * scale}
+            y={a.rect.y * scale}
+            width={a.rect.width * scale}
+            height={a.rect.height * scale}
+            fill="#fef3c7"
+            stroke="#b45309"
+            strokeWidth={1}
+          />
+        );
+      case 'redact-mark':
+        // managed by RedactionOverlay; skip
+        return null;
       default:
         return null;
     }
@@ -460,6 +566,18 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
     if (!draft) return null;
     const color = (toolOpts.color as string) ?? '#ffeb3b';
     const strokeWidth = (toolOpts.strokeWidth as number) ?? 2;
+    if (draft.kind === 'highlight' || draft.kind === 'underline' || draft.kind === 'strikeout' || draft.kind === 'squiggly') {
+      return (
+        <KRect
+          x={Math.min(draft.x0, draft.x1) * scale}
+          y={Math.min(draft.y0, draft.y1) * scale}
+          width={Math.abs(draft.x1 - draft.x0) * scale}
+          height={Math.abs(draft.y1 - draft.y0) * scale}
+          fill={color}
+          opacity={draft.kind === 'highlight' ? 0.25 : 0.5}
+        />
+      );
+    }
     if (draft.kind === 'rect') {
       return (
         <KRect
@@ -499,6 +617,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       height={height}
       className="absolute inset-0"
       style={{ pointerEvents: isAnnotateTool || isSelectTool ? 'auto' : 'none', cursor: isAnnotateTool ? 'crosshair' : isSelectTool ? 'pointer' : 'default', zIndex: 3 }}
+      data-overlay="annotation"
       onMouseDown={onStageMouseDown}
       onMouseMove={onStageMouseMove}
       onMouseUp={onStageMouseUp}

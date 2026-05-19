@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@/stores';
 
 interface Props {
@@ -11,43 +11,61 @@ interface Props {
 export function RedactionOverlay({ pageIndex, width, height, scale }: Props) {
   const tool = useStore((s) => s.tool.active);
   const markers = useStore((s) => s.security.redactionMarkers.filter((m) => m.pageIndex === pageIndex));
-  const mark = useStore((s) => s.markRedaction);
   const unmark = useStore((s) => s.unmarkRedaction);
-  const [drag, setDrag] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const [dragPreview, setDragPreview] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const dragRef = useRef<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const elRef = useRef<HTMLDivElement>(null);
+  const scaleRef = useRef(scale);
+  scaleRef.current = scale;
 
-  const onMouseDown = (e: React.MouseEvent) => {
-    if (tool !== 'redact') return;
-    const target = e.currentTarget as HTMLDivElement;
-    const rect = target.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / scale;
-    const y = (e.clientY - rect.top) / scale;
-    setDrag({ x0: x, y0: y, x1: x, y1: y });
-  };
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (!drag) return;
-    const target = e.currentTarget as HTMLDivElement;
-    const rect = target.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / scale;
-    const y = (e.clientY - rect.top) / scale;
-    setDrag({ ...drag, x1: x, y1: y });
-  };
-  const onMouseUp = () => {
-    if (!drag) return;
-    const x = Math.min(drag.x0, drag.x1);
-    const y = Math.min(drag.y0, drag.y1);
-    const w = Math.abs(drag.x1 - drag.x0);
-    const h = Math.abs(drag.y1 - drag.y0);
-    if (w > 4 && h > 4) mark({ x, y, width: w, height: h }, pageIndex);
-    setDrag(null);
-  };
+  // Attach listeners once. Read `tool` and `scale` live from refs/store inside the handlers.
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) return;
+    const localXY = (e: MouseEvent) => {
+      const r = el.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / scaleRef.current, y: (e.clientY - r.top) / scaleRef.current };
+    };
+    const isRedact = () => useStore.getState().tool.active === 'redact';
+    const onDown = (e: MouseEvent) => {
+      if (!isRedact()) return;
+      const p = localXY(e);
+      dragRef.current = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+      setDragPreview(dragRef.current);
+    };
+    const onMove = (e: MouseEvent) => {
+      if (!dragRef.current) return;
+      const p = localXY(e);
+      dragRef.current = { ...dragRef.current, x1: p.x, y1: p.y };
+      setDragPreview(dragRef.current);
+    };
+    const onUp = () => {
+      const d = dragRef.current;
+      if (!d) return;
+      dragRef.current = null;
+      setDragPreview(null);
+      const x = Math.min(d.x0, d.x1);
+      const y = Math.min(d.y0, d.y1);
+      const w = Math.abs(d.x1 - d.x0);
+      const h = Math.abs(d.y1 - d.y0);
+      if (w > 4 && h > 4) useStore.getState().markRedaction({ x, y, width: w, height: h }, pageIndex);
+    };
+    el.addEventListener('mousedown', onDown);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    return () => {
+      el.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+  }, [pageIndex]);
 
   return (
     <div
+      ref={elRef}
       className="absolute inset-0"
       style={{ width, height, pointerEvents: tool === 'redact' ? 'auto' : 'none', cursor: tool === 'redact' ? 'crosshair' : 'default', zIndex: 4 }}
-      onMouseDown={onMouseDown}
-      onMouseMove={onMouseMove}
-      onMouseUp={onMouseUp}
+      data-overlay="redact"
     >
       {markers.map((m) => (
         <div
@@ -58,14 +76,14 @@ export function RedactionOverlay({ pageIndex, width, height, scale }: Props) {
           title="Double-click to remove"
         />
       ))}
-      {drag && (
+      {dragPreview && (
         <div
           className="absolute border-2 border-red-400 border-dashed bg-red-500/20 pointer-events-none"
           style={{
-            left: Math.min(drag.x0, drag.x1) * scale,
-            top: Math.min(drag.y0, drag.y1) * scale,
-            width: Math.abs(drag.x1 - drag.x0) * scale,
-            height: Math.abs(drag.y1 - drag.y0) * scale,
+            left: Math.min(dragPreview.x0, dragPreview.x1) * scale,
+            top: Math.min(dragPreview.y0, dragPreview.y1) * scale,
+            width: Math.abs(dragPreview.x1 - dragPreview.x0) * scale,
+            height: Math.abs(dragPreview.y1 - dragPreview.y0) * scale,
           }}
         />
       )}

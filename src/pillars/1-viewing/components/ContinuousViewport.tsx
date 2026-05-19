@@ -8,6 +8,8 @@ import { FormFieldsOverlay } from '@/pillars/4-forms/builder/FormFieldsOverlay';
 import { RedactionOverlay } from '@/pillars/6-security/redaction/RedactionOverlay';
 import { TextEditOverlay } from '@/pillars/2-editing/text/TextEditOverlay';
 import { TransformHandles } from '@/pillars/2-editing/objects/TransformHandles';
+import { CropOverlay } from '@/pillars/5-pages/components/CropOverlay';
+import { MeasureOverlay } from '@/pillars/8-production/measure/MeasureOverlay';
 import { cn } from '@/lib/cn';
 import type { PdfDocument } from '@/core/pdf/PdfDocument';
 
@@ -52,10 +54,13 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
     (async () => {
       const metas: PageMeta[] = [];
       for (const sourceIdx of pageOrder) {
+        if (sourceIdx < 0) {
+          metas.push({ pageIndex: sourceIdx, width: 612, height: 792, rotation: 0 });
+          continue;
+        }
         const size = await doc.pageSize(sourceIdx);
         const additionalRotation = pageRotations[sourceIdx] ?? 0;
         const totalRotation = ((size.rotation + additionalRotation) % 360) as 0 | 90 | 180 | 270;
-        // Apply rotation orthogonally to dimensions
         const rotated = totalRotation % 180 === 0;
         metas.push({
           pageIndex: sourceIdx,
@@ -141,13 +146,9 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
     if (!el || !layout[currentPage]) return;
     const target = layout[currentPage]!;
     if (mode === 'continuousH') {
-      if (target.left < el.scrollLeft || target.left + target.w > el.scrollLeft + el.clientWidth) {
-        el.scrollTo({ left: target.left - pageGap, behavior: 'smooth' });
-      }
+      el.scrollTo({ left: target.left - pageGap, behavior: 'instant' as ScrollBehavior });
     } else {
-      if (target.top < el.scrollTop || target.top + target.h > el.scrollTop + el.clientHeight - 8) {
-        el.scrollTo({ top: target.top - pageGap, behavior: 'smooth' });
-      }
+      el.scrollTo({ top: target.top - pageGap, behavior: 'instant' as ScrollBehavior });
     }
   }, [currentPage, layout, mode, pageGap]);
 
@@ -186,7 +187,11 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                 height: p.h,
               }}
             >
-              {inWindow ? (
+              {p.pageIndex < 0 ? (
+                <div className="w-full h-full bg-page shadow-page grid place-items-center text-ink-400 text-[12px]">
+                  Blank page
+                </div>
+              ) : inWindow ? (
                 <PageRenderer
                   doc={doc}
                   pageIndex={p.pageIndex}
@@ -203,6 +208,8 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                       <RedactionOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <TextEditOverlay doc={doc} pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <TransformHandles pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <CropOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <MeasureOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                     </>
                   )}
                 </PageRenderer>
