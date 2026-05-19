@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { TopBar } from '@/shell/TopBar';
 import { ToolRail } from '@/shell/ToolRail';
 import { LeftPanel } from '@/shell/LeftPanel';
@@ -9,28 +9,40 @@ import { TooltipProvider } from '@/ui/Tooltip';
 import { ToastStack } from '@/ui/Toast';
 import { useStore } from '@/stores';
 import { useKeyboardShortcuts } from '@/shell/useKeyboardShortcuts';
+import { FindBar } from '@/pillars/1-viewing/components/FindBar';
 
 export function App() {
   const theme = useStore((s) => s.ui.theme);
+  const [findOpen, setFindOpen] = useState(false);
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    const onKey = (e: KeyboardEvent) => {
+      const meta = e.ctrlKey || e.metaKey;
+      if (meta && (e.key === 'f' || e.key === 'F')) {
+        e.preventDefault();
+        setFindOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [theme]);
   useKeyboardShortcuts();
 
   return (
     <TooltipProvider>
-      <div className="h-full w-full flex flex-col bg-ink-950 text-ink-50" data-testid="app">
-        <TopBar />
+      <div className="h-full w-full flex flex-col bg-gradient-to-br from-ink-950 via-ink-900 to-ink-950 text-ink-50" data-testid="app">
+        <TopBar onFind={() => setFindOpen(true)} />
         <div className="flex-1 flex min-h-0">
           <ToolRail />
           <LeftPanel />
-          <main className="flex-1 flex flex-col min-w-0">
+          <main className="flex-1 flex flex-col min-w-0 relative">
             <EditorRoute />
           </main>
           <RightPanel />
         </div>
         <StatusBar />
         <ToastStack />
+        <FindBar open={findOpen} onClose={() => setFindOpen(false)} />
       </div>
     </TooltipProvider>
   );

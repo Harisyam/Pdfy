@@ -1,5 +1,6 @@
 import { MessageSquare, FileSignature, ScanLine, Type, Stamp, Sliders, FileSearch, Files, Wand2 } from 'lucide-react';
 import { useStore } from '@/stores';
+import { ResizablePanel } from '@/ui/ResizablePanel';
 import { CommentPanel } from '@/pillars/3-annotation/review/CommentPanel';
 import { PropertiesPanel } from '@/pillars/3-annotation/review/PropertiesPanel';
 import { SignaturePanel } from '@/pillars/6-security/signatures/SignaturePanel';
@@ -47,10 +48,13 @@ export function RightPanel() {
         })}
       </nav>
       {cur && (
-        <div className="w-72 flex flex-col">
-          <div className="px-3 py-2 text-[11px] uppercase tracking-wider text-ink-400 border-b border-ink-700">{cur.label}</div>
+        <ResizablePanel side="right" storageKey="right" defaultWidth={300} minWidth={240} maxWidth={560}>
+          <div className="px-3 py-2 text-[11px] uppercase tracking-wider text-ink-400 border-b border-ink-700 flex items-center justify-between">
+            <span>{cur.label}</span>
+            <span className="text-ink-600 text-[10px]">resize ⇔</span>
+          </div>
           <div className="flex-1 min-h-0 overflow-y-auto">{cur.render()}</div>
-        </div>
+        </ResizablePanel>
       )}
     </aside>
   );

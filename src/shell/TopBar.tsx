@@ -4,11 +4,12 @@ import { useStore } from '@/stores';
 import { Button } from '@/ui/Button';
 import { Tooltip } from '@/ui/Tooltip';
 import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
+import { undoAnnotation, redoAnnotation } from '@/core/history/AnnotationHistory';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
 import { PageNavigator } from '@/pillars/1-viewing/components/PageNavigator';
 import { ZoomControl } from '@/pillars/1-viewing/components/ZoomControl';
 
-export function TopBar() {
+export function TopBar({ onFind }: { onFind?: () => void } = {}) {
   const doc = useStore((s) => s.doc);
   const closeDocument = useStore((s) => s.closeDocument);
   const openDocument = useStore((s) => s.openDocument);
@@ -85,13 +86,13 @@ export function TopBar() {
           </Button>
         </Tooltip>
         <span className="h-5 w-px bg-ink-700 mx-1" />
-        <Tooltip label="Undo">
-          <Button size="icon" variant="ghost" disabled={!canUndo}>
+        <Tooltip label="Undo (Cmd/Ctrl+Z)">
+          <Button size="icon" variant="ghost" disabled={!canUndo} onClick={() => undoAnnotation()}>
             <Undo2 size={14} />
           </Button>
         </Tooltip>
-        <Tooltip label="Redo">
-          <Button size="icon" variant="ghost" disabled={!canRedo}>
+        <Tooltip label="Redo (Cmd/Ctrl+Shift+Z)">
+          <Button size="icon" variant="ghost" disabled={!canRedo} onClick={() => redoAnnotation()}>
             <Redo2 size={14} />
           </Button>
         </Tooltip>
@@ -113,7 +114,7 @@ export function TopBar() {
 
       <div className="flex items-center gap-1">
         <Tooltip label="Find (Cmd/Ctrl+F)">
-          <Button size="icon" variant="ghost">
+          <Button size="icon" variant="ghost" onClick={() => onFind?.()}>
             <Search size={14} />
           </Button>
         </Tooltip>

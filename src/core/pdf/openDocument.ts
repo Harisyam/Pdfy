@@ -5,6 +5,7 @@ import { detectAcroForm } from '@/pillars/4-forms/detection/AcroFormParser';
 import { useStore } from '@/stores';
 import { rehydrateAnnotations } from './rehydrateAnnots';
 import { startAnnotationAutosave, restoreAnnotationSnapshot, stopAnnotationAutosave } from '@/core/storage/AnnotationAutosave';
+import { startAnnotationHistory } from '@/core/history/AnnotationHistory';
 
 /** Side-effecting bag passed back so callers can finish hydration AFTER they call openDocument(store action). */
 export interface LoadResult {
@@ -73,6 +74,7 @@ export async function finishDocumentHydration(bytes: Uint8Array, contentHash: st
     // eslint-disable-next-line no-console
     console.warn('Snapshot restore failed', e);
   }
-  // Begin autosaving going forward
+  // Begin autosaving + history tracking going forward
   startAnnotationAutosave(contentHash);
+  startAnnotationHistory();
 }
