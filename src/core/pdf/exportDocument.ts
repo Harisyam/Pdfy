@@ -3,6 +3,7 @@ import { useStore } from '@/stores';
 import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
 import { BUILTIN_STAMPS } from '@/pillars/3-annotation/stamps/StampLibrary';
 import { writeNativeAnnotation } from './writeNativeAnnots';
+import { embedFont } from '@/core/fonts/FontRegistry';
 
 export interface ExportOptions {
   /** When true, also scrub /Metadata, /Info and /Names trees (used by "Apply Redactions"). */

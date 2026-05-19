@@ -1,6 +1,8 @@
 import { useStore } from '@/stores';
 import { Sliders, Target } from 'lucide-react';
 import type { AnyAnnotation } from '../types/annotation';
+import { ColorPalette } from '@/ui/ColorPalette';
+import { FontPicker } from '@/ui/FontPicker';
 
 export function PropertiesPanel() {
   const tool = useStore((s) => s.tool.active);
@@ -63,6 +65,9 @@ export function PropertiesPanel() {
         <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-10 h-7 bg-transparent rounded" />
         <input type="text" className="bg-ink-800 border border-ink-700 rounded px-2 py-1 flex-1 outline-none" value={color} onChange={(e) => setColor(e.target.value)} />
       </Row>
+      <div className="-mt-1">
+        <ColorPalette value={color} onChange={setColor} />
+      </div>
 
       <Row label="Opacity">
         <input type="range" min={0.05} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(parseFloat(e.target.value))} className="flex-1" />
@@ -74,6 +79,15 @@ export function PropertiesPanel() {
         <span className="w-10 text-right text-ink-300">{strokeWidth.toFixed(1)}</span>
       </Row>
 
+      <Row label="Font family">
+        <FontPicker
+          value={((selected as any)?.fontFamily as string | undefined) ?? ((opts.fontFamily as string) ?? 'Helvetica')}
+          onChange={(family) => {
+            if (live && selected) updateAnn(selected.id, (a: any) => { if ('fontFamily' in a) a.fontFamily = family; });
+            else setToolOption('fontFamily', family);
+          }}
+        />
+      </Row>
       <Row label="Font size">
         <input type="number" min={6} max={72} value={fontSize} onChange={(e) => setFont(parseFloat(e.target.value))} className="bg-ink-800 border border-ink-700 rounded px-2 py-1 w-20 outline-none" />
         <span className="text-ink-400">pt</span>
