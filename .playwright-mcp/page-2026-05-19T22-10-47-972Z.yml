@@ -1,0 +1,614 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: P
+      - generic [ref=e7]: Pdfy
+    - generic [ref=e8]:
+      - button "Open" [ref=e9] [cursor=pointer]:
+        - img [ref=e10]
+        - text: Open
+      - button "Save" [ref=e317] [cursor=pointer]:
+        - img [ref=e318]
+        - text: Save
+      - button [disabled]:
+        - img
+      - button [disabled]:
+        - img
+    - generic [ref=e322]:
+      - generic "cv.pdf" [ref=e323]:
+        - img [ref=e324]
+        - generic [ref=e327]: cv.pdf
+        - generic [ref=e809]: ●
+      - generic [ref=e328]:
+        - button "First page" [disabled] [ref=e329]:
+          - img [ref=e330]
+        - button "Previous page" [ref=e333] [cursor=pointer]:
+          - img [ref=e334]
+        - spinbutton [ref=e336]: "1"
+        - generic [ref=e337]: / 3
+        - button "Next page" [ref=e338] [cursor=pointer]:
+          - img [ref=e339]
+        - button "Last page" [ref=e341] [cursor=pointer]:
+          - img [ref=e342]
+      - generic [ref=e345]:
+        - button "Zoom out" [ref=e346] [cursor=pointer]:
+          - img [ref=e347]
+        - textbox [ref=e348]: 123%
+        - button "Zoom in" [ref=e349] [cursor=pointer]:
+          - img [ref=e350]
+        - button "Fit page" [ref=e352] [cursor=pointer]:
+          - img [ref=e353]
+        - button "Fit width" [ref=e358] [cursor=pointer]:
+          - img [ref=e359]
+        - combobox "View mode" [ref=e363]:
+          - option "Continuous" [selected]
+          - option "Horizontal"
+          - option "Single page"
+          - option "Two-up"
+          - option "Cover"
+    - generic [ref=e14]:
+      - button [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+      - button [ref=e26] [cursor=pointer]:
+        - img [ref=e27]
+  - generic [ref=e31]:
+    - complementary [ref=e32]:
+      - generic [ref=e33]:
+        - button "Select" [ref=e34] [cursor=pointer]:
+          - img [ref=e35]
+        - button "Pan" [ref=e37] [cursor=pointer]:
+          - img [ref=e38]
+        - button "Zoom" [ref=e43] [cursor=pointer]:
+          - img [ref=e44]
+      - generic [ref=e47]:
+        - button "Edit text" [pressed] [ref=e49] [cursor=pointer]:
+          - img [ref=e50]
+        - button "Edit objects" [ref=e52] [cursor=pointer]:
+          - img [ref=e53]
+      - generic [ref=e55]:
+        - button "Sticky note" [ref=e57] [cursor=pointer]:
+          - img [ref=e58]
+        - button "Text box" [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+        - button "Highlight" [ref=e64] [cursor=pointer]:
+          - img [ref=e65]
+        - button "Underline" [ref=e68] [cursor=pointer]:
+          - img [ref=e69]
+        - button "Strike through" [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+        - button "Squiggly" [ref=e75] [cursor=pointer]:
+          - img [ref=e76]
+        - button "Freehand" [ref=e80] [cursor=pointer]:
+          - img [ref=e81]
+        - button "Stamp" [ref=e83] [cursor=pointer]:
+          - img [ref=e84]
+      - generic [ref=e87]:
+        - button "Rectangle" [ref=e89] [cursor=pointer]:
+          - img [ref=e90]
+        - button "Ellipse" [ref=e92] [cursor=pointer]:
+          - img [ref=e93]
+        - button "Line" [ref=e95] [cursor=pointer]:
+          - img [ref=e96]
+        - button "Arrow" [ref=e97] [cursor=pointer]:
+          - img [ref=e98]
+        - button "Polygon" [ref=e100] [cursor=pointer]:
+          - img [ref=e101]
+        - button "Polyline" [ref=e105] [cursor=pointer]:
+          - img [ref=e106]
+      - generic [ref=e110]:
+        - button "Text field" [ref=e112] [cursor=pointer]:
+          - img [ref=e113]
+        - button "Checkbox" [ref=e115] [cursor=pointer]:
+          - img [ref=e116]
+        - button "Radio" [ref=e119] [cursor=pointer]:
+          - img [ref=e120]
+        - button "Dropdown" [ref=e123] [cursor=pointer]:
+          - img [ref=e124]
+        - button "List box" [ref=e125] [cursor=pointer]:
+          - img [ref=e126]
+        - button "Button" [ref=e129] [cursor=pointer]:
+          - img [ref=e130]
+        - button "Signature field" [ref=e136] [cursor=pointer]:
+          - img [ref=e137]
+      - generic [ref=e140]:
+        - button "Sign" [ref=e142] [cursor=pointer]:
+          - img [ref=e143]
+        - button "Redact" [ref=e146] [cursor=pointer]:
+          - img [ref=e147]
+      - button "Crop pages" [ref=e154] [cursor=pointer]:
+        - img [ref=e155]
+      - generic [ref=e158]:
+        - button "Measure distance" [ref=e160] [cursor=pointer]:
+          - img [ref=e161]
+        - button "Measure perimeter" [ref=e167] [cursor=pointer]:
+          - img [ref=e168]
+        - button "Measure area" [ref=e174] [cursor=pointer]:
+          - img [ref=e175]
+    - complementary [ref=e181]:
+      - navigation [ref=e182]:
+        - button "Pages" [ref=e183] [cursor=pointer]:
+          - img [ref=e184]
+        - button "Bookmarks" [ref=e188] [cursor=pointer]:
+          - img [ref=e189]
+        - button "Attachments" [ref=e191] [cursor=pointer]:
+          - img [ref=e192]
+        - button "Layers" [ref=e194] [cursor=pointer]:
+          - img [ref=e195]
+      - generic [ref=e199]:
+        - generic [ref=e200]: Pages
+        - generic [ref=e364]:
+          - generic [ref=e365]:
+            - button "page 1 1" [ref=e366]:
+              - img "page 1" [ref=e368]
+              - generic [ref=e369]:
+                - generic [ref=e370]: "1"
+                - generic [ref=e371]:
+                  - button "Rotate left" [ref=e372] [cursor=pointer]:
+                    - img [ref=e373]
+                  - button "Rotate right" [ref=e376] [cursor=pointer]:
+                    - img [ref=e377]
+                  - button "Delete" [ref=e380] [cursor=pointer]:
+                    - img [ref=e381]
+            - button "page 2 2" [ref=e384]:
+              - img "page 2" [ref=e386]
+              - generic [ref=e387]:
+                - generic [ref=e388]: "2"
+                - generic [ref=e389]:
+                  - button "Rotate left" [ref=e390] [cursor=pointer]:
+                    - img [ref=e391]
+                  - button "Rotate right" [ref=e394] [cursor=pointer]:
+                    - img [ref=e395]
+                  - button "Delete" [ref=e398] [cursor=pointer]:
+                    - img [ref=e399]
+            - button "page 3 3" [ref=e402]:
+              - img "page 3" [ref=e404]
+              - generic [ref=e405]:
+                - generic [ref=e406]: "3"
+                - generic [ref=e407]:
+                  - button "Rotate left" [ref=e408] [cursor=pointer]:
+                    - img [ref=e409]
+                  - button "Rotate right" [ref=e412] [cursor=pointer]:
+                    - img [ref=e413]
+                  - button "Delete" [ref=e416] [cursor=pointer]:
+                    - img [ref=e417]
+          - status [ref=e420]
+    - main [ref=e202]:
+      - generic [ref=e422]:
+        - generic [ref=e424]:
+          - generic [ref=e426]: "Bengaluru,India,560037 +91-8197766077 harisyamm@hotmail.com Young and professionally qualified Software Engineer, with 10+ years of work experience in the Development, Analysis, Design and Maintenance of applications in .Net, .Net Core, Azure and Java. Willing to work in a reputed organization where I can utilize my technical skills to the maximum benefit of the organization and myself. SCHOLASTIC Bachelor of Technology : Computer Science & Engineering Mahatma Gandhi University - Kottayam, Kerala, India, 2012 HARISYAM MURUKAN CERTIFICATIONS Microsoft Certified Azure Developer Associate CORE QUALIFICATIONS Azure Consultant • .Net Consultant • SQL Server • Software Development • Software Maintenance and Production Support • DevOps Engineer • Project Management • Team Lead • Software Architect • Problem-solving • Communication skills • PROFILE SNAPSHOT Having 10 years of experience in all phases of Software Development including Analysis, Design, Study, Programming, Testing, Implementation and Maintenance. • Design, development and deployment of cloud solutions implementing complex business requirements using Azure Functions, Azure Databricks, Azure Service Bus, Azure Event Hubs, Azure Application Insights, Azure App Config, Azure Key Vault , Azure Kubernetes Service(AKS), Azure Container Registry, Docker Containerisation etc . 10 years of experience in Microsoft .NET framework developing Web / Client – Server applications using C#, ASP.NET MVC, .Net Core, Web API, LINQ, ENTITY FRAMEWORK, Java, Spring Boot etc. • Implementation of Continuous Integration and Continuous Delivery(CI/CD) using Azure DevOps using YAML multistage pipelines, PowerShell and Bash scripts . • Development of infrastructure using Terraform and ARM templates. • Worked extensively with JavaScript, jQuery, Web API, Microservices, Java Spring Boot, RabbitMQ and Functional programming • Good experience in writing back-end business logic using Stored Procedures and Functions in SQL Server . • CAREER CONTOUR Consultant Microsoft - Bangalore 06/2020 - Current Senior Software Engineer Danske IT - Bangalore 04/2019 - 06/2020 Senior Software Engineer IHS MARKIT - Bangalore 09/2016 - 03/2019"
+          - generic [ref=e452]:
+            - button "Bengaluru,India,560037" [ref=e1157] [cursor=pointer]
+            - button "+91-8197766077" [ref=e1158] [cursor=pointer]
+            - button "harisyamm@hotmail.com" [ref=e1159] [cursor=pointer]
+            - button "Young and professionally qualified" [ref=e1160] [cursor=pointer]
+            - button "Software Engineer, with 10+ years" [ref=e1161] [cursor=pointer]
+            - button "of work experience in the" [ref=e1162] [cursor=pointer]
+            - button "Development, Analysis, Design" [ref=e1163] [cursor=pointer]
+            - button "and Maintenance of applications" [ref=e1164] [cursor=pointer]
+            - button "in .Net, .Net Core, Azure and Java." [ref=e1165] [cursor=pointer]
+            - button "Willing to work in a reputed" [ref=e1166] [cursor=pointer]
+            - button "organization where I can utilize my" [ref=e1167] [cursor=pointer]
+            - button "technical skills to the maximum" [ref=e1168] [cursor=pointer]
+            - button "benefit of the organization and" [ref=e1169] [cursor=pointer]
+            - button "myself." [ref=e1170] [cursor=pointer]
+            - button "SCHOLASTIC" [ref=e1171] [cursor=pointer]
+            - button "Bachelor of Technology" [ref=e1172] [cursor=pointer]
+            - button ":" [ref=e1173] [cursor=pointer]
+            - button "Computer Science & Engineering" [ref=e1174] [cursor=pointer]
+            - button "Mahatma Gandhi University" [ref=e1175] [cursor=pointer]
+            - button [ref=e472] [cursor=pointer]
+            - button "-" [ref=e1176] [cursor=pointer]
+            - button "Kottayam, Kerala, India, 2012" [ref=e1177] [cursor=pointer]
+            - button "HARISYAM MURUKAN" [ref=e1178] [cursor=pointer]
+            - button "CERTIFICATIONS" [ref=e1179] [cursor=pointer]
+            - button "Microsoft Certified Azure Developer Associate" [ref=e1180] [cursor=pointer]
+            - button "CORE QUALIFICATIONS" [ref=e1181] [cursor=pointer]
+            - button "Azure Consultant" [ref=e1182] [cursor=pointer]
+            - button "•" [ref=e1183] [cursor=pointer]
+            - button ".Net Consultant" [ref=e1184] [cursor=pointer]
+            - button "•" [ref=e1185] [cursor=pointer]
+            - button "SQL Server" [ref=e1186] [cursor=pointer]
+            - button "•" [ref=e1187] [cursor=pointer]
+            - button "Software Development" [ref=e1188] [cursor=pointer]
+            - button "•" [ref=e1189] [cursor=pointer]
+            - button "Software Maintenance and Production Support" [ref=e1190] [cursor=pointer]
+            - button "•" [ref=e1191] [cursor=pointer]
+            - button "DevOps Engineer" [ref=e1192] [cursor=pointer]
+            - button "•" [ref=e1193] [cursor=pointer]
+            - button "Project Management" [ref=e1194] [cursor=pointer]
+            - button "•" [ref=e1195] [cursor=pointer]
+            - button "Team Lead" [ref=e1196] [cursor=pointer]
+            - button "•" [ref=e1197] [cursor=pointer]
+            - button "Software Architect" [ref=e1198] [cursor=pointer]
+            - button "•" [ref=e1199] [cursor=pointer]
+            - button "Problem-solving" [ref=e1200] [cursor=pointer]
+            - button "•" [ref=e1201] [cursor=pointer]
+            - button "Communication skills" [ref=e1202] [cursor=pointer]
+            - button "•" [ref=e1203] [cursor=pointer]
+            - button "PROFILE SNAPSHOT" [ref=e1204] [cursor=pointer]
+            - button "Having 10 years of experience in all phases of Software" [ref=e1205] [cursor=pointer]
+            - button "Development including" [ref=e1206] [cursor=pointer]
+            - button [ref=e504] [cursor=pointer]
+            - button "Analysis, Design, Study," [ref=e1207] [cursor=pointer]
+            - button "Programming, Testing, Implementation and Maintenance." [ref=e1208] [cursor=pointer]
+            - button "•" [ref=e1209] [cursor=pointer]
+            - button "Design, development and deployment of cloud solutions" [ref=e1210] [cursor=pointer]
+            - button "implementing complex business requirements using" [ref=e1211] [cursor=pointer]
+            - button [ref=e510] [cursor=pointer]
+            - button "Azure" [ref=e1212] [cursor=pointer]
+            - button "Functions, Azure Databricks, Azure Service Bus, Azure Event" [ref=e1213] [cursor=pointer]
+            - button "Hubs, Azure Application Insights, Azure App Config, Azure" [ref=e1214] [cursor=pointer]
+            - button "Key Vault" [ref=e1215] [cursor=pointer]
+            - button "," [ref=e1216] [cursor=pointer]
+            - button [ref=e516] [cursor=pointer]
+            - button "Azure Kubernetes Service(AKS), Azure Container" [ref=e1217] [cursor=pointer]
+            - button "Registry, Docker Containerisation etc" [ref=e1218] [cursor=pointer]
+            - button "." [ref=e1219] [cursor=pointer]
+            - button "10 years of experience in" [ref=e1220] [cursor=pointer]
+            - button [ref=e521] [cursor=pointer]
+            - button "Microsoft .NET framework" [ref=e1221] [cursor=pointer]
+            - button "developing Web / Client – Server applications using" [ref=e1222] [cursor=pointer]
+            - button [ref=e524] [cursor=pointer]
+            - button "C#," [ref=e1223] [cursor=pointer]
+            - button "ASP.NET MVC, .Net Core, Web API, LINQ, ENTITY" [ref=e1224] [cursor=pointer]
+            - button "FRAMEWORK, Java, Spring Boot etc." [ref=e1225] [cursor=pointer]
+            - button "•" [ref=e1226] [cursor=pointer]
+            - button "Implementation of" [ref=e1227] [cursor=pointer]
+            - button [ref=e530] [cursor=pointer]
+            - button "Continuous Integration and Continuous" [ref=e1228] [cursor=pointer]
+            - button "Delivery(CI/CD)" [ref=e1229] [cursor=pointer]
+            - button [ref=e533] [cursor=pointer]
+            - button "using" [ref=e1230] [cursor=pointer]
+            - button [ref=e535] [cursor=pointer]
+            - button "Azure DevOps" [ref=e1231] [cursor=pointer]
+            - button [ref=e537] [cursor=pointer]
+            - button "using" [ref=e1232] [cursor=pointer]
+            - button [ref=e539] [cursor=pointer]
+            - button "YAML" [ref=e1233] [cursor=pointer]
+            - button [ref=e541] [cursor=pointer]
+            - button "multistage" [ref=e1234] [cursor=pointer]
+            - button "pipelines," [ref=e1235] [cursor=pointer]
+            - button [ref=e544] [cursor=pointer]
+            - button "PowerShell and Bash scripts" [ref=e1236] [cursor=pointer]
+            - button "." [ref=e1237] [cursor=pointer]
+            - button "•" [ref=e1238] [cursor=pointer]
+            - button "Development of infrastructure using" [ref=e1239] [cursor=pointer]
+            - button [ref=e549] [cursor=pointer]
+            - button "Terraform" [ref=e1240] [cursor=pointer]
+            - button [ref=e551] [cursor=pointer]
+            - button "and ARM" [ref=e1241] [cursor=pointer]
+            - button "templates." [ref=e1242] [cursor=pointer]
+            - button "•" [ref=e1243] [cursor=pointer]
+            - button "Worked extensively" [ref=e1244] [cursor=pointer]
+            - button [ref=e556] [cursor=pointer]
+            - button "with JavaScript, jQuery, Web API," [ref=e1245] [cursor=pointer]
+            - button "Microservices, Java Spring Boot, RabbitMQ" [ref=e1246] [cursor=pointer]
+            - button [ref=e559] [cursor=pointer]
+            - button "and" [ref=e1247] [cursor=pointer]
+            - button [ref=e561] [cursor=pointer]
+            - button "Functional" [ref=e1248] [cursor=pointer]
+            - button "programming" [ref=e1249] [cursor=pointer]
+            - button "•" [ref=e1250] [cursor=pointer]
+            - button "Good experience in writing back-end business logic using" [ref=e1251] [cursor=pointer]
+            - button "Stored Procedures and Functions in" [ref=e1252] [cursor=pointer]
+            - button [ref=e567] [cursor=pointer]
+            - button "SQL Server" [ref=e1253] [cursor=pointer]
+            - button "." [ref=e1254] [cursor=pointer]
+            - button "•" [ref=e1255] [cursor=pointer]
+            - button "CAREER CONTOUR" [ref=e1256] [cursor=pointer]
+            - button "Consultant" [ref=e1257] [cursor=pointer]
+            - button [ref=e573] [cursor=pointer]
+            - button "Microsoft - Bangalore" [ref=e1258] [cursor=pointer]
+            - button "06/2020 - Current" [ref=e1259] [cursor=pointer]
+            - button "Senior Software Engineer" [ref=e1260] [cursor=pointer]
+            - button [ref=e577] [cursor=pointer]
+            - button "Danske IT - Bangalore" [ref=e1261] [cursor=pointer]
+            - button "04/2019 - 06/2020" [ref=e1262] [cursor=pointer]
+            - button "Senior Software Engineer" [ref=e1263] [cursor=pointer]
+            - button [ref=e581] [cursor=pointer]
+            - button "IHS MARKIT - Bangalore" [ref=e1264] [cursor=pointer]
+            - button "09/2016 - 03/2019" [ref=e1265] [cursor=pointer]
+        - generic [ref=e430]:
+          - generic [ref=e432]: "Senior Software Engineer Mindtree Ltd - Bangalore 03/2015 - 03/2016 Software Engineer Zerone-Consulting Pvt Ltd - Cochin 09/2012 - 03/2015 PROJECT CONTRIBUTIONS Name: FedEx Client: FedEx Description: Transportation, e-commerce and Delivery services. Consume the stream data, transform the data. Generate reports, track shipments and shipment delivery prediction Environment: Azure Function Apps, Azure Databricks, Azure Kubernetes Services, Cosmos DB, Redis Cache, Java, Spring boot, Azure DevOps Roles & Responsibilities: Team Lead, Individual contributor Leading a team of 10 consultants. Performance analysis and customer experience improvement. Leading a technical team of consultants for IaaS, SaaS, PaaS platforms. Architecting Microsoft Azure solutions across multiple technologies. Design, development and deployment of different microservices. Find solutions for complex requirements by doing Spike activities. Design discussions with architects and team leads. Mentoring junior members in the team. Duration: 2 Years ************************************************************ Name: Bookkeeping & Accounting Client: Danske Bank Description: Bookkeeping and accounting system for the Danske bank trades. Environment: SQL SERVER 2016, Web API, RabbitMQ Micro services, Entity framework Roles & Responsibilities: Development Lead, Individual contributor Leading a team of 5 developers. Performance analysis and customer experience improvement. Design development and deployment of multiple microservices. Mentoring junior members in the team. Duration: 10 Months ************************************************************ Name: EDMW Client: Various Banking and Insurance companies Description: It's an Enterprise Data Management and Warehouse system. Analyze the unstructured data, Enrich and automate it to various Databases. Generate meaningful transaction and position inquiries with the enriched data Environment: SQL SERVER 2008, ASP.Net MVC4, Web API, jQuery, Ajax, Micro Services, Entity framework Roles & Responsibilities: Senior Product Engineer, Module Lead Design development and deployment of various microservices, Customer support Duration: 2 Years 7 Months *********************************************************************** * Name: Online Account Origination(OAO) Client: Synovus Description: Online Account Origination is a website for Credit Card Application. User can apply for Credit Cards of Synovus Bank through online. Environment: ASP.Net MVC4, SQL SERVER 2008 R2 , jQuery, Ajax, Web services, Entity framework Role: Senior Developer. Development of application from the scratch."
+          - generic [ref=e584]:
+            - button "Senior Software Engineer" [ref=e1266] [cursor=pointer]
+            - button [ref=e586] [cursor=pointer]
+            - button "Mindtree Ltd - Bangalore" [ref=e1267] [cursor=pointer]
+            - button "03/2015 - 03/2016" [ref=e1268] [cursor=pointer]
+            - button "Software Engineer" [ref=e1269] [cursor=pointer]
+            - button [ref=e590] [cursor=pointer]
+            - button "Zerone-Consulting Pvt Ltd - Cochin" [ref=e1270] [cursor=pointer]
+            - button "09/2012 - 03/2015" [ref=e1271] [cursor=pointer]
+            - button "PROJECT CONTRIBUTIONS" [ref=e1272] [cursor=pointer]
+            - button "Name:" [ref=e1273] [cursor=pointer]
+            - button [ref=e595] [cursor=pointer]
+            - button "FedEx" [ref=e1274] [cursor=pointer]
+            - button "Client:" [ref=e1275] [cursor=pointer]
+            - button [ref=e598] [cursor=pointer]
+            - button "FedEx" [ref=e1276] [cursor=pointer]
+            - button "Description:" [ref=e1277] [cursor=pointer]
+            - button "Transportation, e-commerce and Delivery services." [ref=e1278] [cursor=pointer]
+            - button "Consume the stream data, transform the data. Generate" [ref=e1279] [cursor=pointer]
+            - button "reports, track shipments and shipment delivery prediction" [ref=e1280] [cursor=pointer]
+            - button "Environment:" [ref=e1281] [cursor=pointer]
+            - button [ref=e605] [cursor=pointer]
+            - button "Azure Function Apps, Azure Databricks, Azure" [ref=e1282] [cursor=pointer]
+            - button "Kubernetes Services, Cosmos DB, Redis Cache, Java, Spring" [ref=e1283] [cursor=pointer]
+            - button "boot, Azure DevOps" [ref=e1284] [cursor=pointer]
+            - button "Roles & Responsibilities:" [ref=e1285] [cursor=pointer]
+            - button "Team Lead, Individual contributor" [ref=e1286] [cursor=pointer]
+            - button "Leading a team of 10 consultants." [ref=e1287] [cursor=pointer]
+            - button "Performance analysis and customer experience improvement." [ref=e1288] [cursor=pointer]
+            - button "Leading a technical team of consultants for IaaS, SaaS, PaaS" [ref=e1289] [cursor=pointer]
+            - button "platforms." [ref=e1290] [cursor=pointer]
+            - button "Architecting Microsoft Azure solutions across multiple" [ref=e1291] [cursor=pointer]
+            - button "technologies. Design, development and deployment of" [ref=e1292] [cursor=pointer]
+            - button "different microservices. Find solutions for complex" [ref=e1293] [cursor=pointer]
+            - button "requirements by doing Spike activities. Design discussions with" [ref=e1294] [cursor=pointer]
+            - button "architects and team leads." [ref=e1295] [cursor=pointer]
+            - button "Mentoring junior members in the team." [ref=e1296] [cursor=pointer]
+            - button "Duration:" [ref=e1297] [cursor=pointer]
+            - button [ref=e622] [cursor=pointer]
+            - button "2 Years" [ref=e1298] [cursor=pointer]
+            - button "************************************************************" [ref=e1299] [cursor=pointer]
+            - button "Name:" [ref=e1300] [cursor=pointer]
+            - button [ref=e626] [cursor=pointer]
+            - button "Bookkeeping & Accounting" [ref=e1301] [cursor=pointer]
+            - button "Client:" [ref=e1302] [cursor=pointer]
+            - button [ref=e629] [cursor=pointer]
+            - button "Danske Bank" [ref=e1303] [cursor=pointer]
+            - button "Description:" [ref=e1304] [cursor=pointer]
+            - button [ref=e632] [cursor=pointer]
+            - button "Bookkeeping and accounting system for the" [ref=e1305] [cursor=pointer]
+            - button "Danske bank trades." [ref=e1306] [cursor=pointer]
+            - button "Environment:" [ref=e1307] [cursor=pointer]
+            - button [ref=e636] [cursor=pointer]
+            - button "SQL SERVER 2016, Web API, RabbitMQ Micro" [ref=e1308] [cursor=pointer]
+            - button "services, Entity framework" [ref=e1309] [cursor=pointer]
+            - button "Roles & Responsibilities:" [ref=e1310] [cursor=pointer]
+            - button [ref=e640] [cursor=pointer]
+            - button "Development Lead, Individual" [ref=e1311] [cursor=pointer]
+            - button "contributor" [ref=e1312] [cursor=pointer]
+            - button "Leading a team of 5 developers." [ref=e1313] [cursor=pointer]
+            - button "Performance analysis and customer experience improvement." [ref=e1314] [cursor=pointer]
+            - button "Design development and deployment of multiple" [ref=e1315] [cursor=pointer]
+            - button "microservices. Mentoring junior members in the team." [ref=e1316] [cursor=pointer]
+            - button "Duration:" [ref=e1317] [cursor=pointer]
+            - button [ref=e648] [cursor=pointer]
+            - button "10 Months" [ref=e1318] [cursor=pointer]
+            - button "************************************************************" [ref=e1319] [cursor=pointer]
+            - button "Name:" [ref=e1320] [cursor=pointer]
+            - button [ref=e652] [cursor=pointer]
+            - button "EDMW" [ref=e1321] [cursor=pointer]
+            - button "Client:" [ref=e1322] [cursor=pointer]
+            - button [ref=e655] [cursor=pointer]
+            - button "Various Banking and Insurance companies" [ref=e1323] [cursor=pointer]
+            - button "Description:" [ref=e1324] [cursor=pointer]
+            - button [ref=e658] [cursor=pointer]
+            - button "It's an Enterprise Data Management and" [ref=e1325] [cursor=pointer]
+            - button "Warehouse system. Analyze the unstructured data, Enrich and" [ref=e1326] [cursor=pointer]
+            - button "automate it to various Databases. Generate meaningful" [ref=e1327] [cursor=pointer]
+            - button "transaction and position inquiries with the enriched data" [ref=e1328] [cursor=pointer]
+            - button "Environment:" [ref=e1329] [cursor=pointer]
+            - button [ref=e664] [cursor=pointer]
+            - button "SQL SERVER 2008, ASP.Net MVC4, Web API," [ref=e1330] [cursor=pointer]
+            - button "jQuery, Ajax, Micro Services, Entity framework" [ref=e1331] [cursor=pointer]
+            - button "Roles & Responsibilities:" [ref=e1332] [cursor=pointer]
+            - button [ref=e668] [cursor=pointer]
+            - button "Senior Product Engineer, Module Lead" [ref=e1333] [cursor=pointer]
+            - button "Design development and deployment of various" [ref=e1334] [cursor=pointer]
+            - button "microservices, Customer support" [ref=e1335] [cursor=pointer]
+            - button "Duration:" [ref=e1336] [cursor=pointer]
+            - button [ref=e673] [cursor=pointer]
+            - button "2 Years 7 Months" [ref=e1337] [cursor=pointer]
+            - button "***********************************************************************" [ref=e1338] [cursor=pointer]
+            - button "*" [ref=e1339] [cursor=pointer]
+            - button "Name:" [ref=e1340] [cursor=pointer]
+            - button [ref=e678] [cursor=pointer]
+            - button "Online Account Origination(OAO)" [ref=e1341] [cursor=pointer]
+            - button "Client:" [ref=e1342] [cursor=pointer]
+            - button [ref=e681] [cursor=pointer]
+            - button "Synovus" [ref=e1343] [cursor=pointer]
+            - button "Description:" [ref=e1344] [cursor=pointer]
+            - button [ref=e684] [cursor=pointer]
+            - button "Online Account Origination is a website for Credit" [ref=e1345] [cursor=pointer]
+            - button "Card Application. User can apply for Credit Cards of Synovus" [ref=e1346] [cursor=pointer]
+            - button "Bank through online." [ref=e1347] [cursor=pointer]
+            - button "Environment:" [ref=e1348] [cursor=pointer]
+            - button [ref=e689] [cursor=pointer]
+            - button "ASP.Net MVC4, SQL SERVER 2008 R2 , jQuery," [ref=e1349] [cursor=pointer]
+            - button "Ajax, Web services, Entity framework" [ref=e1350] [cursor=pointer]
+            - button "Role:" [ref=e1351] [cursor=pointer]
+            - button [ref=e693] [cursor=pointer]
+            - button "Senior Developer." [ref=e1352] [cursor=pointer]
+            - button "Development of application from the scratch." [ref=e1353] [cursor=pointer]
+        - generic [ref=e436]:
+          - generic [ref=e438]: "Duration: 8 months ************************************************************ Name: Synovus Matrix Client: Synovus Description: Synovus Matrix is a loan application for the Synovus users. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, Entity framework Role: Senior Developer Duration: 4 months ************************************************************ Name: TheClm.org Client: Claims And Litigation Management Alliance Description: TheCLM.org is a website which is created to meet the needs of professionals in the claims and litigation management industries and also an Event management site. Handles Event registration, Jobs, Invoicing. Implemented Elastic Load Balancing. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, SSRS, Entity framework Roles & Responsibilities: Developer Duration: 2 Years ************************************************************ Name: Invoice Prep Client: Invoice Prep Description: Invoice prep is a group of professionals who have worked in the litigation management and e-billing arena for years. Invoice prep is an online invoice preparation tool for law firms which will help them to improve their profitability by preparing the invoice that meets their clients billing and litigation management guidelines. Environment: ASP.NET MVC4, SQL SERVER 2008, jQuery Role: Developer Duration: 3 months ************************************************************ Name: CSAS Client: Harbour Results Description: Client Site Assessment System(CSAS) is a Survey tool for the Harbour Results. Environment: ASP.Net MVC3, SQL Server 2008, Telerik and Kendo UIs for MVC jQuery, Ajax, JavaScript Role: Developer Duration: 3 Months ************************************************************ Name: WMA Personal Finance Planner Client: Wealth Merchants Australia Description: Personal Finance planner is a budgeting and expense planner software for the Wealth Merchants Australia. Environment: WinForms, SQLite, N Hibernate. Role: Developer Duration: 1 month"
+          - generic [ref=e696]:
+            - button "Duration:" [ref=e1354] [cursor=pointer]
+            - button [ref=e698] [cursor=pointer]
+            - button "8 months" [ref=e1355] [cursor=pointer]
+            - button "************************************************************" [ref=e1356] [cursor=pointer]
+            - button "Name:" [ref=e1357] [cursor=pointer]
+            - button [ref=e702] [cursor=pointer]
+            - button "Synovus Matrix" [ref=e1358] [cursor=pointer]
+            - button "Client:" [ref=e1359] [cursor=pointer]
+            - button [ref=e705] [cursor=pointer]
+            - button "Synovus" [ref=e1360] [cursor=pointer]
+            - button "Description:" [ref=e1361] [cursor=pointer]
+            - button [ref=e708] [cursor=pointer]
+            - button "Synovus Matrix is a loan application for the" [ref=e1362] [cursor=pointer]
+            - button "Synovus users." [ref=e1363] [cursor=pointer]
+            - button "Environment:" [ref=e1364] [cursor=pointer]
+            - button [ref=e712] [cursor=pointer]
+            - button "ASP.Net MVC4, SQL SERVER 2008 R2, jQuery," [ref=e1365] [cursor=pointer]
+            - button "Ajax, Web services, Entity framework" [ref=e1366] [cursor=pointer]
+            - button "Role:" [ref=e1367] [cursor=pointer]
+            - button [ref=e716] [cursor=pointer]
+            - button "Senior Developer" [ref=e1368] [cursor=pointer]
+            - button "Duration:" [ref=e1369] [cursor=pointer]
+            - button [ref=e719] [cursor=pointer]
+            - button "4 months" [ref=e1370] [cursor=pointer]
+            - button "************************************************************" [ref=e1371] [cursor=pointer]
+            - button "Name:" [ref=e1372] [cursor=pointer]
+            - button [ref=e723] [cursor=pointer]
+            - button "TheClm.org" [ref=e1373] [cursor=pointer]
+            - button "Client:" [ref=e1374] [cursor=pointer]
+            - button [ref=e726] [cursor=pointer]
+            - button "Claims And Litigation Management Alliance" [ref=e1375] [cursor=pointer]
+            - button "Description:" [ref=e1376] [cursor=pointer]
+            - button [ref=e729] [cursor=pointer]
+            - button "TheCLM.org is a website which is created to meet" [ref=e1377] [cursor=pointer]
+            - button "the needs of professionals in the claims and litigation" [ref=e1378] [cursor=pointer]
+            - button "management industries and also an Event management site." [ref=e1379] [cursor=pointer]
+            - button "Handles Event registration, Jobs, Invoicing. Implemented" [ref=e1380] [cursor=pointer]
+            - button "Elastic Load Balancing." [ref=e1381] [cursor=pointer]
+            - button "Environment:" [ref=e1382] [cursor=pointer]
+            - button [ref=e736] [cursor=pointer]
+            - button "ASP.Net MVC4, SQL SERVER 2008 R2, jQuery," [ref=e1383] [cursor=pointer]
+            - button "Ajax, Web services, SSRS, Entity framework" [ref=e1384] [cursor=pointer]
+            - button "Roles & Responsibilities:" [ref=e1385] [cursor=pointer]
+            - button [ref=e740] [cursor=pointer]
+            - button "Developer" [ref=e1386] [cursor=pointer]
+            - button "Duration:" [ref=e1387] [cursor=pointer]
+            - button [ref=e743] [cursor=pointer]
+            - button "2 Years" [ref=e1388] [cursor=pointer]
+            - button "************************************************************" [ref=e1389] [cursor=pointer]
+            - button "Name:" [ref=e1390] [cursor=pointer]
+            - button [ref=e747] [cursor=pointer]
+            - button "Invoice Prep" [ref=e1391] [cursor=pointer]
+            - button "Client:" [ref=e1392] [cursor=pointer]
+            - button [ref=e750] [cursor=pointer]
+            - button "Invoice Prep" [ref=e1393] [cursor=pointer]
+            - button "Description:" [ref=e1394] [cursor=pointer]
+            - button [ref=e753] [cursor=pointer]
+            - button "Invoice prep is a group of professionals who have" [ref=e1395] [cursor=pointer]
+            - button "worked in the litigation management and e-billing arena for" [ref=e1396] [cursor=pointer]
+            - button "years. Invoice prep is an online invoice preparation tool for" [ref=e1397] [cursor=pointer]
+            - button "law firms which will help them to improve their profitability by" [ref=e1398] [cursor=pointer]
+            - button "preparing the invoice that meets their clients billing and" [ref=e1399] [cursor=pointer]
+            - button "litigation management guidelines." [ref=e1400] [cursor=pointer]
+            - button "Environment:" [ref=e1401] [cursor=pointer]
+            - button [ref=e761] [cursor=pointer]
+            - button "ASP.NET MVC4, SQL SERVER 2008, jQuery" [ref=e1402] [cursor=pointer]
+            - button "Role:" [ref=e1403] [cursor=pointer]
+            - button [ref=e764] [cursor=pointer]
+            - button "Developer" [ref=e1404] [cursor=pointer]
+            - button "Duration:" [ref=e1405] [cursor=pointer]
+            - button [ref=e767] [cursor=pointer]
+            - button "3 months" [ref=e1406] [cursor=pointer]
+            - button "************************************************************" [ref=e1407] [cursor=pointer]
+            - button "Name:" [ref=e1408] [cursor=pointer]
+            - button "CSAS" [ref=e1409] [cursor=pointer]
+            - button "Client:" [ref=e1410] [cursor=pointer]
+            - button [ref=e773] [cursor=pointer]
+            - button "Harbour Results" [ref=e1411] [cursor=pointer]
+            - button "Description:" [ref=e1412] [cursor=pointer]
+            - button [ref=e776] [cursor=pointer]
+            - button "Client Site Assessment System(CSAS) is a Survey" [ref=e1413] [cursor=pointer]
+            - button "tool for the Harbour Results." [ref=e1414] [cursor=pointer]
+            - button "Environment:" [ref=e1415] [cursor=pointer]
+            - button [ref=e780] [cursor=pointer]
+            - button "ASP.Net MVC3, SQL Server 2008, Telerik and" [ref=e1416] [cursor=pointer]
+            - button "Kendo UIs for MVC jQuery, Ajax, JavaScript" [ref=e1417] [cursor=pointer]
+            - button "Role:" [ref=e1418] [cursor=pointer]
+            - button [ref=e784] [cursor=pointer]
+            - button "Developer" [ref=e1419] [cursor=pointer]
+            - button "Duration:" [ref=e1420] [cursor=pointer]
+            - button [ref=e787] [cursor=pointer]
+            - button "3 Months" [ref=e1421] [cursor=pointer]
+            - button "************************************************************" [ref=e1422] [cursor=pointer]
+            - button "Name:" [ref=e1423] [cursor=pointer]
+            - button [ref=e791] [cursor=pointer]
+            - button "WMA Personal Finance Planner" [ref=e1424] [cursor=pointer]
+            - button "Client:" [ref=e1425] [cursor=pointer]
+            - button [ref=e794] [cursor=pointer]
+            - button "Wealth Merchants Australia" [ref=e1426] [cursor=pointer]
+            - button "Description:" [ref=e1427] [cursor=pointer]
+            - button [ref=e797] [cursor=pointer]
+            - button "Personal Finance planner is a budgeting and" [ref=e1428] [cursor=pointer]
+            - button "expense planner software for the Wealth Merchants Australia." [ref=e1429] [cursor=pointer]
+            - button "Environment:" [ref=e1430] [cursor=pointer]
+            - button [ref=e801] [cursor=pointer]
+            - button "WinForms, SQLite, N Hibernate." [ref=e1431] [cursor=pointer]
+            - button "Role:" [ref=e1432] [cursor=pointer]
+            - button [ref=e804] [cursor=pointer]
+            - button "Developer" [ref=e1433] [cursor=pointer]
+            - button "Duration:" [ref=e1434] [cursor=pointer]
+            - button [ref=e807] [cursor=pointer]
+            - button "1 month" [ref=e1435] [cursor=pointer]
+    - complementary [ref=e244]:
+      - navigation [ref=e245]:
+        - button "Properties" [ref=e246] [cursor=pointer]:
+          - img [ref=e247]
+        - button "Comments" [ref=e248] [cursor=pointer]:
+          - img [ref=e249]
+        - button "Pages" [ref=e251] [cursor=pointer]:
+          - img [ref=e252]
+        - button "Forms" [ref=e256] [cursor=pointer]:
+          - img [ref=e257]
+        - button "Stamps" [ref=e259] [cursor=pointer]:
+          - img [ref=e260]
+        - button "Sign" [ref=e263] [cursor=pointer]:
+          - img [ref=e264]
+        - button "Redact" [ref=e267] [cursor=pointer]:
+          - img [ref=e268]
+        - button "OCR & A11y" [ref=e273] [cursor=pointer]:
+          - img [ref=e274]
+        - button "Production" [ref=e279] [cursor=pointer]:
+          - img [ref=e280]
+      - generic [ref=e283]:
+        - generic [ref=e284]: Production
+        - generic [ref=e810]:
+          - generic [ref=e811]: Pagination & Decorations
+          - button "Add header" [ref=e812] [cursor=pointer]:
+            - img [ref=e813]
+            - text: Add header
+          - button "Add footer" [ref=e815] [cursor=pointer]:
+            - img [ref=e816]
+            - text: Add footer
+          - button "Add watermark" [ref=e819] [cursor=pointer]:
+            - img [ref=e820]
+            - text: Add watermark
+          - button "Bates numbering" [ref=e823] [cursor=pointer]:
+            - img [ref=e824]
+            - text: Bates numbering
+          - generic [ref=e827]: Compliance
+          - button "Convert to PDF/A" [ref=e828] [cursor=pointer]:
+            - img [ref=e829]
+            - text: Convert to PDF/A
+          - generic [ref=e831]: Compare
+          - button "Compare PDFs" [ref=e832] [cursor=pointer]:
+            - img [ref=e833]
+            - text: Compare PDFs
+          - generic [ref=e834]: Combine & Convert
+          - button "Combine images → PDF" [ref=e835] [cursor=pointer]:
+            - img [ref=e836]
+            - text: Combine images → PDF
+          - generic [ref=e841]: Action Wizard
+          - button "Action wizard" [ref=e842] [cursor=pointer]:
+            - img [ref=e843]
+            - text: Action wizard
+          - generic [ref=e847]: Measure
+          - button "Measure tool" [ref=e848] [cursor=pointer]:
+            - img [ref=e849]
+            - text: Measure tool
+          - generic [ref=e855]: Metadata
+          - button "Edit metadata" [ref=e856] [cursor=pointer]:
+            - img [ref=e857]
+            - text: Edit metadata
+  - contentinfo [ref=e310]:
+    - generic [ref=e311]: Page 1 of 3
+    - generic [ref=e312]: Zoom 123%
+    - generic [ref=e313]: Mode continuousV
+    - generic [ref=e314]: Tool edit-text
+    - generic [ref=e315]: Annotations 1
+    - generic [ref=e316]: Fields 0
+    - generic [ref=e441]: PDF 1.4
+  - generic [ref=e1436]:
+    - img [ref=e1437]
+    - generic [ref=e1440]: Combined PDF saved.
+    - button [ref=e1441] [cursor=pointer]:
+      - img [ref=e1442]
