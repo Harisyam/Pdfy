@@ -1,7 +1,8 @@
-import { MessageSquare, FileSignature, ScanLine, Type, Stamp, Sliders, FileSearch, Files, Wand2 } from 'lucide-react';
+import { MessageSquare, FileSignature, ScanLine, Type, Stamp, Sliders, FileSearch, Files, Wand2, List } from 'lucide-react';
 import { useStore } from '@/stores';
 import { ResizablePanel } from '@/ui/ResizablePanel';
 import { CommentPanel } from '@/pillars/3-annotation/review/CommentPanel';
+import { AnnotationListPanel } from '@/pillars/3-annotation/review/AnnotationListPanel';
 import { PropertiesPanel } from '@/pillars/3-annotation/review/PropertiesPanel';
 import { SignaturePanel } from '@/pillars/6-security/signatures/SignaturePanel';
 import { RedactionPanel } from '@/pillars/6-security/redaction/RedactionPanel';
@@ -15,6 +16,7 @@ import { cn } from '@/lib/cn';
 const TABS = [
   { id: 'properties', icon: Sliders, label: 'Properties', render: () => <PropertiesPanel /> },
   { id: 'comments', icon: MessageSquare, label: 'Comments', render: () => <CommentPanel /> },
+  { id: 'annotations', icon: List, label: 'Annotation list', render: () => <AnnotationListPanel /> },
   { id: 'pages', icon: Files, label: 'Pages', render: () => <PagesPanel /> },
   { id: 'forms', icon: Type, label: 'Forms', render: () => <FormsPanel /> },
   { id: 'stamps', icon: Stamp, label: 'Stamps', render: () => <StampsPanel /> },
