@@ -149,23 +149,32 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       }
       case 'freetext': {
         setDraft({ kind: 'freetext', x: p.x, y: p.y });
+        const _id = newId('a');
         commit({
-          id: newId('a'),
+          id: _id,
           type: 'freetext',
           pageIndex,
           createdAt: now,
           modifiedAt: now,
-          color,
+          color: '#000000',
           opacity,
-          rect: { x: p.x, y: p.y, width: 160, height: 32 },
-          text: 'New note',
-          fontFamily: 'Inter',
-          fontSize: (toolOpts.fontSize as number) ?? 12,
+          rect: { x: p.x, y: p.y, width: 200, height: Math.max(28, ((toolOpts.fontSize as number) ?? 14) * 2) },
+          text: 'Type here',
+          fontFamily: (toolOpts.fontFamily as string) ?? 'Helvetica',
+          fontSize: (toolOpts.fontSize as number) ?? 14,
           bold: false,
           italic: false,
           align: 'left',
-          border: 1,
+          border: 0,
         } satisfies FreeTextAnnot);
+        // Auto-select and switch to select tool so FreeTextEditor activates on dbl-click
+        useStore.setState((s) => { s.selection.annotationIds = [_id]; });
+        useStore.getState().setActiveTool('select');
+        // Synthetic dblclick to open the inline editor
+        setTimeout(() => {
+          const ev = new MouseEvent('dblclick', { clientX: e.evt.clientX, clientY: e.evt.clientY, bubbles: true });
+          document.dispatchEvent(ev);
+        }, 100);
         break;
       }
       case 'rect':
