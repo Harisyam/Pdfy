@@ -1,0 +1,628 @@
+- generic:
+  - generic:
+    - generic:
+      - banner:
+        - generic:
+          - generic: P
+          - generic: Pdfy
+        - generic:
+          - button:
+            - img
+            - text: Open
+          - button:
+            - img
+            - text: Save
+          - button [disabled]:
+            - img
+          - button [disabled]:
+            - img
+        - generic:
+          - generic:
+            - img
+            - generic: cv.pdf
+            - generic: ●
+          - generic:
+            - button [disabled]:
+              - img
+            - button:
+              - img
+            - spinbutton: "1"
+            - generic: / 3
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+            - textbox: 123%
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - combobox
+        - generic:
+          - button:
+            - img
+          - button:
+            - img
+          - button:
+            - img
+      - generic:
+        - complementary:
+          - generic:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - button [pressed]:
+              - img
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+          - generic:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+        - complementary:
+          - navigation:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - generic: Pages
+            - generic:
+              - generic:
+                - generic:
+                  - button:
+                    - generic:
+                      - img
+                    - generic:
+                      - generic: "1"
+                      - generic:
+                        - button:
+                          - img
+                        - button:
+                          - img
+                        - button:
+                          - img
+                  - button:
+                    - generic:
+                      - img
+                    - generic:
+                      - generic: "2"
+                      - generic:
+                        - button:
+                          - img
+                        - button:
+                          - img
+                        - button:
+                          - img
+                  - button:
+                    - generic:
+                      - img
+                    - generic:
+                      - generic: "3"
+                      - generic:
+                        - button:
+                          - img
+                        - button:
+                          - img
+                        - button:
+                          - img
+                - status
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic: "Bengaluru,India,560037 +91-8197766077 harisyamm@hotmail.com Young and professionally qualified Software Engineer, with 10+ years of work experience in the Development, Analysis, Design and Maintenance of applications in .Net, .Net Core, Azure and Java. Willing to work in a reputed organization where I can utilize my technical skills to the maximum benefit of the organization and myself. SCHOLASTIC Bachelor of Technology : Computer Science & Engineering Mahatma Gandhi University - Kottayam, Kerala, India, 2012 HARISYAM MURUKAN CERTIFICATIONS Microsoft Certified Azure Developer Associate CORE QUALIFICATIONS Azure Consultant • .Net Consultant • SQL Server • Software Development • Software Maintenance and Production Support • DevOps Engineer • Project Management • Team Lead • Software Architect • Problem-solving • Communication skills • PROFILE SNAPSHOT Having 10 years of experience in all phases of Software Development including Analysis, Design, Study, Programming, Testing, Implementation and Maintenance. • Design, development and deployment of cloud solutions implementing complex business requirements using Azure Functions, Azure Databricks, Azure Service Bus, Azure Event Hubs, Azure Application Insights, Azure App Config, Azure Key Vault , Azure Kubernetes Service(AKS), Azure Container Registry, Docker Containerisation etc . 10 years of experience in Microsoft .NET framework developing Web / Client – Server applications using C#, ASP.NET MVC, .Net Core, Web API, LINQ, ENTITY FRAMEWORK, Java, Spring Boot etc. • Implementation of Continuous Integration and Continuous Delivery(CI/CD) using Azure DevOps using YAML multistage pipelines, PowerShell and Bash scripts . • Development of infrastructure using Terraform and ARM templates. • Worked extensively with JavaScript, jQuery, Web API, Microservices, Java Spring Boot, RabbitMQ and Functional programming • Good experience in writing back-end business logic using Stored Procedures and Functions in SQL Server . • CAREER CONTOUR Consultant Microsoft - Bangalore 06/2020 - Current Senior Software Engineer Danske IT - Bangalore 04/2019 - 06/2020 Senior Software Engineer IHS MARKIT - Bangalore 09/2016 - 03/2019"
+                  - generic [ref=e452]:
+                    - button [ref=e860] [cursor=pointer]
+                    - button [ref=e861] [cursor=pointer]
+                    - button [ref=e862] [cursor=pointer]
+                    - button [ref=e863] [cursor=pointer]
+                    - button [ref=e864] [cursor=pointer]
+                    - button [ref=e865] [cursor=pointer]
+                    - button [ref=e866] [cursor=pointer]
+                    - button [ref=e867] [cursor=pointer]
+                    - button [ref=e868] [cursor=pointer]
+                    - button [ref=e869] [cursor=pointer]
+                    - button [ref=e870] [cursor=pointer]
+                    - button [ref=e871] [cursor=pointer]
+                    - button [ref=e872] [cursor=pointer]
+                    - button [ref=e873] [cursor=pointer]
+                    - button [ref=e874] [cursor=pointer]
+                    - button [ref=e875] [cursor=pointer]
+                    - button [ref=e876] [cursor=pointer]
+                    - button [ref=e877] [cursor=pointer]
+                    - button [ref=e878] [cursor=pointer]
+                    - button [ref=e472] [cursor=pointer]
+                    - button [ref=e879] [cursor=pointer]
+                    - button [ref=e880] [cursor=pointer]
+                    - button [ref=e881] [cursor=pointer]
+                    - button [ref=e882] [cursor=pointer]
+                    - button [ref=e883] [cursor=pointer]
+                    - button [ref=e884] [cursor=pointer]
+                    - button [ref=e885] [cursor=pointer]
+                    - button [ref=e886] [cursor=pointer]
+                    - button [ref=e887] [cursor=pointer]
+                    - button [ref=e888] [cursor=pointer]
+                    - button [ref=e889] [cursor=pointer]
+                    - button [ref=e890] [cursor=pointer]
+                    - button [ref=e891] [cursor=pointer]
+                    - button [ref=e892] [cursor=pointer]
+                    - button [ref=e893] [cursor=pointer]
+                    - button [ref=e894] [cursor=pointer]
+                    - button [ref=e895] [cursor=pointer]
+                    - button [ref=e896] [cursor=pointer]
+                    - button [ref=e897] [cursor=pointer]
+                    - button [ref=e898] [cursor=pointer]
+                    - button [ref=e899] [cursor=pointer]
+                    - button [ref=e900] [cursor=pointer]
+                    - button [ref=e901] [cursor=pointer]
+                    - button [ref=e902] [cursor=pointer]
+                    - button [ref=e903] [cursor=pointer]
+                    - button [ref=e904] [cursor=pointer]
+                    - button [ref=e905] [cursor=pointer]
+                    - button [ref=e906] [cursor=pointer]
+                    - button [ref=e907] [cursor=pointer]
+                    - button [ref=e908] [cursor=pointer]
+                    - button [ref=e909] [cursor=pointer]
+                    - button [ref=e504] [cursor=pointer]
+                    - button [ref=e910] [cursor=pointer]
+                    - button [ref=e911] [cursor=pointer]
+                    - button [ref=e912] [cursor=pointer]
+                    - button [ref=e913] [cursor=pointer]
+                    - button [ref=e914] [cursor=pointer]
+                    - button [ref=e510] [cursor=pointer]
+                    - button [ref=e915] [cursor=pointer]
+                    - button [ref=e916] [cursor=pointer]
+                    - button [ref=e917] [cursor=pointer]
+                    - button [ref=e918] [cursor=pointer]
+                    - button [ref=e919] [cursor=pointer]
+                    - button [ref=e516] [cursor=pointer]
+                    - button [ref=e920] [cursor=pointer]
+                    - button [ref=e921] [cursor=pointer]
+                    - button [ref=e922] [cursor=pointer]
+                    - button [ref=e923] [cursor=pointer]
+                    - button [ref=e521] [cursor=pointer]
+                    - button [ref=e924] [cursor=pointer]
+                    - button [ref=e925] [cursor=pointer]
+                    - button [ref=e524] [cursor=pointer]
+                    - button [ref=e926] [cursor=pointer]
+                    - button [ref=e927] [cursor=pointer]
+                    - button [ref=e928] [cursor=pointer]
+                    - button [ref=e929] [cursor=pointer]
+                    - button [ref=e930] [cursor=pointer]
+                    - button [ref=e530] [cursor=pointer]
+                    - button [ref=e931] [cursor=pointer]
+                    - button [ref=e932] [cursor=pointer]
+                    - button [ref=e533] [cursor=pointer]
+                    - button [ref=e933] [cursor=pointer]
+                    - button [ref=e535] [cursor=pointer]
+                    - button [ref=e934] [cursor=pointer]
+                    - button [ref=e537] [cursor=pointer]
+                    - button [ref=e935] [cursor=pointer]
+                    - button [ref=e539] [cursor=pointer]
+                    - button [ref=e936] [cursor=pointer]
+                    - button [ref=e541] [cursor=pointer]
+                    - button [ref=e937] [cursor=pointer]
+                    - button [ref=e938] [cursor=pointer]
+                    - button [ref=e544] [cursor=pointer]
+                    - button [ref=e939] [cursor=pointer]
+                    - button [ref=e940] [cursor=pointer]
+                    - button [ref=e941] [cursor=pointer]
+                    - button [ref=e942] [cursor=pointer]
+                    - button [ref=e549] [cursor=pointer]
+                    - button [ref=e943] [cursor=pointer]
+                    - button [ref=e551] [cursor=pointer]
+                    - button [ref=e944] [cursor=pointer]
+                    - button [ref=e945] [cursor=pointer]
+                    - button [ref=e946] [cursor=pointer]
+                    - button [ref=e947] [cursor=pointer]
+                    - button [ref=e556] [cursor=pointer]
+                    - button [ref=e948] [cursor=pointer]
+                    - button [ref=e949] [cursor=pointer]
+                    - button [ref=e559] [cursor=pointer]
+                    - button [ref=e950] [cursor=pointer]
+                    - button [ref=e561] [cursor=pointer]
+                    - button [ref=e951] [cursor=pointer]
+                    - button [ref=e952] [cursor=pointer]
+                    - button [ref=e953] [cursor=pointer]
+                    - button [ref=e954] [cursor=pointer]
+                    - button [ref=e955] [cursor=pointer]
+                    - button [ref=e567] [cursor=pointer]
+                    - button [ref=e956] [cursor=pointer]
+                    - button [ref=e957] [cursor=pointer]
+                    - button [ref=e958] [cursor=pointer]
+                    - button [ref=e959] [cursor=pointer]
+                    - button [ref=e960] [cursor=pointer]
+                    - button [ref=e573] [cursor=pointer]
+                    - button [ref=e961] [cursor=pointer]
+                    - button [ref=e962] [cursor=pointer]
+                    - button [ref=e963] [cursor=pointer]
+                    - button [ref=e577] [cursor=pointer]
+                    - button [ref=e964] [cursor=pointer]
+                    - button [ref=e965] [cursor=pointer]
+                    - button [ref=e966] [cursor=pointer]
+                    - button [ref=e581] [cursor=pointer]
+                    - button [ref=e967] [cursor=pointer]
+                    - button [ref=e968] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic: "Senior Software Engineer Mindtree Ltd - Bangalore 03/2015 - 03/2016 Software Engineer Zerone-Consulting Pvt Ltd - Cochin 09/2012 - 03/2015 PROJECT CONTRIBUTIONS Name: FedEx Client: FedEx Description: Transportation, e-commerce and Delivery services. Consume the stream data, transform the data. Generate reports, track shipments and shipment delivery prediction Environment: Azure Function Apps, Azure Databricks, Azure Kubernetes Services, Cosmos DB, Redis Cache, Java, Spring boot, Azure DevOps Roles & Responsibilities: Team Lead, Individual contributor Leading a team of 10 consultants. Performance analysis and customer experience improvement. Leading a technical team of consultants for IaaS, SaaS, PaaS platforms. Architecting Microsoft Azure solutions across multiple technologies. Design, development and deployment of different microservices. Find solutions for complex requirements by doing Spike activities. Design discussions with architects and team leads. Mentoring junior members in the team. Duration: 2 Years ************************************************************ Name: Bookkeeping & Accounting Client: Danske Bank Description: Bookkeeping and accounting system for the Danske bank trades. Environment: SQL SERVER 2016, Web API, RabbitMQ Micro services, Entity framework Roles & Responsibilities: Development Lead, Individual contributor Leading a team of 5 developers. Performance analysis and customer experience improvement. Design development and deployment of multiple microservices. Mentoring junior members in the team. Duration: 10 Months ************************************************************ Name: EDMW Client: Various Banking and Insurance companies Description: It's an Enterprise Data Management and Warehouse system. Analyze the unstructured data, Enrich and automate it to various Databases. Generate meaningful transaction and position inquiries with the enriched data Environment: SQL SERVER 2008, ASP.Net MVC4, Web API, jQuery, Ajax, Micro Services, Entity framework Roles & Responsibilities: Senior Product Engineer, Module Lead Design development and deployment of various microservices, Customer support Duration: 2 Years 7 Months *********************************************************************** * Name: Online Account Origination(OAO) Client: Synovus Description: Online Account Origination is a website for Credit Card Application. User can apply for Credit Cards of Synovus Bank through online. Environment: ASP.Net MVC4, SQL SERVER 2008 R2 , jQuery, Ajax, Web services, Entity framework Role: Senior Developer. Development of application from the scratch."
+                  - generic [ref=e584]:
+                    - button [ref=e969] [cursor=pointer]
+                    - button [ref=e586] [cursor=pointer]
+                    - button [ref=e970] [cursor=pointer]
+                    - button [ref=e971] [cursor=pointer]
+                    - button [ref=e972] [cursor=pointer]
+                    - button [ref=e590] [cursor=pointer]
+                    - button [ref=e973] [cursor=pointer]
+                    - button [ref=e974] [cursor=pointer]
+                    - button [ref=e975] [cursor=pointer]
+                    - button [ref=e976] [cursor=pointer]
+                    - button [ref=e595] [cursor=pointer]
+                    - button [ref=e977] [cursor=pointer]
+                    - button [ref=e978] [cursor=pointer]
+                    - button [ref=e598] [cursor=pointer]
+                    - button [ref=e979] [cursor=pointer]
+                    - button [ref=e980] [cursor=pointer]
+                    - button [ref=e981] [cursor=pointer]
+                    - button [ref=e982] [cursor=pointer]
+                    - button [ref=e983] [cursor=pointer]
+                    - button [ref=e984] [cursor=pointer]
+                    - button [ref=e605] [cursor=pointer]
+                    - button [ref=e985] [cursor=pointer]
+                    - button [ref=e986] [cursor=pointer]
+                    - button [ref=e987] [cursor=pointer]
+                    - button [ref=e988] [cursor=pointer]
+                    - button [ref=e989] [cursor=pointer]
+                    - button [ref=e990] [cursor=pointer]
+                    - button [ref=e991] [cursor=pointer]
+                    - button [ref=e992] [cursor=pointer]
+                    - button [ref=e993] [cursor=pointer]
+                    - button [ref=e994] [cursor=pointer]
+                    - button [ref=e995] [cursor=pointer]
+                    - button [ref=e996] [cursor=pointer]
+                    - button [ref=e997] [cursor=pointer]
+                    - button [ref=e998] [cursor=pointer]
+                    - button [ref=e999] [cursor=pointer]
+                    - button [ref=e1000] [cursor=pointer]
+                    - button [ref=e622] [cursor=pointer]
+                    - button [ref=e1001] [cursor=pointer]
+                    - button [ref=e1002] [cursor=pointer]
+                    - button [ref=e1003] [cursor=pointer]
+                    - button [ref=e626] [cursor=pointer]
+                    - button [ref=e1004] [cursor=pointer]
+                    - button [ref=e1005] [cursor=pointer]
+                    - button [ref=e629] [cursor=pointer]
+                    - button [ref=e1006] [cursor=pointer]
+                    - button [ref=e1007] [cursor=pointer]
+                    - button [ref=e632] [cursor=pointer]
+                    - button [ref=e1008] [cursor=pointer]
+                    - button [ref=e1009] [cursor=pointer]
+                    - button [ref=e1010] [cursor=pointer]
+                    - button [ref=e636] [cursor=pointer]
+                    - button [ref=e1011] [cursor=pointer]
+                    - button [ref=e1012] [cursor=pointer]
+                    - button [ref=e1013] [cursor=pointer]
+                    - button [ref=e640] [cursor=pointer]
+                    - button [ref=e1014] [cursor=pointer]
+                    - button [ref=e1015] [cursor=pointer]
+                    - button [ref=e1016] [cursor=pointer]
+                    - button [ref=e1017] [cursor=pointer]
+                    - button [ref=e1018] [cursor=pointer]
+                    - button [ref=e1019] [cursor=pointer]
+                    - button [ref=e1020] [cursor=pointer]
+                    - button [ref=e648] [cursor=pointer]
+                    - button [ref=e1021] [cursor=pointer]
+                    - button [ref=e1022] [cursor=pointer]
+                    - button [ref=e1023] [cursor=pointer]
+                    - button [ref=e652] [cursor=pointer]
+                    - button [ref=e1024] [cursor=pointer]
+                    - button [ref=e1025] [cursor=pointer]
+                    - button [ref=e655] [cursor=pointer]
+                    - button [ref=e1026] [cursor=pointer]
+                    - button [ref=e1027] [cursor=pointer]
+                    - button [ref=e658] [cursor=pointer]
+                    - button [ref=e1028] [cursor=pointer]
+                    - button [ref=e1029] [cursor=pointer]
+                    - button [ref=e1030] [cursor=pointer]
+                    - button [ref=e1031] [cursor=pointer]
+                    - button [ref=e1032] [cursor=pointer]
+                    - button [ref=e664] [cursor=pointer]
+                    - button [ref=e1033] [cursor=pointer]
+                    - button [ref=e1034] [cursor=pointer]
+                    - button [ref=e1035] [cursor=pointer]
+                    - button [ref=e668] [cursor=pointer]
+                    - button [ref=e1036] [cursor=pointer]
+                    - button [ref=e1037] [cursor=pointer]
+                    - button [ref=e1038] [cursor=pointer]
+                    - button [ref=e1039] [cursor=pointer]
+                    - button [ref=e673] [cursor=pointer]
+                    - button [ref=e1040] [cursor=pointer]
+                    - button [ref=e1041] [cursor=pointer]
+                    - button [ref=e1042] [cursor=pointer]
+                    - button [ref=e1043] [cursor=pointer]
+                    - button [ref=e678] [cursor=pointer]
+                    - button [ref=e1044] [cursor=pointer]
+                    - button [ref=e1045] [cursor=pointer]
+                    - button [ref=e681] [cursor=pointer]
+                    - button [ref=e1046] [cursor=pointer]
+                    - button [ref=e1047] [cursor=pointer]
+                    - button [ref=e684] [cursor=pointer]
+                    - button [ref=e1048] [cursor=pointer]
+                    - button [ref=e1049] [cursor=pointer]
+                    - button [ref=e1050] [cursor=pointer]
+                    - button [ref=e1051] [cursor=pointer]
+                    - button [ref=e689] [cursor=pointer]
+                    - button [ref=e1052] [cursor=pointer]
+                    - button [ref=e1053] [cursor=pointer]
+                    - button [ref=e1054] [cursor=pointer]
+                    - button [ref=e693] [cursor=pointer]
+                    - button [ref=e1055] [cursor=pointer]
+                    - button [ref=e1056] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic: "Duration: 8 months ************************************************************ Name: Synovus Matrix Client: Synovus Description: Synovus Matrix is a loan application for the Synovus users. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, Entity framework Role: Senior Developer Duration: 4 months ************************************************************ Name: TheClm.org Client: Claims And Litigation Management Alliance Description: TheCLM.org is a website which is created to meet the needs of professionals in the claims and litigation management industries and also an Event management site. Handles Event registration, Jobs, Invoicing. Implemented Elastic Load Balancing. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, SSRS, Entity framework Roles & Responsibilities: Developer Duration: 2 Years ************************************************************ Name: Invoice Prep Client: Invoice Prep Description: Invoice prep is a group of professionals who have worked in the litigation management and e-billing arena for years. Invoice prep is an online invoice preparation tool for law firms which will help them to improve their profitability by preparing the invoice that meets their clients billing and litigation management guidelines. Environment: ASP.NET MVC4, SQL SERVER 2008, jQuery Role: Developer Duration: 3 months ************************************************************ Name: CSAS Client: Harbour Results Description: Client Site Assessment System(CSAS) is a Survey tool for the Harbour Results. Environment: ASP.Net MVC3, SQL Server 2008, Telerik and Kendo UIs for MVC jQuery, Ajax, JavaScript Role: Developer Duration: 3 Months ************************************************************ Name: WMA Personal Finance Planner Client: Wealth Merchants Australia Description: Personal Finance planner is a budgeting and expense planner software for the Wealth Merchants Australia. Environment: WinForms, SQLite, N Hibernate. Role: Developer Duration: 1 month"
+                  - generic [ref=e696]:
+                    - button [ref=e1057] [cursor=pointer]
+                    - button [ref=e698] [cursor=pointer]
+                    - button [ref=e1058] [cursor=pointer]
+                    - button [ref=e1059] [cursor=pointer]
+                    - button [ref=e1060] [cursor=pointer]
+                    - button [ref=e702] [cursor=pointer]
+                    - button [ref=e1061] [cursor=pointer]
+                    - button [ref=e1062] [cursor=pointer]
+                    - button [ref=e705] [cursor=pointer]
+                    - button [ref=e1063] [cursor=pointer]
+                    - button [ref=e1064] [cursor=pointer]
+                    - button [ref=e708] [cursor=pointer]
+                    - button [ref=e1065] [cursor=pointer]
+                    - button [ref=e1066] [cursor=pointer]
+                    - button [ref=e1067] [cursor=pointer]
+                    - button [ref=e712] [cursor=pointer]
+                    - button [ref=e1068] [cursor=pointer]
+                    - button [ref=e1069] [cursor=pointer]
+                    - button [ref=e1070] [cursor=pointer]
+                    - button [ref=e716] [cursor=pointer]
+                    - button [ref=e1071] [cursor=pointer]
+                    - button [ref=e1072] [cursor=pointer]
+                    - button [ref=e719] [cursor=pointer]
+                    - button [ref=e1073] [cursor=pointer]
+                    - button [ref=e1074] [cursor=pointer]
+                    - button [ref=e1075] [cursor=pointer]
+                    - button [ref=e723] [cursor=pointer]
+                    - button [ref=e1076] [cursor=pointer]
+                    - button [ref=e1077] [cursor=pointer]
+                    - button [ref=e726] [cursor=pointer]
+                    - button [ref=e1078] [cursor=pointer]
+                    - button [ref=e1079] [cursor=pointer]
+                    - button [ref=e729] [cursor=pointer]
+                    - button [ref=e1080] [cursor=pointer]
+                    - button [ref=e1081] [cursor=pointer]
+                    - button [ref=e1082] [cursor=pointer]
+                    - button [ref=e1083] [cursor=pointer]
+                    - button [ref=e1084] [cursor=pointer]
+                    - button [ref=e1085] [cursor=pointer]
+                    - button [ref=e736] [cursor=pointer]
+                    - button [ref=e1086] [cursor=pointer]
+                    - button [ref=e1087] [cursor=pointer]
+                    - button [ref=e1088] [cursor=pointer]
+                    - button [ref=e740] [cursor=pointer]
+                    - button [ref=e1089] [cursor=pointer]
+                    - button [ref=e1090] [cursor=pointer]
+                    - button [ref=e743] [cursor=pointer]
+                    - button [ref=e1091] [cursor=pointer]
+                    - button [ref=e1092] [cursor=pointer]
+                    - button [ref=e1093] [cursor=pointer]
+                    - button [ref=e747] [cursor=pointer]
+                    - button [ref=e1094] [cursor=pointer]
+                    - button [ref=e1095] [cursor=pointer]
+                    - button [ref=e750] [cursor=pointer]
+                    - button [ref=e1096] [cursor=pointer]
+                    - button [ref=e1097] [cursor=pointer]
+                    - button [ref=e753] [cursor=pointer]
+                    - button [ref=e1098] [cursor=pointer]
+                    - button [ref=e1099] [cursor=pointer]
+                    - button [ref=e1100] [cursor=pointer]
+                    - button [ref=e1101] [cursor=pointer]
+                    - button [ref=e1102] [cursor=pointer]
+                    - button [ref=e1103] [cursor=pointer]
+                    - button [ref=e1104] [cursor=pointer]
+                    - button [ref=e761] [cursor=pointer]
+                    - button [ref=e1105] [cursor=pointer]
+                    - button [ref=e1106] [cursor=pointer]
+                    - button [ref=e764] [cursor=pointer]
+                    - button [ref=e1107] [cursor=pointer]
+                    - button [ref=e1108] [cursor=pointer]
+                    - button [ref=e767] [cursor=pointer]
+                    - button [ref=e1109] [cursor=pointer]
+                    - button [ref=e1110] [cursor=pointer]
+                    - button [ref=e1111] [cursor=pointer]
+                    - button [ref=e1112] [cursor=pointer]
+                    - button [ref=e1113] [cursor=pointer]
+                    - button [ref=e773] [cursor=pointer]
+                    - button [ref=e1114] [cursor=pointer]
+                    - button [ref=e1115] [cursor=pointer]
+                    - button [ref=e776] [cursor=pointer]
+                    - button [ref=e1116] [cursor=pointer]
+                    - button [ref=e1117] [cursor=pointer]
+                    - button [ref=e1118] [cursor=pointer]
+                    - button [ref=e780] [cursor=pointer]
+                    - button [ref=e1119] [cursor=pointer]
+                    - button [ref=e1120] [cursor=pointer]
+                    - button [ref=e1121] [cursor=pointer]
+                    - button [ref=e784] [cursor=pointer]
+                    - button [ref=e1122] [cursor=pointer]
+                    - button [ref=e1123] [cursor=pointer]
+                    - button [ref=e787] [cursor=pointer]
+                    - button [ref=e1124] [cursor=pointer]
+                    - button [ref=e1125] [cursor=pointer]
+                    - button [ref=e1126] [cursor=pointer]
+                    - button [ref=e791] [cursor=pointer]
+                    - button [ref=e1127] [cursor=pointer]
+                    - button [ref=e1128] [cursor=pointer]
+                    - button [ref=e794] [cursor=pointer]
+                    - button [ref=e1129] [cursor=pointer]
+                    - button [ref=e1130] [cursor=pointer]
+                    - button [ref=e797] [cursor=pointer]
+                    - button [ref=e1131] [cursor=pointer]
+                    - button [ref=e1132] [cursor=pointer]
+                    - button [ref=e1133] [cursor=pointer]
+                    - button [ref=e801] [cursor=pointer]
+                    - button [ref=e1134] [cursor=pointer]
+                    - button [ref=e1135] [cursor=pointer]
+                    - button [ref=e804] [cursor=pointer]
+                    - button [ref=e1136] [cursor=pointer]
+                    - button [ref=e1137] [cursor=pointer]
+                    - button [ref=e807] [cursor=pointer]
+                    - button [ref=e1138] [cursor=pointer]
+        - complementary:
+          - navigation:
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+            - button:
+              - img
+          - generic:
+            - generic: Production
+            - generic:
+              - generic:
+                - generic: Pagination & Decorations
+                - button:
+                  - img
+                  - text: Add header
+                - button:
+                  - img
+                  - text: Add footer
+                - button:
+                  - img
+                  - text: Add watermark
+                - button:
+                  - img
+                  - text: Bates numbering
+                - generic: Compliance
+                - button:
+                  - img
+                  - text: Convert to PDF/A
+                - generic: Compare
+                - button:
+                  - img
+                  - text: Compare PDFs
+                - generic: Combine & Convert
+                - button:
+                  - img
+                  - text: Combine images → PDF
+                - generic: Action Wizard
+                - button:
+                  - img
+                  - text: Action wizard
+                - generic: Measure
+                - button:
+                  - img
+                  - text: Measure tool
+                - generic: Metadata
+                - button:
+                  - img
+                  - text: Edit metadata
+      - contentinfo:
+        - generic: Page 1 of 3
+        - generic: Zoom 123%
+        - generic: Mode continuousV
+        - generic: Tool edit-text
+        - generic: Annotations 1
+        - generic: Fields 0
+        - generic: PDF 1.4
+  - dialog "Combine images → PDF" [ref=e1140]:
+    - generic [ref=e1141]:
+      - generic [ref=e1142]:
+        - heading "Combine images → PDF" [level=2] [ref=e1144]
+        - button [active] [ref=e1145] [cursor=pointer]:
+          - img [ref=e1146]
+      - generic [ref=e1149]:
+        - button "Choose File" [ref=e1150]
+        - list
+      - generic [ref=e1151]:
+        - button "Cancel" [ref=e1152] [cursor=pointer]
+        - button "Combine" [disabled]
