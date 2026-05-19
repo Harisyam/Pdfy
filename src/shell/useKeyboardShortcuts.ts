@@ -92,6 +92,30 @@ export function useKeyboardShortcuts() {
         useStore.setState((s) => { s.selection.annotationIds = ids; });
         return;
       }
+      // Duplicate selected annotations (Cmd+D)
+      if (meta && (e.key === 'd' || e.key === 'D') && !isInput) {
+        const docId = state.doc?.id;
+        const ids = state.selection.annotationIds;
+        if (!docId || !ids.length) return;
+        e.preventDefault();
+        const map = state.annotations.byDoc[docId] ?? {};
+        const newIds: string[] = [];
+        for (const pageMap of Object.values(map)) {
+          for (const a of Object.values(pageMap)) {
+            if (ids.includes(a.id)) {
+              const copy = JSON.parse(JSON.stringify(a));
+              copy.id = 'a_' + Math.random().toString(36).slice(2, 12);
+              copy.rect.x += 12;
+              copy.rect.y += 12;
+              state.addAnnotation(copy);
+              newIds.push(copy.id);
+            }
+          }
+        }
+        useStore.setState((s) => { s.selection.annotationIds = newIds; });
+        state.toast(`Duplicated ${ids.length} annotation(s).`, 'success');
+        return;
+      }
       // Copy / paste
       if (meta && (e.key === 'c' || e.key === 'C') && !isInput) {
         const docId = state.doc?.id;
