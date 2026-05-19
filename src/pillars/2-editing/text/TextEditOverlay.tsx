@@ -164,6 +164,34 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
 
   async function openEditor(run: TextRun, anchorEl: HTMLElement) {
     const rect = anchorEl.getBoundingClientRect();
+    // Try to find the rendered textLayer span — matching by text AND position closeness — to get pixel-perfect bounds.
+    const pageEl = anchorEl.closest('[data-page-source]') as HTMLElement | null;
+    if (pageEl) {
+      const tl = pageEl.querySelector('.textLayer');
+      if (tl) {
+        const pr = pageEl.getBoundingClientRect();
+        const spans = Array.from(tl.querySelectorAll('span')) as HTMLSpanElement[];
+        const candidates = spans.filter((s) => s.textContent === run.text);
+        let best: HTMLSpanElement | null = null;
+        let bestDist = Infinity;
+        for (const s of candidates) {
+          const sr = s.getBoundingClientRect();
+          const sy = (sr.y - pr.y) / scale;
+          const d = Math.abs(sy - run.y);
+          if (d < bestDist) { bestDist = d; best = s; }
+        }
+        if (best) {
+          const sr = best.getBoundingClientRect();
+          run = {
+            ...run,
+            x: (sr.x - pr.x) / scale,
+            y: (sr.y - pr.y) / scale,
+            width: sr.width / scale,
+            height: sr.height / scale,
+          };
+        }
+      }
+    }
     const baseStyle: TextStyle = {
       fontFamily: resolveFontFromName(run.fontName).family,
       fontSize: Math.round(run.fontSize),
