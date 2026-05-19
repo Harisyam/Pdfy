@@ -3,6 +3,7 @@ import { Button } from '@/ui/Button';
 import { FileSearch, Play, Languages, Accessibility } from 'lucide-react';
 import { ocrEntireDocument, injectOcrTextLayer } from './OcrOrchestrator';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
+import { autoTagDocument } from '../tagging/StructTreeBuilder';
 import { useState } from 'react';
 
 export function OcrPanel() {
@@ -53,11 +54,40 @@ export function OcrPanel() {
           <Accessibility size={13} /> Accessibility
         </div>
         <p className="text-[11px] text-ink-400 mb-2">Generate Tagged PDF structure (PDF/UA) and validate alt-text + reading order.</p>
-        <Button size="sm" variant="secondary" onClick={() => toast('Auto-tagging proposes a structure tree from text flow. Best-effort in v1.', 'info')}>
-          <FileSearch size={12} /> Auto-tag
-        </Button>
+        <AutoTagButton />
+
       </div>
     </div>
+  );
+}
+
+function AutoTagButton() {
+  const doc = useStore((s) => s.doc);
+  const toast = useStore((s) => s.toast);
+  const [busy, setBusy] = useState(false);
+  async function tag() {
+    if (!doc) return;
+    setBusy(true);
+    try {
+      const src = await exportCurrentDocument();
+      const out = await autoTagDocument(doc.doc, await src.arrayBuffer());
+      const url = URL.createObjectURL(out);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = doc.name.replace(/\.pdf$/i, '') + '-tagged.pdf';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('Tagged PDF (PDF/UA-1) saved.', 'success');
+    } catch (e: any) {
+      toast(`Auto-tag failed: ${e?.message ?? e}`, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <Button size="sm" variant="secondary" disabled={!doc || busy} onClick={tag}>
+      <FileSearch size={12} /> {busy ? 'Tagging…' : 'Auto-tag'}
+    </Button>
   );
 }
 

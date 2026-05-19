@@ -1,7 +1,8 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/ui/Button';
-import { FileSignature, PenTool, Type, Upload } from 'lucide-react';
+import { FileSignature, PenTool, Type, Upload, KeyRound } from 'lucide-react';
 import { useStore } from '@/stores';
+import { SignatureDialog } from './SignatureDialog';
 
 type Mode = 'typed' | 'drawn' | 'image';
 
@@ -10,6 +11,7 @@ export function SignaturePanel() {
   const toast = useStore((s) => s.toast);
   const [mode, setMode] = useState<Mode>('typed');
   const [text, setText] = useState('');
+  const [certOpen, setCertOpen] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   return (
@@ -44,8 +46,14 @@ export function SignaturePanel() {
           toast('Click a page to place your signature.', 'info');
         }}
       >
-        <FileSignature size={12} /> Place signature
+        <FileSignature size={12} /> Place visible signature
       </Button>
+
+      <Button size="sm" variant="secondary" onClick={() => setCertOpen(true)}>
+        <KeyRound size={12} /> Sign with certificate (.p12)
+      </Button>
+
+      {certOpen && <SignatureDialog open onOpenChange={setCertOpen} />}
     </div>
   );
 }

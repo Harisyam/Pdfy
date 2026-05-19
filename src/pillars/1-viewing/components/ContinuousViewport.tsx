@@ -6,6 +6,8 @@ import { useFitZoom } from '../hooks/useFitZoom';
 import { AnnotationOverlay } from '@/pillars/3-annotation/overlay/AnnotationOverlay';
 import { FormFieldsOverlay } from '@/pillars/4-forms/builder/FormFieldsOverlay';
 import { RedactionOverlay } from '@/pillars/6-security/redaction/RedactionOverlay';
+import { TextEditOverlay } from '@/pillars/2-editing/text/TextEditOverlay';
+import { TransformHandles } from '@/pillars/2-editing/objects/TransformHandles';
 import { cn } from '@/lib/cn';
 import type { PdfDocument } from '@/core/pdf/PdfDocument';
 
@@ -199,6 +201,8 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                       <AnnotationOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <FormFieldsOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <RedactionOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <TextEditOverlay doc={doc} pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <TransformHandles pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                     </>
                   )}
                 </PageRenderer>

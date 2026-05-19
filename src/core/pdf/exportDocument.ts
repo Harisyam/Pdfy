@@ -3,9 +3,14 @@ import { useStore } from '@/stores';
 import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
 import { BUILTIN_STAMPS } from '@/pillars/3-annotation/stamps/StampLibrary';
 
+export interface ExportOptions {
+  /** When true, also scrub /Metadata, /Info and /Names trees (used by "Apply Redactions"). */
+  scrubMetadata?: boolean;
+}
+
 // Export the current document with page reorder + rotation + annotations + redactions applied.
 // pdf-lib handles object-level mutation; redactions overlay opaque rects (true byte-wipe is Phase 7 via mupdf when integrated).
-export async function exportCurrentDocument(): Promise<Blob> {
+export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<Blob> {
   const state = useStore.getState();
   const doc = state.doc;
   if (!doc) throw new Error('No open document.');
@@ -80,6 +85,22 @@ export async function exportCurrentDocument(): Promise<Blob> {
     }
   } catch {
     /* no form */
+  }
+
+  if (opts.scrubMetadata) {
+    try {
+      out.setTitle('');
+      out.setAuthor('');
+      out.setSubject('');
+      out.setKeywords([]);
+      out.setProducer('Pdfy');
+      out.setCreator('Pdfy');
+      const catalog = out.catalog;
+      catalog.delete(PDFName.of('Names'));
+      catalog.delete(PDFName.of('Metadata'));
+    } catch {
+      /* noop */
+    }
   }
 
   const bytes = await out.save({ useObjectStreams: true });

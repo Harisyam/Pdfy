@@ -1,12 +1,18 @@
 import { useStore } from '@/stores';
 import { Button } from '@/ui/Button';
-import { ScanLine, ShieldCheck, Trash2 } from 'lucide-react';
+import { ScanLine, ShieldCheck, Trash2, Lock } from 'lucide-react';
+import { useState } from 'react';
+import { EncryptionDialog } from '../encryption/EncryptionDialog';
+import { exportCurrentDocument } from '@/core/pdf/exportDocument';
+import { applyRedactions } from './applyRedactions';
 
 export function RedactionPanel() {
   const setActive = useStore((s) => s.setActiveTool);
   const markers = useStore((s) => s.security.redactionMarkers);
   const unmark = useStore((s) => s.unmarkRedaction);
   const toast = useStore((s) => s.toast);
+  const doc = useStore((s) => s.doc);
+  const [encOpen, setEncOpen] = useState(false);
 
   return (
     <div className="p-3 space-y-3 text-[12px]">
@@ -20,12 +26,32 @@ export function RedactionPanel() {
       <Button
         size="sm"
         variant="secondary"
-        onClick={() => {
-          toast('All marked redactions will be applied on Save.', 'info');
+        disabled={!doc || !markers.length}
+        onClick={async () => {
+          if (!doc) return;
+          try {
+            const src = await exportCurrentDocument({ scrubMetadata: true });
+            const out = await applyRedactions(await src.arrayBuffer(), markers);
+            const url = URL.createObjectURL(out);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = doc.name.replace(/\.pdf$/i, '') + '-redacted.pdf';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            toast(`Applied ${markers.length} redactions.`, 'success');
+          } catch (e: any) {
+            toast(`Redact failed: ${e?.message ?? e}`, 'error');
+          }
         }}
       >
-        <ShieldCheck size={12} /> Apply on save
+        <ShieldCheck size={12} /> Apply redactions now
       </Button>
+
+      <Button size="sm" variant="secondary" disabled={!doc} onClick={() => setEncOpen(true)}>
+        <Lock size={12} /> Password-protect document
+      </Button>
+
+      {encOpen && <EncryptionDialog open onOpenChange={setEncOpen} />}
 
       <div className="mt-2 text-[11px] uppercase tracking-wider text-ink-400">Marks ({markers.length})</div>
       <ul className="space-y-1 text-[11px]">

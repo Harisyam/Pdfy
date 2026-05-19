@@ -64,6 +64,19 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       ].includes(activeTool),
     [activeTool]
   );
+  const isSelectTool = activeTool === 'select' || activeTool === 'edit-object';
+  const setSelection = (id: string | null) => {
+    if (id) {
+      // mutate the selection slice via internal store API
+      useStore.setState((s) => {
+        s.selection.annotationIds = [id];
+      });
+    } else {
+      useStore.setState((s) => {
+        s.selection.annotationIds = [];
+      });
+    }
+  };
 
   const stageRef = useRef<Konva.Stage>(null);
 
@@ -82,6 +95,14 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
   }
 
   function onStageMouseDown(e: Konva.KonvaEventObject<MouseEvent>) {
+    if (isSelectTool) {
+      const p = pxToPage(getStagePos(e));
+      const hit = annotations.find((a) =>
+        p.x >= a.rect.x && p.x <= a.rect.x + a.rect.width && p.y >= a.rect.y && p.y <= a.rect.y + a.rect.height
+      );
+      setSelection(hit ? hit.id : null);
+      return;
+    }
     if (!isAnnotateTool) return;
     const p = pxToPage(getStagePos(e));
     const color = (toolOpts.color as string) ?? '#ffeb3b';
@@ -477,7 +498,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       width={width}
       height={height}
       className="absolute inset-0"
-      style={{ pointerEvents: isAnnotateTool ? 'auto' : 'none', cursor: isAnnotateTool ? 'crosshair' : 'default', zIndex: 3 }}
+      style={{ pointerEvents: isAnnotateTool || isSelectTool ? 'auto' : 'none', cursor: isAnnotateTool ? 'crosshair' : isSelectTool ? 'pointer' : 'default', zIndex: 3 }}
       onMouseDown={onStageMouseDown}
       onMouseMove={onStageMouseMove}
       onMouseUp={onStageMouseUp}
