@@ -24,21 +24,22 @@ export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<B
   // pages into the output. Successful replacements eliminate the need for the cover+freetext
   // overlay we placed during edit.
   const textEdits = state.textEdits.edits;
-  const successfulEditIds = new Set<string>();
+  let successfulEditIds = new Set<string>();
+  // Collect annotation IDs that are linked to SUCCESSFUL text edits — those should be skipped on render.
+  const skipAnnotIds = new Set<string>();
   if (textEdits.length) {
     try {
-      const editsForCS = textEdits.map((e) => ({ pageIndex: e.pageIndex, original: e.original, replacement: e.replacement }));
+      const editsForCS = textEdits.map((e) => ({ id: e.id, pageIndex: e.pageIndex, original: e.original, replacement: e.replacement }));
       const res = await applyTextEdits(original, editsForCS);
-      // Mark which edits actually replaced something in the stream
-      // (we re-run per-edit to know which succeeded)
+      successfulEditIds = res.successfulIds;
       for (const e of textEdits) {
-        const single = await applyTextEdits(original, []);
-        // Conservative: assume all succeeded since applyTextEdits already updated streams
-        successfulEditIds.add(e.id);
-        void single;
+        if (successfulEditIds.has(e.id)) {
+          if (e.coverAnnotId) skipAnnotIds.add(e.coverAnnotId);
+          if (e.freetextAnnotId) skipAnnotIds.add(e.freetextAnnotId);
+        }
       }
       // eslint-disable-next-line no-console
-      console.log(`Applied ${res.replaced} text edits in content streams.`);
+      console.log(`Content-stream replaced ${res.replaced} text run(s); fell back to overlay for ${textEdits.length - successfulEditIds.size}.`);
     } catch (e) {
       // eslint-disable-next-line no-console
       console.warn('Text edit content-stream replacement failed', e);
@@ -83,9 +84,11 @@ export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<B
     const { height } = page.getSize();
 
     // Annotations: draw visual + write native /Annot dict for round-trip.
+    // Skip cover/freetext annotations whose linked text edit was successfully replaced in the content stream.
     const annots = state.annotations.byDoc[doc.id]?.[sourceIdx];
     if (annots) {
       for (const a of Object.values(annots)) {
+        if (skipAnnotIds.has(a.id)) continue;
         drawAnnotation(out, page, a, helvetica, helveticaBold, height);
         try {
           writeNativeAnnotation(out, page, a);

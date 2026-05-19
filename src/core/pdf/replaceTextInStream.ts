@@ -4,27 +4,29 @@ import { PDFDocument, PDFName, PDFRef, PDFRawStream, PDFArray, decodePDFRawStrea
  * Best-effort replacement of literal text in a page's content stream.
  *
  * Looks for `(originalText) Tj` and `(originalText) '` patterns in the decoded
- * stream bytes and substitutes them with the new text. The new text is PDF-
- * escaped (parens / backslashes). Note: this assumes the page's font has
- * glyphs for the new characters via the font's encoding — works for most
- * standard fonts and Identity-H CIDs whose subset includes ASCII; may fail
- * for subsetted custom fonts that lack the new characters.
- *
- * Returns true if at least one replacement happened.
+ * stream bytes and substitutes them with the new text.
  */
 export interface TextEdit {
+  id?: string;
   pageIndex: number;
   original: string;
   replacement: string;
+}
+
+export interface ApplyResult {
+  successfulIds: Set<string>;
+  missed: TextEdit[];
+  replaced: number;
 }
 
 function escapePdfString(s: string): string {
   return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
 
-export async function applyTextEdits(doc: PDFDocument, edits: TextEdit[]): Promise<{ replaced: number; missed: TextEdit[] }> {
+export async function applyTextEdits(doc: PDFDocument, edits: TextEdit[]): Promise<ApplyResult> {
   const pages = doc.getPages();
   const missed: TextEdit[] = [];
+  const successfulIds = new Set<string>();
   let replaced = 0;
   const byPage = new Map<number, TextEdit[]>();
   for (const e of edits) {
@@ -37,7 +39,6 @@ export async function applyTextEdits(doc: PDFDocument, edits: TextEdit[]): Promi
       missed.push(...pageEdits);
       continue;
     }
-    // Get content stream(s)
     const contentsEntry = page.node.lookup(PDFName.of('Contents'));
     const streamRefs: PDFRef[] = [];
     if (contentsEntry instanceof PDFArray) {
@@ -72,18 +73,17 @@ export async function applyTextEdits(doc: PDFDocument, edits: TextEdit[]): Promi
         const tj = new RegExp(`\\(${escapedOriginal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)\\s*(Tj|TJ|\\)|\\\")`, 'g');
         const before = text;
         text = text.replace(tj, `(${escapedNew}) $1`);
-        if (text !== before) { changed = true; replaced++; }
+        if (text !== before) { changed = true; replaced++; if (edit.id) successfulIds.add(edit.id); }
       }
       if (changed) {
         const newBytes = new TextEncoder().encode(text);
-        // Replace the stream's content
         const ctx = doc.context;
         const newStream = ctx.stream(newBytes);
         ctx.assign(ref, newStream);
       } else {
-        missed.push(...pageEdits);
+        for (const e of pageEdits) if (!e.id || !successfulIds.has(e.id)) missed.push(e);
       }
     }
   }
-  return { replaced, missed };
+  return { replaced, missed, successfulIds };
 }

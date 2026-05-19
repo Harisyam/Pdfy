@@ -51,9 +51,12 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       setEditing(null);
       return;
     }
-    // Record text edit so the export can do a true content-stream replacement.
-    useStore.getState().addTextEdit(pageIndex, r.text, newText);
     const now = Date.now();
+    const coverId = newId('a');
+    const freetextId = newId('a');
+    // Record text edit linked to the cover/freetext annotations so export can swap them out
+    // when the content-stream replacement succeeds.
+    useStore.getState().addTextEdit(pageIndex, r.text, newText, coverId, freetextId);
     // Find all runs on the same visual line (within 0.4*height of this run's y), so a clicked word
     // covers the entire heading/line, not just one PDF text item.
     const allRuns = runs ?? [];
@@ -66,7 +69,7 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     const padTop = Math.min(8, r.height * 0.25);
     const padBottom = Math.min(8, r.height * 0.25);
     const cover: ShapeAnnot = {
-      id: newId('a'),
+      id: coverId,
       type: 'rect',
       pageIndex,
       createdAt: now,
@@ -85,7 +88,7 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     addAnnotation(cover);
     if (newText.trim().length) {
       const ft: FreeTextAnnot = {
-        id: newId('a'),
+        id: freetextId,
         type: 'freetext',
         pageIndex,
         createdAt: now,
