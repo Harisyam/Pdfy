@@ -56,6 +56,57 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
     return () => el.removeEventListener('wheel', onWheel as any);
   }, []);
 
+  // Hand/Pan tool: drag the viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const isHand = () => useStore.getState().tool.active === 'hand';
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    const onDown = (e: MouseEvent) => {
+      if (!isHand()) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      el.style.cursor = 'grabbing';
+      e.preventDefault();
+    };
+    const onMove = (e: MouseEvent) => {
+      if (!dragging) return;
+      el.scrollLeft -= e.clientX - lastX;
+      el.scrollTop -= e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    };
+    const onUp = () => {
+      if (dragging) {
+        dragging = false;
+        el.style.cursor = isHand() ? 'grab' : '';
+      }
+    };
+    el.addEventListener('mousedown', onDown);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    return () => {
+      el.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+  }, []);
+
+  // Cursor reflects tool
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const unsub = useStore.subscribe(
+      (s) => s.tool.active,
+      (t) => { el.style.cursor = t === 'hand' ? 'grab' : ''; }
+    );
+    el.style.cursor = useStore.getState().tool.active === 'hand' ? 'grab' : '';
+    return unsub;
+  }, []);
+
   // Measure container
   useEffect(() => {
     const el = containerRef.current;
