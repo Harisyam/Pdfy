@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Button } from '@/ui/Button';
-import { Scissors, Combine, RotateCw, RotateCcw, Trash2, Crop, FilePlus2, ListOrdered } from 'lucide-react';
+import { Scissors, Combine, RotateCw, RotateCcw, Trash2, Crop, FilePlus2, ListOrdered, Wand2 } from 'lucide-react';
 import { useStore } from '@/stores';
 import { PagesDialog } from './PagesDialog';
+import { detectContentBounds, autoTrimAllPages } from '../operations/AutoTrim';
 
 export function PagesPanel() {
   const doc = useStore((s) => s.doc);
@@ -45,6 +46,39 @@ export function PagesPanel() {
         </Button>
         <Button size="sm" variant="secondary" onClick={() => setActive('crop')}>
           <Crop size={12} /> Crop tool
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={async () => {
+            const s = useStore.getState();
+            const d = s.doc;
+            if (!d || sourceIdx < 0) return;
+            s.toast('Detecting content bounds…', 'info');
+            const b = await detectContentBounds(d.doc, sourceIdx);
+            if (b) {
+              s.setPageCrop(sourceIdx, b);
+              s.toast(`Trimmed white margins on page ${cur + 1}.`, 'success');
+            } else {
+              s.toast('Page is empty, nothing to trim.', 'warn');
+            }
+          }}
+        >
+          <Wand2 size={12} /> Auto-trim this page
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={async () => {
+            const s = useStore.getState();
+            const d = s.doc;
+            if (!d) return;
+            s.toast('Auto-trimming all pages…', 'info');
+            const n = await autoTrimAllPages(d.doc, s.setPageCrop);
+            s.toast(`Auto-trimmed ${n} page(s).`, 'success');
+          }}
+        >
+          <Wand2 size={12} /> Auto-trim ALL pages
         </Button>
         <Button
           size="sm"

@@ -10,17 +10,30 @@ import { ToastStack } from '@/ui/Toast';
 import { useStore } from '@/stores';
 import { useKeyboardShortcuts } from '@/shell/useKeyboardShortcuts';
 import { FindBar } from '@/pillars/1-viewing/components/FindBar';
+import { CommandPalette } from '@/shell/CommandPalette';
+import { KeyboardShortcutsOverlay } from '@/shell/KeyboardShortcutsOverlay';
+import { AnnotationContextMenu } from '@/pillars/3-annotation/overlay/AnnotationContextMenu';
 
 export function App() {
   const theme = useStore((s) => s.ui.theme);
   const [findOpen, setFindOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     const onKey = (e: KeyboardEvent) => {
       const meta = e.ctrlKey || e.metaKey;
+      const tag = (e.target as HTMLElement)?.tagName;
+      const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable;
       if (meta && (e.key === 'f' || e.key === 'F')) {
         e.preventDefault();
         setFindOpen(true);
+      } else if (meta && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setPaletteOpen(true);
+      } else if (e.key === '?' && !isInput && !meta) {
+        e.preventDefault();
+        setShortcutsOpen(true);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -31,6 +44,8 @@ export function App() {
   return (
     <TooltipProvider>
       <AppShell findOpen={findOpen} setFindOpen={setFindOpen} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onFind={() => setFindOpen(true)} />
+      <KeyboardShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </TooltipProvider>
   );
 }
@@ -51,6 +66,7 @@ function AppShell({ findOpen, setFindOpen }: { findOpen: boolean; setFindOpen: (
       <StatusBar />
       <ToastStack />
       <FindBar open={findOpen} onClose={() => setFindOpen(false)} />
+      {hasDoc && <AnnotationContextMenu />}
     </div>
   );
 }

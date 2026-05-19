@@ -1,0 +1,261 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: P
+      - generic [ref=e7]: Pdfy
+    - generic [ref=e8]:
+      - button "Open" [ref=e9] [cursor=pointer]:
+        - img [ref=e10]
+        - text: Open
+      - button "Save" [ref=e172] [cursor=pointer]:
+        - img [ref=e173]
+        - text: Save
+      - button [disabled]:
+        - img
+      - button [disabled]:
+        - img
+    - generic [ref=e177]:
+      - generic "cv.pdf" [ref=e178]:
+        - img [ref=e179]
+        - generic [ref=e182]: cv.pdf
+        - generic [ref=e183]: ●
+      - generic [ref=e184]:
+        - button "First page" [disabled] [ref=e185]:
+          - img [ref=e186]
+        - button "Previous page" [ref=e189] [cursor=pointer]:
+          - img [ref=e190]
+        - spinbutton [ref=e192]: "1"
+        - generic [ref=e193]: / 3
+        - button "Next page" [ref=e194] [cursor=pointer]:
+          - img [ref=e195]
+        - button "Last page" [ref=e197] [cursor=pointer]:
+          - img [ref=e198]
+      - generic [ref=e201]:
+        - button "Zoom out" [ref=e202] [cursor=pointer]:
+          - img [ref=e203]
+        - textbox [ref=e204]: 156%
+        - button "Zoom in" [ref=e205] [cursor=pointer]:
+          - img [ref=e206]
+        - button "Fit page" [ref=e208] [cursor=pointer]:
+          - img [ref=e209]
+        - button "Fit width" [ref=e214] [cursor=pointer]:
+          - img [ref=e215]
+        - combobox "View mode" [ref=e219]:
+          - option "Continuous" [selected]
+          - option "Horizontal"
+          - option "Single page"
+          - option "Two-up"
+          - option "Cover"
+    - generic [ref=e14]:
+      - button [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+      - button [ref=e26] [cursor=pointer]:
+        - img [ref=e27]
+  - generic [ref=e31]:
+    - complementary [ref=e220]:
+      - generic [ref=e221]:
+        - button "Select" [pressed] [ref=e222] [cursor=pointer]:
+          - img [ref=e223]
+        - button "Pan" [ref=e225] [cursor=pointer]:
+          - img [ref=e226]
+        - button "Zoom" [ref=e231] [cursor=pointer]:
+          - img [ref=e232]
+      - generic [ref=e235]:
+        - button "Edit text" [ref=e237] [cursor=pointer]:
+          - img [ref=e238]
+        - button "Edit objects" [ref=e240] [cursor=pointer]:
+          - img [ref=e241]
+      - generic [ref=e243]:
+        - button "Sticky note" [ref=e245] [cursor=pointer]:
+          - img [ref=e246]
+        - button "Text box" [ref=e249] [cursor=pointer]:
+          - img [ref=e250]
+        - button "Highlight" [ref=e252] [cursor=pointer]:
+          - img [ref=e253]
+        - button "Underline" [ref=e256] [cursor=pointer]:
+          - img [ref=e257]
+        - button "Strike through" [ref=e259] [cursor=pointer]:
+          - img [ref=e260]
+        - button "Squiggly" [ref=e263] [cursor=pointer]:
+          - img [ref=e264]
+        - button "Freehand" [ref=e268] [cursor=pointer]:
+          - img [ref=e269]
+        - button "Stamp" [ref=e271] [cursor=pointer]:
+          - img [ref=e272]
+      - generic [ref=e275]:
+        - button "Rectangle" [ref=e277] [cursor=pointer]:
+          - img [ref=e278]
+        - button "Ellipse" [ref=e280] [cursor=pointer]:
+          - img [ref=e281]
+        - button "Line" [ref=e283] [cursor=pointer]:
+          - img [ref=e284]
+        - button "Arrow" [ref=e285] [cursor=pointer]:
+          - img [ref=e286]
+        - button "Polygon" [ref=e288] [cursor=pointer]:
+          - img [ref=e289]
+        - button "Polyline" [ref=e293] [cursor=pointer]:
+          - img [ref=e294]
+      - generic [ref=e298]:
+        - button "Text field" [ref=e300] [cursor=pointer]:
+          - img [ref=e301]
+        - button "Checkbox" [ref=e303] [cursor=pointer]:
+          - img [ref=e304]
+        - button "Radio" [ref=e307] [cursor=pointer]:
+          - img [ref=e308]
+        - button "Dropdown" [ref=e311] [cursor=pointer]:
+          - img [ref=e312]
+        - button "List box" [ref=e313] [cursor=pointer]:
+          - img [ref=e314]
+        - button "Button" [ref=e317] [cursor=pointer]:
+          - img [ref=e318]
+        - button "Signature field" [ref=e324] [cursor=pointer]:
+          - img [ref=e325]
+      - generic [ref=e328]:
+        - button "Sign" [ref=e330] [cursor=pointer]:
+          - img [ref=e331]
+        - button "Redact" [ref=e334] [cursor=pointer]:
+          - img [ref=e335]
+      - button "Crop pages" [ref=e342] [cursor=pointer]:
+        - img [ref=e343]
+      - generic [ref=e346]:
+        - button "Measure distance" [ref=e348] [cursor=pointer]:
+          - img [ref=e349]
+        - button "Measure perimeter" [ref=e355] [cursor=pointer]:
+          - img [ref=e356]
+        - button "Measure area" [ref=e362] [cursor=pointer]:
+          - img [ref=e363]
+    - complementary [ref=e369]:
+      - navigation [ref=e370]:
+        - button "Pages" [ref=e371] [cursor=pointer]:
+          - img [ref=e372]
+        - button "Bookmarks" [ref=e376] [cursor=pointer]:
+          - img [ref=e377]
+        - button "Attachments" [ref=e379] [cursor=pointer]:
+          - img [ref=e380]
+        - button "Layers" [ref=e382] [cursor=pointer]:
+          - img [ref=e383]
+      - generic [ref=e387]:
+        - generic [ref=e388]: Pages
+        - generic [ref=e390]:
+          - generic [ref=e391]:
+            - button "page 1 1" [ref=e392]:
+              - img "page 1" [ref=e394]
+              - generic [ref=e395]:
+                - generic [ref=e396]: "1"
+                - generic [ref=e397]:
+                  - button "Rotate left" [ref=e398] [cursor=pointer]:
+                    - img [ref=e399]
+                  - button "Rotate right" [ref=e402] [cursor=pointer]:
+                    - img [ref=e403]
+                  - button "Delete" [ref=e406] [cursor=pointer]:
+                    - img [ref=e407]
+            - button "page 2 2" [ref=e410]:
+              - img "page 2" [ref=e412]
+              - generic [ref=e413]:
+                - generic [ref=e414]: "2"
+                - generic [ref=e415]:
+                  - button "Rotate left" [ref=e416] [cursor=pointer]:
+                    - img [ref=e417]
+                  - button "Rotate right" [ref=e420] [cursor=pointer]:
+                    - img [ref=e421]
+                  - button "Delete" [ref=e424] [cursor=pointer]:
+                    - img [ref=e425]
+            - button "page 3 3" [ref=e428]:
+              - img "page 3" [ref=e430]
+              - generic [ref=e431]:
+                - generic [ref=e432]: "3"
+                - generic [ref=e433]:
+                  - button "Rotate left" [ref=e434] [cursor=pointer]:
+                    - img [ref=e435]
+                  - button "Rotate right" [ref=e438] [cursor=pointer]:
+                    - img [ref=e439]
+                  - button "Delete" [ref=e442] [cursor=pointer]:
+                    - img [ref=e443]
+          - status [ref=e446]
+    - main [ref=e32]:
+      - generic [ref=e448]:
+        - generic [ref=e453]: "Bengaluru,India,560037 +91-8197766077 harisyamm@hotmail.com Young and professionally qualified Software Engineer, with 10+ years of work experience in the Development, Analysis, Design and Maintenance of applications in .Net, .Net Core, Azure and Java. Willing to work in a reputed organization where I can utilize my technical skills to the maximum benefit of the organization and myself. SCHOLASTIC Bachelor of Technology : Computer Science & Engineering Mahatma Gandhi University - Kottayam, Kerala, India, 2012 HARISYAM MURUKAN CERTIFICATIONS Microsoft Certified Azure Developer Associate CORE QUALIFICATIONS Azure Consultant • .Net Consultant • SQL Server • Software Development • Software Maintenance and Production Support • DevOps Engineer • Project Management • Team Lead • Software Architect • Problem-solving • Communication skills • PROFILE SNAPSHOT Having 10 years of experience in all phases of Software Development including Analysis, Design, Study, Programming, Testing, Implementation and Maintenance. • Design, development and deployment of cloud solutions implementing complex business requirements using Azure Functions, Azure Databricks, Azure Service Bus, Azure Event Hubs, Azure Application Insights, Azure App Config, Azure Key Vault , Azure Kubernetes Service(AKS), Azure Container Registry, Docker Containerisation etc . 10 years of experience in Microsoft .NET framework developing Web / Client – Server applications using C#, ASP.NET MVC, .Net Core, Web API, LINQ, ENTITY FRAMEWORK, Java, Spring Boot etc. • Implementation of Continuous Integration and Continuous Delivery(CI/CD) using Azure DevOps using YAML multistage pipelines, PowerShell and Bash scripts . • Development of infrastructure using Terraform and ARM templates. • Worked extensively with JavaScript, jQuery, Web API, Microservices, Java Spring Boot, RabbitMQ and Functional programming • Good experience in writing back-end business logic using Stored Procedures and Functions in SQL Server . • CAREER CONTOUR Consultant Microsoft - Bangalore 06/2020 - Current Senior Software Engineer Danske IT - Bangalore 04/2019 - 06/2020 Senior Software Engineer IHS MARKIT - Bangalore 09/2016 - 03/2019"
+        - generic [ref=e460]: "Senior Software Engineer Mindtree Ltd - Bangalore 03/2015 - 03/2016 Software Engineer Zerone-Consulting Pvt Ltd - Cochin 09/2012 - 03/2015 PROJECT CONTRIBUTIONS Name: FedEx Client: FedEx Description: Transportation, e-commerce and Delivery services. Consume the stream data, transform the data. Generate reports, track shipments and shipment delivery prediction Environment: Azure Function Apps, Azure Databricks, Azure Kubernetes Services, Cosmos DB, Redis Cache, Java, Spring boot, Azure DevOps Roles & Responsibilities: Team Lead, Individual contributor Leading a team of 10 consultants. Performance analysis and customer experience improvement. Leading a technical team of consultants for IaaS, SaaS, PaaS platforms. Architecting Microsoft Azure solutions across multiple technologies. Design, development and deployment of different microservices. Find solutions for complex requirements by doing Spike activities. Design discussions with architects and team leads. Mentoring junior members in the team. Duration: 2 Years ************************************************************ Name: Bookkeeping & Accounting Client: Danske Bank Description: Bookkeeping and accounting system for the Danske bank trades. Environment: SQL SERVER 2016, Web API, RabbitMQ Micro services, Entity framework Roles & Responsibilities: Development Lead, Individual contributor Leading a team of 5 developers. Performance analysis and customer experience improvement. Design development and deployment of multiple microservices. Mentoring junior members in the team. Duration: 10 Months ************************************************************ Name: EDMW Client: Various Banking and Insurance companies Description: It's an Enterprise Data Management and Warehouse system. Analyze the unstructured data, Enrich and automate it to various Databases. Generate meaningful transaction and position inquiries with the enriched data Environment: SQL SERVER 2008, ASP.Net MVC4, Web API, jQuery, Ajax, Micro Services, Entity framework Roles & Responsibilities: Senior Product Engineer, Module Lead Design development and deployment of various microservices, Customer support Duration: 2 Years 7 Months *********************************************************************** * Name: Online Account Origination(OAO) Client: Synovus Description: Online Account Origination is a website for Credit Card Application. User can apply for Credit Cards of Synovus Bank through online. Environment: ASP.Net MVC4, SQL SERVER 2008 R2 , jQuery, Ajax, Web services, Entity framework Role: Senior Developer. Development of application from the scratch."
+        - generic [ref=e467]: "Duration: 8 months ************************************************************ Name: Synovus Matrix Client: Synovus Description: Synovus Matrix is a loan application for the Synovus users. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, Entity framework Role: Senior Developer Duration: 4 months ************************************************************ Name: TheClm.org Client: Claims And Litigation Management Alliance Description: TheCLM.org is a website which is created to meet the needs of professionals in the claims and litigation management industries and also an Event management site. Handles Event registration, Jobs, Invoicing. Implemented Elastic Load Balancing. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, SSRS, Entity framework Roles & Responsibilities: Developer Duration: 2 Years ************************************************************ Name: Invoice Prep Client: Invoice Prep Description: Invoice prep is a group of professionals who have worked in the litigation management and e-billing arena for years. Invoice prep is an online invoice preparation tool for law firms which will help them to improve their profitability by preparing the invoice that meets their clients billing and litigation management guidelines. Environment: ASP.NET MVC4, SQL SERVER 2008, jQuery Role: Developer Duration: 3 months ************************************************************ Name: CSAS Client: Harbour Results Description: Client Site Assessment System(CSAS) is a Survey tool for the Harbour Results. Environment: ASP.Net MVC3, SQL Server 2008, Telerik and Kendo UIs for MVC jQuery, Ajax, JavaScript Role: Developer Duration: 3 Months ************************************************************ Name: WMA Personal Finance Planner Client: Wealth Merchants Australia Description: Personal Finance planner is a budgeting and expense planner software for the Wealth Merchants Australia. Environment: WinForms, SQLite, N Hibernate. Role: Developer Duration: 1 month"
+    - complementary [ref=e470]:
+      - navigation [ref=e471]:
+        - button "Properties" [ref=e472] [cursor=pointer]:
+          - img [ref=e473]
+        - button "Comments" [ref=e474] [cursor=pointer]:
+          - img [ref=e475]
+        - button "Pages" [ref=e477] [cursor=pointer]:
+          - img [ref=e478]
+        - button "Forms" [ref=e482] [cursor=pointer]:
+          - img [ref=e483]
+        - button "Stamps" [ref=e485] [cursor=pointer]:
+          - img [ref=e486]
+        - button "Sign" [ref=e489] [cursor=pointer]:
+          - img [ref=e490]
+        - button "Redact" [ref=e493] [cursor=pointer]:
+          - img [ref=e494]
+        - button "OCR & A11y" [ref=e499] [cursor=pointer]:
+          - img [ref=e500]
+        - button "Production" [ref=e505] [cursor=pointer]:
+          - img [ref=e506]
+      - generic [ref=e509]:
+        - generic [ref=e510]:
+          - generic [ref=e511]:
+            - generic [ref=e512]: Pages
+            - generic [ref=e513]: resize ⇔
+          - generic [ref=e586]:
+            - generic [ref=e587]: Current page 1 of 3.
+            - generic [ref=e588]:
+              - button "Rotate left" [ref=e589] [cursor=pointer]:
+                - img [ref=e590]
+                - text: Rotate left
+              - button "Rotate right" [ref=e593] [cursor=pointer]:
+                - img [ref=e594]
+                - text: Rotate right
+              - button "Delete page" [ref=e597] [cursor=pointer]:
+                - img [ref=e598]
+                - text: Delete page
+              - button "Restore deleted" [ref=e601] [cursor=pointer]
+            - generic [ref=e603]:
+              - button "Split document" [ref=e604] [cursor=pointer]:
+                - img [ref=e605]
+                - text: Split document
+              - button "Merge with another PDF" [ref=e611] [cursor=pointer]:
+                - img [ref=e612]
+                - text: Merge with another PDF
+              - button "Crop tool" [ref=e619] [cursor=pointer]:
+                - img [ref=e620]
+                - text: Crop tool
+              - button "Auto-trim this page" [ref=e623] [cursor=pointer]:
+                - img [ref=e624]
+                - text: Auto-trim this page
+              - button "Auto-trim ALL pages" [active] [ref=e627] [cursor=pointer]:
+                - img [ref=e628]
+                - text: Auto-trim ALL pages
+              - button "Insert blank after current" [ref=e631] [cursor=pointer]:
+                - img [ref=e632]
+                - text: Insert blank after current
+              - button "Reset order" [ref=e635] [cursor=pointer]:
+                - img [ref=e636]
+                - text: Reset order
+        - generic "Drag to resize" [ref=e574]
+  - contentinfo [ref=e165]:
+    - generic [ref=e166]: Page 1 of 3
+    - generic [ref=e167]: Zoom 156%
+    - generic [ref=e168]: Mode continuousV
+    - generic [ref=e169]: Tool select
+    - generic [ref=e170]: Annotations 3
+    - generic [ref=e171]: Fields 0
+    - generic [ref=e575]: PDF 1.4
+  - generic [ref=e576]:
+    - generic [ref=e639]:
+      - img [ref=e640]
+      - generic [ref=e642]: Auto-trimming all pages…
+      - button [ref=e643] [cursor=pointer]:
+        - img [ref=e644]
+    - generic [ref=e647]:
+      - img [ref=e648]
+      - generic [ref=e651]: Auto-trimmed 3 page(s).
+      - button [ref=e652] [cursor=pointer]:
+        - img [ref=e653]
