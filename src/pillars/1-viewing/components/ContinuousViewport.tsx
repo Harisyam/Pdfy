@@ -19,6 +19,7 @@ interface PageMeta {
   width: number;
   height: number;
   rotation: 0 | 90 | 180 | 270;
+  crop?: { x: number; y: number; width: number; height: number };
 }
 
 export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
@@ -29,6 +30,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
   const highDpi = useStore((s) => s.viewport.highDpi);
   const pageOrder = useStore((s) => s.doc?.pageOrder ?? []);
   const pageRotations = useStore((s) => s.doc?.pageRotations ?? {});
+  const pageCrops = useStore((s) => s.doc?.pageCrops ?? {});
   const showGrid = useStore((s) => s.viewport.showGrid);
   const setVisibleRange = useStore((s) => s.setVisibleRange);
   const goToPage = useStore((s) => s.goToPage);
@@ -68,6 +70,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
           width: rotated ? size.width : size.height,
           height: rotated ? size.height : size.width,
           rotation: totalRotation,
+          crop: pageCrops[sourceIdx],
         });
       }
       if (!cancelled) setPageMetas(metas);
@@ -84,13 +87,16 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
     let y = pageGap;
     let x = pageGap;
     return pageMetas.map((m) => {
-      const w = m.width * zoom;
-      const h = m.height * zoom;
+      // If a crop is set, render the page sized to the crop bounds (not full page).
+      const displayW = m.crop ? m.crop.width : m.width;
+      const displayH = m.crop ? m.crop.height : m.height;
+      const w = displayW * zoom;
+      const h = displayH * zoom;
       const top = y;
       const left = x;
       if (mode === 'continuousH') x += w + pageGap;
       else y += h + pageGap;
-      return { ...m, top, left, w, h };
+      return { ...m, top, left, w, h, displayW, displayH };
     });
   }, [pageMetas, zoom, pageGap, mode]);
 
@@ -186,6 +192,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                 left: mode === 'continuousH' ? p.left : `calc(50% - ${p.w / 2}px)`,
                 width: p.w,
                 height: p.h,
+                overflow: p.crop ? 'hidden' : 'visible',
               }}
             >
               {p.pageIndex < 0 ? (
@@ -193,6 +200,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                   Blank page
                 </div>
               ) : inWindow ? (
+                <div style={p.crop ? { transform: `translate(${-p.crop.x * zoom}px, ${-p.crop.y * zoom}px)` } : undefined}>
                 <PageRenderer
                   doc={doc}
                   pageIndex={p.pageIndex}
@@ -215,6 +223,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                     </>
                   )}
                 </PageRenderer>
+                </div>
               ) : (
                 <div className="w-full h-full bg-page/40 shadow-page" />
               )}

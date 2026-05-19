@@ -9,8 +9,9 @@ import { exportCurrentDocument } from '@/core/pdf/exportDocument';
 import { imagesToPdf } from './combine/ImageToPdf';
 import { ActionWizardDialog } from './automation/ActionWizardDialog';
 import { CompareDialog } from './compare/CompareDialog';
+import { MetadataDialog } from './metadata/MetadataDialog';
 
-type Op = null | 'header' | 'footer' | 'watermark' | 'bates' | 'pdfa' | 'combine' | 'wizard' | 'compare';
+type Op = null | 'header' | 'footer' | 'watermark' | 'bates' | 'pdfa' | 'combine' | 'wizard' | 'compare' | 'metadata';
 
 export function ProductionPanel() {
   const doc = useStore((s) => s.doc);
@@ -59,8 +60,8 @@ export function ProductionPanel() {
       </Button>
 
       <SectionLabel>Metadata</SectionLabel>
-      <Button size="sm" variant="secondary" onClick={() => toast('XMP / Document Properties editor is included in the Metadata dialog.', 'info')}>
-        <Tag size={12} /> Edit metadata
+      <Button size="sm" variant="secondary" disabled={!doc} onClick={() => setOp('metadata')}>
+        <Tag size={12} /> Edit document properties
       </Button>
 
       <PaginationDialog open={op === 'header'} title="Add header" position="top-center" onClose={() => setOp(null)} />
@@ -71,6 +72,7 @@ export function ProductionPanel() {
       <CombineDialog open={op === 'combine'} onClose={() => setOp(null)} />
       {op === 'wizard' && <ActionWizardDialog open onOpenChange={(o) => !o && setOp(null)} />}
       {op === 'compare' && <CompareDialog open onOpenChange={(o) => !o && setOp(null)} />}
+      {op === 'metadata' && <MetadataDialog open onOpenChange={(o) => !o && setOp(null)} />}
     </div>
   );
 }
