@@ -1,0 +1,328 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: P
+      - generic [ref=e7]: Pdfy
+    - generic [ref=e8]:
+      - button "Open" [ref=e9] [cursor=pointer]:
+        - img [ref=e10]
+        - text: Open
+      - button "Save" [ref=e172] [cursor=pointer]:
+        - img [ref=e173]
+        - text: Save
+      - button [disabled]:
+        - img
+      - button [disabled]:
+        - img
+    - generic [ref=e177]:
+      - generic "cv.pdf" [ref=e178]:
+        - img [ref=e179]
+        - generic [ref=e182]: cv.pdf
+      - generic [ref=e183]:
+        - button "First page" [disabled] [ref=e184]:
+          - img [ref=e185]
+        - button "Previous page" [ref=e188] [cursor=pointer]:
+          - img [ref=e189]
+        - spinbutton [ref=e191]: "1"
+        - generic [ref=e192]: / 3
+        - button "Next page" [ref=e193] [cursor=pointer]:
+          - img [ref=e194]
+        - button "Last page" [ref=e196] [cursor=pointer]:
+          - img [ref=e197]
+      - generic [ref=e200]:
+        - button "Zoom out" [ref=e201] [cursor=pointer]:
+          - img [ref=e202]
+        - textbox [ref=e203]: 156%
+        - button "Zoom in" [ref=e204] [cursor=pointer]:
+          - img [ref=e205]
+        - button "Fit page" [ref=e207] [cursor=pointer]:
+          - img [ref=e208]
+        - button "Fit width" [ref=e213] [cursor=pointer]:
+          - img [ref=e214]
+        - combobox "View mode" [ref=e218]:
+          - option "Continuous" [selected]
+          - option "Horizontal"
+          - option "Single page"
+          - option "Two-up"
+          - option "Cover"
+    - generic [ref=e14]:
+      - button [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+      - button [ref=e26] [cursor=pointer]:
+        - img [ref=e27]
+  - generic [ref=e31]:
+    - complementary [ref=e219]:
+      - generic [ref=e220]:
+        - generic [ref=e221]: Navigate
+        - button "Select" [pressed] [ref=e222] [cursor=pointer]:
+          - img [ref=e223]
+          - generic [ref=e225]: Select
+        - button "Pan" [ref=e226] [cursor=pointer]:
+          - img [ref=e227]
+          - generic [ref=e232]: Pan
+        - button "Zoom" [ref=e233] [cursor=pointer]:
+          - img [ref=e234]
+          - generic [ref=e237]: Zoom
+      - generic [ref=e238]:
+        - generic [ref=e240]: Edit
+        - button "Edit text" [ref=e241] [cursor=pointer]:
+          - img [ref=e242]
+          - generic [ref=e244]: Edit text
+        - button "Edit images" [ref=e245] [cursor=pointer]:
+          - img [ref=e246]
+          - generic [ref=e248]: Edit images
+        - button "Insert image" [ref=e249] [cursor=pointer]:
+          - img [ref=e250]
+          - generic [ref=e254]: Insert image
+      - generic [ref=e255]:
+        - generic [ref=e257]: Annotate
+        - button "Sticky note" [ref=e258] [cursor=pointer]:
+          - img [ref=e259]
+          - generic [ref=e262]: Sticky note
+        - button "Text box" [ref=e263] [cursor=pointer]:
+          - img [ref=e264]
+          - generic [ref=e266]: Text box
+        - button "Highlight" [ref=e267] [cursor=pointer]:
+          - img [ref=e268]
+          - generic [ref=e271]: Highlight
+        - button "Underline" [ref=e272] [cursor=pointer]:
+          - img [ref=e273]
+          - generic [ref=e275]: Underline
+        - button "Strike through" [ref=e276] [cursor=pointer]:
+          - img [ref=e277]
+          - generic [ref=e280]: Strike through
+        - button "Squiggly" [ref=e281] [cursor=pointer]:
+          - img [ref=e282]
+          - generic [ref=e286]: Squiggly
+        - button "Freehand" [ref=e287] [cursor=pointer]:
+          - img [ref=e288]
+          - generic [ref=e290]: Freehand
+        - button "Stamp" [ref=e291] [cursor=pointer]:
+          - img [ref=e292]
+          - generic [ref=e295]: Stamp
+      - generic [ref=e296]:
+        - generic [ref=e298]: Shapes
+        - button "Rectangle" [ref=e299] [cursor=pointer]:
+          - img [ref=e300]
+          - generic [ref=e302]: Rectangle
+        - button "Ellipse" [ref=e303] [cursor=pointer]:
+          - img [ref=e304]
+          - generic [ref=e306]: Ellipse
+        - button "Line" [ref=e307] [cursor=pointer]:
+          - img [ref=e308]
+          - generic [ref=e309]: Line
+        - button "Arrow" [ref=e310] [cursor=pointer]:
+          - img [ref=e311]
+          - generic [ref=e313]: Arrow
+        - button "Polygon" [ref=e314] [cursor=pointer]:
+          - img [ref=e315]
+          - generic [ref=e319]: Polygon
+        - button "Polyline" [ref=e320] [cursor=pointer]:
+          - img [ref=e321]
+          - generic [ref=e325]: Polyline
+      - generic [ref=e326]:
+        - generic [ref=e328]: Forms
+        - button "Text field" [ref=e329] [cursor=pointer]:
+          - img [ref=e330]
+          - generic [ref=e332]: Text field
+        - button "Checkbox" [ref=e333] [cursor=pointer]:
+          - img [ref=e334]
+          - generic [ref=e337]: Checkbox
+        - button "Radio" [ref=e338] [cursor=pointer]:
+          - img [ref=e339]
+          - generic [ref=e342]: Radio
+        - button "Dropdown" [ref=e343] [cursor=pointer]:
+          - img [ref=e344]
+          - generic [ref=e345]: Dropdown
+        - button "List box" [ref=e346] [cursor=pointer]:
+          - img [ref=e347]
+          - generic [ref=e350]: List box
+        - button "Button" [ref=e351] [cursor=pointer]:
+          - img [ref=e352]
+          - generic [ref=e358]: Button
+        - button "Signature field" [ref=e359] [cursor=pointer]:
+          - img [ref=e360]
+          - generic [ref=e363]: Signature field
+      - generic [ref=e364]:
+        - generic [ref=e366]: Secure
+        - button "Sign" [ref=e367] [cursor=pointer]:
+          - img [ref=e368]
+          - generic [ref=e371]: Sign
+        - button "Redact" [ref=e372] [cursor=pointer]:
+          - img [ref=e373]
+          - generic [ref=e378]: Redact
+      - generic [ref=e379]:
+        - generic [ref=e381]: Pages
+        - button "Crop pages" [ref=e382] [cursor=pointer]:
+          - img [ref=e383]
+          - generic [ref=e386]: Crop pages
+      - generic [ref=e387]:
+        - generic [ref=e389]: Measure
+        - button "Measure distance" [ref=e390] [cursor=pointer]:
+          - img [ref=e391]
+          - generic [ref=e397]: Measure distance
+        - button "Measure perimeter" [ref=e398] [cursor=pointer]:
+          - img [ref=e399]
+          - generic [ref=e405]: Measure perimeter
+        - button "Measure area" [ref=e406] [cursor=pointer]:
+          - img [ref=e407]
+          - generic [ref=e413]: Measure area
+    - complementary [ref=e414]:
+      - navigation [ref=e415]:
+        - button "Pages" [ref=e416] [cursor=pointer]:
+          - img [ref=e417]
+        - button "Bookmarks" [ref=e421] [cursor=pointer]:
+          - img [ref=e422]
+        - button "Attachments" [ref=e424] [cursor=pointer]:
+          - img [ref=e425]
+        - button "Layers" [ref=e427] [cursor=pointer]:
+          - img [ref=e428]
+      - generic [ref=e432]:
+        - generic [ref=e433]: Pages
+        - generic [ref=e435]:
+          - generic [ref=e436]:
+            - button "page 1 1" [ref=e437]:
+              - img "page 1" [ref=e439]
+              - generic [ref=e440]:
+                - generic [ref=e441]: "1"
+                - generic [ref=e442]:
+                  - button "Rotate left" [ref=e443] [cursor=pointer]:
+                    - img [ref=e444]
+                  - button "Rotate right" [ref=e447] [cursor=pointer]:
+                    - img [ref=e448]
+                  - button "Delete" [ref=e451] [cursor=pointer]:
+                    - img [ref=e452]
+            - button "page 2 2" [ref=e455]:
+              - img "page 2" [ref=e457]
+              - generic [ref=e458]:
+                - generic [ref=e459]: "2"
+                - generic [ref=e460]:
+                  - button "Rotate left" [ref=e461] [cursor=pointer]:
+                    - img [ref=e462]
+                  - button "Rotate right" [ref=e465] [cursor=pointer]:
+                    - img [ref=e466]
+                  - button "Delete" [ref=e469] [cursor=pointer]:
+                    - img [ref=e470]
+            - button "page 3 3" [ref=e473]:
+              - img "page 3" [ref=e475]
+              - generic [ref=e476]:
+                - generic [ref=e477]: "3"
+                - generic [ref=e478]:
+                  - button "Rotate left" [ref=e479] [cursor=pointer]:
+                    - img [ref=e480]
+                  - button "Rotate right" [ref=e483] [cursor=pointer]:
+                    - img [ref=e484]
+                  - button "Delete" [ref=e487] [cursor=pointer]:
+                    - img [ref=e488]
+          - status [ref=e491]
+    - main [ref=e32]:
+      - generic [ref=e493]:
+        - generic [ref=e498]: "Bengaluru,India,560037 +91-8197766077 harisyamm@hotmail.com Young and professionally qualified Software Engineer, with 10+ years of work experience in the Development, Analysis, Design and Maintenance of applications in .Net, .Net Core, Azure and Java. Willing to work in a reputed organization where I can utilize my technical skills to the maximum benefit of the organization and myself. SCHOLASTIC Bachelor of Technology : Computer Science & Engineering Mahatma Gandhi University - Kottayam, Kerala, India, 2012 HARISYAM MURUKAN CERTIFICATIONS Microsoft Certified Azure Developer Associate CORE QUALIFICATIONS Azure Consultant • .Net Consultant • SQL Server • Software Development • Software Maintenance and Production Support • DevOps Engineer • Project Management • Team Lead • Software Architect • Problem-solving • Communication skills • PROFILE SNAPSHOT Having 10 years of experience in all phases of Software Development including Analysis, Design, Study, Programming, Testing, Implementation and Maintenance. • Design, development and deployment of cloud solutions implementing complex business requirements using Azure Functions, Azure Databricks, Azure Service Bus, Azure Event Hubs, Azure Application Insights, Azure App Config, Azure Key Vault , Azure Kubernetes Service(AKS), Azure Container Registry, Docker Containerisation etc . 10 years of experience in Microsoft .NET framework developing Web / Client – Server applications using C#, ASP.NET MVC, .Net Core, Web API, LINQ, ENTITY FRAMEWORK, Java, Spring Boot etc. • Implementation of Continuous Integration and Continuous Delivery(CI/CD) using Azure DevOps using YAML multistage pipelines, PowerShell and Bash scripts . • Development of infrastructure using Terraform and ARM templates. • Worked extensively with JavaScript, jQuery, Web API, Microservices, Java Spring Boot, RabbitMQ and Functional programming • Good experience in writing back-end business logic using Stored Procedures and Functions in SQL Server . • CAREER CONTOUR Consultant Microsoft - Bangalore 06/2020 - Current Senior Software Engineer Danske IT - Bangalore 04/2019 - 06/2020 Senior Software Engineer IHS MARKIT - Bangalore 09/2016 - 03/2019"
+        - generic [ref=e505]: "Senior Software Engineer Mindtree Ltd - Bangalore 03/2015 - 03/2016 Software Engineer Zerone-Consulting Pvt Ltd - Cochin 09/2012 - 03/2015 PROJECT CONTRIBUTIONS Name: FedEx Client: FedEx Description: Transportation, e-commerce and Delivery services. Consume the stream data, transform the data. Generate reports, track shipments and shipment delivery prediction Environment: Azure Function Apps, Azure Databricks, Azure Kubernetes Services, Cosmos DB, Redis Cache, Java, Spring boot, Azure DevOps Roles & Responsibilities: Team Lead, Individual contributor Leading a team of 10 consultants. Performance analysis and customer experience improvement. Leading a technical team of consultants for IaaS, SaaS, PaaS platforms. Architecting Microsoft Azure solutions across multiple technologies. Design, development and deployment of different microservices. Find solutions for complex requirements by doing Spike activities. Design discussions with architects and team leads. Mentoring junior members in the team. Duration: 2 Years ************************************************************ Name: Bookkeeping & Accounting Client: Danske Bank Description: Bookkeeping and accounting system for the Danske bank trades. Environment: SQL SERVER 2016, Web API, RabbitMQ Micro services, Entity framework Roles & Responsibilities: Development Lead, Individual contributor Leading a team of 5 developers. Performance analysis and customer experience improvement. Design development and deployment of multiple microservices. Mentoring junior members in the team. Duration: 10 Months ************************************************************ Name: EDMW Client: Various Banking and Insurance companies Description: It's an Enterprise Data Management and Warehouse system. Analyze the unstructured data, Enrich and automate it to various Databases. Generate meaningful transaction and position inquiries with the enriched data Environment: SQL SERVER 2008, ASP.Net MVC4, Web API, jQuery, Ajax, Micro Services, Entity framework Roles & Responsibilities: Senior Product Engineer, Module Lead Design development and deployment of various microservices, Customer support Duration: 2 Years 7 Months *********************************************************************** * Name: Online Account Origination(OAO) Client: Synovus Description: Online Account Origination is a website for Credit Card Application. User can apply for Credit Cards of Synovus Bank through online. Environment: ASP.Net MVC4, SQL SERVER 2008 R2 , jQuery, Ajax, Web services, Entity framework Role: Senior Developer. Development of application from the scratch."
+        - generic [ref=e512]: "Duration: 8 months ************************************************************ Name: Synovus Matrix Client: Synovus Description: Synovus Matrix is a loan application for the Synovus users. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, Entity framework Role: Senior Developer Duration: 4 months ************************************************************ Name: TheClm.org Client: Claims And Litigation Management Alliance Description: TheCLM.org is a website which is created to meet the needs of professionals in the claims and litigation management industries and also an Event management site. Handles Event registration, Jobs, Invoicing. Implemented Elastic Load Balancing. Environment: ASP.Net MVC4, SQL SERVER 2008 R2, jQuery, Ajax, Web services, SSRS, Entity framework Roles & Responsibilities: Developer Duration: 2 Years ************************************************************ Name: Invoice Prep Client: Invoice Prep Description: Invoice prep is a group of professionals who have worked in the litigation management and e-billing arena for years. Invoice prep is an online invoice preparation tool for law firms which will help them to improve their profitability by preparing the invoice that meets their clients billing and litigation management guidelines. Environment: ASP.NET MVC4, SQL SERVER 2008, jQuery Role: Developer Duration: 3 months ************************************************************ Name: CSAS Client: Harbour Results Description: Client Site Assessment System(CSAS) is a Survey tool for the Harbour Results. Environment: ASP.Net MVC3, SQL Server 2008, Telerik and Kendo UIs for MVC jQuery, Ajax, JavaScript Role: Developer Duration: 3 Months ************************************************************ Name: WMA Personal Finance Planner Client: Wealth Merchants Australia Description: Personal Finance planner is a budgeting and expense planner software for the Wealth Merchants Australia. Environment: WinForms, SQLite, N Hibernate. Role: Developer Duration: 1 month"
+    - complementary [ref=e515]:
+      - navigation [ref=e516]:
+        - button "Properties" [ref=e517] [cursor=pointer]:
+          - img [ref=e518]
+        - button "Comments" [ref=e519] [cursor=pointer]:
+          - img [ref=e520]
+        - button "Pages" [ref=e522] [cursor=pointer]:
+          - img [ref=e523]
+        - button "Forms" [ref=e527] [cursor=pointer]:
+          - img [ref=e528]
+        - button "Stamps" [ref=e530] [cursor=pointer]:
+          - img [ref=e531]
+        - button "Sign" [ref=e534] [cursor=pointer]:
+          - img [ref=e535]
+        - button "Redact" [ref=e538] [cursor=pointer]:
+          - img [ref=e539]
+        - button "OCR & A11y" [ref=e544] [cursor=pointer]:
+          - img [ref=e545]
+        - button "Production" [ref=e550] [cursor=pointer]:
+          - img [ref=e551]
+      - generic [ref=e554]:
+        - generic [ref=e555]:
+          - generic [ref=e556]:
+            - generic [ref=e557]: Properties
+            - generic [ref=e558]: resize ⇔
+          - generic [ref=e560]:
+            - generic [ref=e561]:
+              - img [ref=e562]
+              - text: "Tool:"
+              - generic [ref=e563]: select
+            - generic [ref=e564]:
+              - generic [ref=e565]: Color
+              - generic [ref=e566]:
+                - textbox [ref=e567]: "#ffeb3b"
+                - textbox [ref=e568]: "#ffeb3b"
+            - generic [ref=e570]:
+              - button "#000000" [ref=e571] [cursor=pointer]
+              - button "#1f2937" [ref=e572] [cursor=pointer]
+              - button "#374151" [ref=e573] [cursor=pointer]
+              - button "#6b7280" [ref=e574] [cursor=pointer]
+              - button "#9ca3af" [ref=e575] [cursor=pointer]
+              - button "#d1d5db" [ref=e576] [cursor=pointer]
+              - button "#dc2626" [ref=e577] [cursor=pointer]
+              - button "#f97316" [ref=e578] [cursor=pointer]
+              - button "#f59e0b" [ref=e579] [cursor=pointer]
+              - button "#eab308" [ref=e580] [cursor=pointer]
+              - button "#84cc16" [ref=e581] [cursor=pointer]
+              - button "#22c55e" [ref=e582] [cursor=pointer]
+              - button "#10b981" [ref=e583] [cursor=pointer]
+              - button "#14b8a6" [ref=e584] [cursor=pointer]
+              - button "#06b6d4" [ref=e585] [cursor=pointer]
+              - button "#0ea5e9" [ref=e586] [cursor=pointer]
+              - button "#3b82f6" [ref=e587] [cursor=pointer]
+              - button "#6366f1" [ref=e588] [cursor=pointer]
+              - button "#8b5cf6" [ref=e589] [cursor=pointer]
+              - button "#a855f7" [ref=e590] [cursor=pointer]
+              - button "#d946ef" [ref=e591] [cursor=pointer]
+              - button "#ec4899" [ref=e592] [cursor=pointer]
+              - button "#f43f5e" [ref=e593] [cursor=pointer]
+              - button "#ffffff" [ref=e594] [cursor=pointer]
+            - generic [ref=e595]:
+              - generic [ref=e596]: Opacity
+              - generic [ref=e597]:
+                - slider [ref=e598]: "1"
+                - generic [ref=e599]: 100%
+            - generic [ref=e600]:
+              - generic [ref=e601]: Stroke width
+              - generic [ref=e602]:
+                - slider [ref=e603]: "2"
+                - generic [ref=e604]: "2.0"
+            - generic [ref=e605]:
+              - generic [ref=e606]: Font family
+              - generic [ref=e608]:
+                - combobox [ref=e609]:
+                  - option "Courier"
+                  - option "Helvetica" [selected]
+                  - option "Symbol"
+                  - option "Times"
+                  - option "ZapfDingbats"
+                - generic "Upload TTF/OTF" [ref=e610] [cursor=pointer]:
+                  - img [ref=e611]
+            - generic [ref=e614]:
+              - generic [ref=e615]: Font size
+              - generic [ref=e616]:
+                - spinbutton [ref=e617]: "12"
+                - generic [ref=e618]: pt
+        - generic "Drag to resize" [ref=e619]
+  - contentinfo [ref=e165]:
+    - generic [ref=e166]: Page 1 of 3
+    - generic [ref=e167]: Zoom 156%
+    - generic [ref=e168]: Mode continuousV
+    - generic [ref=e169]: Tool select
+    - generic [ref=e170]: Annotations 0
+    - generic [ref=e171]: Fields 0
+    - generic [ref=e620]:
+      - generic [ref=e621]: PDF 1.4
+      - generic "Saved (autosaved to IndexedDB)" [ref=e622]:
+        - img [ref=e623]
+        - text: saved
+  - generic [ref=e628]:
+    - img [ref=e629]
+    - generic [ref=e632]: Opened cv.pdf
+    - button [ref=e633] [cursor=pointer]:
+      - img [ref=e634]

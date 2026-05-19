@@ -4,6 +4,7 @@ import { PageRenderer } from '../rendering/PageRenderer';
 import { TextLayer } from '../rendering/TextLayerBuilder';
 import { useFitZoom } from '../hooks/useFitZoom';
 import { AnnotationOverlay } from '@/pillars/3-annotation/overlay/AnnotationOverlay';
+import { TextSelectionHighlight } from '@/pillars/3-annotation/overlay/TextSelectionHighlight';
 import { FormFieldsOverlay } from '@/pillars/4-forms/builder/FormFieldsOverlay';
 import { RedactionOverlay } from '@/pillars/6-security/redaction/RedactionOverlay';
 import { TextEditOverlay } from '@/pillars/2-editing/text/TextEditOverlay';
@@ -230,6 +231,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                   {({ width, height, scale }) => (
                     <>
                       <TextLayer doc={doc} pageIndex={p.pageIndex} zoom={scale} rotation={p.rotation} width={width} height={height} />
+                      <TextSelectionHighlight pageIndex={p.pageIndex} scale={scale} />
                       <AnnotationOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <FormFieldsOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <RedactionOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
