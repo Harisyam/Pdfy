@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
-import { Upload, Download, Save, FileText, Undo2, Redo2, Search, Type, Menu, Sun, Moon, Settings, MoreHorizontal, Printer } from 'lucide-react';
-import { printCurrentDocument } from '@/core/pdf/printDocument';
+import { useRef, useState, useEffect } from 'react';
+import { Upload, Download, Save, FileText, Undo2, Redo2, Search, Type, Menu, Sun, Moon, Settings, MoreHorizontal, Printer, Image as ImageIcon, FileImage } from 'lucide-react';
+import { printCurrentDocument, exportAllPagesAsPng } from '@/core/pdf/printDocument';
 import { useStore } from '@/stores';
 import { Button } from '@/ui/Button';
 import { Tooltip } from '@/ui/Tooltip';
@@ -129,12 +129,61 @@ export function TopBar({ onFind }: { onFind?: () => void } = {}) {
             {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
           </Button>
         </Tooltip>
-        <Tooltip label="More">
-          <Button size="icon" variant="ghost">
-            <MoreHorizontal size={14} />
-          </Button>
-        </Tooltip>
+        <MoreMenu doc={doc} toast={toast} />
       </div>
     </header>
+  );
+}
+
+function MoreMenu({ doc, toast }: { doc: any; toast: (msg: string, kind?: any) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function onDoc(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    if (open) document.addEventListener('mousedown', onDoc);
+    return () => document.removeEventListener('mousedown', onDoc);
+  }, [open]);
+
+  async function exportPng() {
+    if (!doc) return;
+    setOpen(false);
+    toast('Exporting pages to PNG…', 'info');
+    try {
+      await exportAllPagesAsPng(doc.doc, doc.name.replace(/\.pdf$/i, ''), 150);
+      toast('Exported PNG files.', 'success');
+    } catch (e: any) {
+      toast(`Export failed: ${e?.message ?? e}`, 'error');
+    }
+  }
+
+  return (
+    <div className="relative" ref={ref}>
+      <Tooltip label="More">
+        <Button size="icon" variant="ghost" onClick={() => setOpen((v) => !v)}>
+          <MoreHorizontal size={14} />
+        </Button>
+      </Tooltip>
+      {open && (
+        <div className="absolute right-0 top-9 z-50 min-w-[220px] bg-ink-900 border border-ink-700 rounded-md shadow-2xl py-1 text-[13px] animate-slide-up">
+          <button
+            onClick={exportPng}
+            disabled={!doc}
+            className="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-ink-700 disabled:opacity-40 text-ink-100 disabled:cursor-not-allowed"
+          >
+            <FileImage size={13} /> Export all pages as PNG
+          </button>
+          <a
+            href="https://github.com/Harisyam/Pdfy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-ink-700 text-ink-100"
+          >
+            <ImageIcon size={13} /> View on GitHub
+          </a>
+        </div>
+      )}
+    </div>
   );
 }
