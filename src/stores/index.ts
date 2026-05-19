@@ -193,7 +193,7 @@ const initialViewport: ViewportState = {
   visibleRange: [0, 0],
   mode: 'continuousV',
   scrollDir: 'vertical',
-  fit: 'width',
+  fit: 'page',
   highDpi: true,
   showGrid: false,
   showRulers: false,
