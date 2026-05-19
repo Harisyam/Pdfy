@@ -7,8 +7,10 @@ import { applyHeaderFooter, applyWatermark, applyBatesNumbering } from './pagina
 import { convertToPdfA } from './compliance/PdfAConverter';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
 import { imagesToPdf } from './combine/ImageToPdf';
+import { ActionWizardDialog } from './automation/ActionWizardDialog';
+import { CompareDialog } from './compare/CompareDialog';
 
-type Op = null | 'header' | 'footer' | 'watermark' | 'bates' | 'pdfa' | 'combine';
+type Op = null | 'header' | 'footer' | 'watermark' | 'bates' | 'pdfa' | 'combine' | 'wizard' | 'compare';
 
 export function ProductionPanel() {
   const doc = useStore((s) => s.doc);
@@ -37,7 +39,7 @@ export function ProductionPanel() {
       </Button>
 
       <SectionLabel>Compare</SectionLabel>
-      <Button size="sm" variant="secondary" onClick={() => toast('Compare Documents opens a second-document picker — wired in Phase 8 next iteration.', 'info')}>
+      <Button size="sm" variant="secondary" disabled={!doc} onClick={() => setOp('compare')}>
         <Diff size={12} /> Compare PDFs
       </Button>
 
@@ -47,8 +49,8 @@ export function ProductionPanel() {
       </Button>
 
       <SectionLabel>Action Wizard</SectionLabel>
-      <Button size="sm" variant="secondary" onClick={() => toast('Recipe runner ships in Phase 8 next iteration.', 'info')}>
-        <Workflow size={12} /> Run batch action
+      <Button size="sm" variant="secondary" disabled={!doc} onClick={() => setOp('wizard')}>
+        <Workflow size={12} /> Action wizard
       </Button>
 
       <SectionLabel>Measure</SectionLabel>
@@ -67,6 +69,8 @@ export function ProductionPanel() {
       <BatesDialog open={op === 'bates'} onClose={() => setOp(null)} />
       <PdfADialog open={op === 'pdfa'} onClose={() => setOp(null)} />
       <CombineDialog open={op === 'combine'} onClose={() => setOp(null)} />
+      {op === 'wizard' && <ActionWizardDialog open onOpenChange={(o) => !o && setOp(null)} />}
+      {op === 'compare' && <CompareDialog open onOpenChange={(o) => !o && setOp(null)} />}
     </div>
   );
 }
