@@ -26,9 +26,13 @@ export interface FreeTextAnnot extends AnnotationCommon {
   fontSize: number;
   bold: boolean;
   italic: boolean;
-  align: 'left' | 'center' | 'right';
+  underline?: boolean;
+  strikethrough?: boolean;
+  align: 'left' | 'center' | 'right' | 'justify';
   border: number;
   background?: string;
+  lineHeight?: number;
+  letterSpacing?: number;
 }
 
 export interface HighlightAnnot extends AnnotationCommon {

@@ -377,13 +377,29 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
             <KRect width={22} height={22} fill={a.color} cornerRadius={3} opacity={a.opacity} />
           </Group>
         );
-      case 'freetext':
+      case 'freetext': {
+        const ft = a as FreeTextAnnot;
+        const fontStyle = [ft.italic ? 'italic' : '', ft.bold ? 'bold' : ''].filter(Boolean).join(' ') || 'normal';
+        const td = [ft.underline ? 'underline' : '', ft.strikethrough ? 'line-through' : ''].filter(Boolean).join(' ') || undefined;
         return (
           <Group key={a.id} x={a.rect.x * scale} y={a.rect.y * scale}>
-            <KRect width={a.rect.width * scale} height={a.rect.height * scale} stroke={a.color} strokeWidth={1} dash={[2, 2]} fill="#ffffffaa" />
-            <KText text={a.text} fontSize={a.fontSize * scale} fontFamily={a.fontFamily} fill="#111" padding={4} />
+            {ft.background && (
+              <KRect width={a.rect.width * scale} height={a.rect.height * scale} fill={ft.background} />
+            )}
+            <KText
+              text={ft.text}
+              fontSize={ft.fontSize * scale}
+              fontFamily={ft.fontFamily}
+              fontStyle={fontStyle}
+              textDecoration={td as any}
+              fill={a.color}
+              padding={4}
+              width={a.rect.width * scale}
+              align={(ft.align === 'justify' ? 'left' : ft.align) as any}
+            />
           </Group>
         );
+      }
       case 'rect':
         return (
           <KRect
