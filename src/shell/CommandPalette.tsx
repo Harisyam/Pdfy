@@ -44,7 +44,32 @@ export function CommandPalette({ open, onClose, onFind }: { open: boolean; onClo
       { id: 'zoomIn', label: 'Zoom in', group: 'View', icon: ZoomIn, shortcut: '⌘=', run: () => s.setZoom(Math.min(64, s.viewport.zoom * 1.2)) },
       { id: 'zoomOut', label: 'Zoom out', group: 'View', icon: ZoomOut, shortcut: '⌘-', run: () => s.setZoom(Math.max(0.1, s.viewport.zoom / 1.2)) },
       { id: 'fitPage', label: 'Fit page', group: 'View', icon: Maximize2, shortcut: '⌘0', run: () => s.setFit('page') },
-      { id: 'fitWidth', label: 'Fit width', group: 'View', icon: ArrowLeftRight, run: () => s.setFit('width') },
+      { id: 'fitWidth', label: 'Fit width', group: 'View', icon: ArrowLeftRight, shortcut: '⌘9', run: () => s.setFit('width') },
+      { id: 'actualSize', label: 'Actual size (100%)', group: 'View', icon: Maximize2, shortcut: '⌘1', run: () => s.setZoom(1) },
+      {
+        id: 'zen',
+        label: 'Toggle Zen mode',
+        group: 'View',
+        icon: Maximize2,
+        shortcut: '⇧⌘F',
+        run: () => {
+          const cur = s.ui.panels;
+          const anyVisible = !!(cur.left || cur.right);
+          useStore.setState((st) => {
+            if (anyVisible) {
+              (st.ui as any)._zenBackup = { ...st.ui.panels };
+              st.ui.panels.left = null;
+              st.ui.panels.right = null;
+              st.ui.panels.bottom = null;
+            } else {
+              const backup = (st.ui as any)._zenBackup ?? { left: 'thumbnails', right: 'properties', bottom: null };
+              st.ui.panels.left = backup.left ?? 'thumbnails';
+              st.ui.panels.right = backup.right ?? 'properties';
+              st.ui.panels.bottom = backup.bottom ?? null;
+            }
+          });
+        },
+      },
       { id: 'panelPages', label: 'Show Pages thumbnails', group: 'Panels', icon: Files, run: () => s.togglePanel('left', 'thumbnails') },
       { id: 'panelOutline', label: 'Show Bookmarks', group: 'Panels', icon: BookOpen, run: () => s.togglePanel('left', 'outline') },
       { id: 'panelLayers', label: 'Show Layers', group: 'Panels', icon: Layers, run: () => s.togglePanel('left', 'layers') },
