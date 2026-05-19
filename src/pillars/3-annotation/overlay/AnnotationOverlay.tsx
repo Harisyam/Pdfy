@@ -645,7 +645,17 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       width={width}
       height={height}
       className="absolute inset-0"
-      style={{ pointerEvents: isAnnotateTool || isSelectTool ? 'auto' : 'none', cursor: isAnnotateTool ? 'crosshair' : isSelectTool ? 'pointer' : 'default', zIndex: 3 }}
+      style={{
+        // Highlight-family tools route to TextSelectionHighlight via the underlying textLayer;
+        // we don't want this Konva overlay to intercept clicks for those tools, so they fall
+        // through to the textLayer below (text selection works). The drag-rect highlight path
+        // still works for non-text regions: the textLayer is sparse, gaps fall through here.
+        pointerEvents: ['highlight', 'underline', 'strikeout', 'squiggly'].includes(activeTool)
+          ? 'none'
+          : (isAnnotateTool || isSelectTool ? 'auto' : 'none'),
+        cursor: ['highlight', 'underline', 'strikeout', 'squiggly'].includes(activeTool) ? 'text' : (isAnnotateTool ? 'crosshair' : isSelectTool ? 'pointer' : 'default'),
+        zIndex: 3,
+      }}
       data-overlay="annotation"
       onMouseDown={onStageMouseDown}
       onMouseMove={onStageMouseMove}
