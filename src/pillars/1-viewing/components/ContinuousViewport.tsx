@@ -39,6 +39,22 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
   const [viewportSize, setViewportSize] = useState<{ width: number; height: number } | null>(null);
   const [pageMetas, setPageMetas] = useState<PageMeta[]>([]);
 
+  // Mouse wheel zoom with Ctrl/Cmd
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const cur = useStore.getState().viewport.zoom;
+      const factor = Math.exp(-e.deltaY * 0.005);
+      const next = Math.max(0.1, Math.min(64, cur * factor));
+      useStore.getState().setZoom(next);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel as any);
+  }, []);
+
   // Measure container
   useEffect(() => {
     const el = containerRef.current;
