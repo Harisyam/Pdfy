@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useStore } from '@/stores';
 import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
+import { undoAnnotation, redoAnnotation } from '@/core/history/AnnotationHistory';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
 
 export function useKeyboardShortcuts() {
@@ -62,6 +63,16 @@ export function useKeyboardShortcuts() {
       if (meta && e.key === '0') {
         e.preventDefault();
         state.setFit('page');
+        return;
+      }
+      if (meta && (e.key === 'z' || e.key === 'Z') && !e.shiftKey) {
+        e.preventDefault();
+        undoAnnotation();
+        return;
+      }
+      if (meta && ((e.key === 'z' || e.key === 'Z') && e.shiftKey || e.key === 'y' || e.key === 'Y')) {
+        e.preventDefault();
+        redoAnnotation();
         return;
       }
       if (!isInput) {
