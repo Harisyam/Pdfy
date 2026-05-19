@@ -1,5 +1,5 @@
 import { useStore } from '@/stores';
-import { Sliders, Target } from 'lucide-react';
+import { Sliders, Target, Lock, Unlock } from 'lucide-react';
 import type { AnyAnnotation } from '../types/annotation';
 import { ColorPalette } from '@/ui/ColorPalette';
 import { FontPicker } from '@/ui/FontPicker';
@@ -99,9 +99,29 @@ export function PropertiesPanel() {
             <span className="text-ink-400">Selected ID</span>
             <span className="font-mono text-[10px] text-ink-300">{selected.id.slice(0, 12)}</span>
           </div>
+          <div className="flex items-center justify-between">
+            <span className="text-ink-400">Page</span>
+            <span className="text-ink-200">{selected.pageIndex + 1}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-ink-400">Rect</span>
+            <span className="font-mono text-[10px] text-ink-300">
+              {selected.rect.x.toFixed(0)},{selected.rect.y.toFixed(0)} · {selected.rect.width.toFixed(0)}×{selected.rect.height.toFixed(0)}
+            </span>
+          </div>
           <button
-            onClick={() => removeAnn(selected.id)}
-            className="w-full bg-red-900/50 hover:bg-red-900 border border-red-800 rounded px-2 py-1.5 text-red-100"
+            onClick={() => updateAnn(selected.id, (a) => { a.locked = !a.locked; })}
+            className={`w-full flex items-center justify-center gap-1.5 border rounded px-2 py-1.5 ${
+              selected.locked ? 'bg-amber-900/40 hover:bg-amber-900/60 border-amber-700 text-amber-100' : 'bg-ink-800 hover:bg-ink-700 border-ink-700 text-ink-100'
+            }`}
+          >
+            {selected.locked ? <Unlock size={12} /> : <Lock size={12} />}
+            {selected.locked ? 'Unlock' : 'Lock'}
+          </button>
+          <button
+            onClick={() => { if (!selected.locked) removeAnn(selected.id); }}
+            disabled={!!selected.locked}
+            className="w-full bg-red-900/50 hover:bg-red-900 border border-red-800 rounded px-2 py-1.5 text-red-100 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Delete annotation
           </button>
