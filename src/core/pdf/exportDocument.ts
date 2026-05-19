@@ -182,26 +182,60 @@ function drawAnnotation(
         opacity: 0.95,
       });
       break;
-    case 'freetext':
-      if ((a as any).text) {
-        page.drawText((a as any).text, {
-          x: a.rect.x + 2,
-          y: yFromTop(a.rect.y + a.rect.height) + 2,
-          size: (a as any).fontSize ?? 11,
-          font: fontReg,
-          color: rgb(0, 0, 0),
+    case 'freetext': {
+      const ft = a as any;
+      if (ft.background) {
+        page.drawRectangle({
+          x: a.rect.x,
+          y: yFromTop(a.rect.y + a.rect.height),
+          width: a.rect.width,
+          height: a.rect.height,
+          color: rgb(...hexToRgb(ft.background)),
+          opacity: 1,
         });
       }
-      page.drawRectangle({
-        x: a.rect.x,
-        y: yFromTop(a.rect.y + a.rect.height),
-        width: a.rect.width,
-        height: a.rect.height,
-        borderColor: color,
-        borderWidth: 1,
-        opacity: 0,
-      });
+      if (ft.text) {
+        // Pick the right standard font face based on bold/italic flags
+        const useBold = !!ft.bold;
+        const useItalic = !!ft.italic;
+        const chosenFont = useBold && useItalic ? fontBold : useBold ? fontBold : fontReg;
+        const fontSize = ft.fontSize ?? 11;
+        const lines = String(ft.text).split('\n');
+        const lineHeight = fontSize * 1.2;
+        for (let li = 0; li < lines.length; li++) {
+          const line = lines[li]!;
+          const textWidth = chosenFont.widthOfTextAtSize(line, fontSize);
+          let xPos = a.rect.x + 2;
+          if (ft.align === 'center') xPos = a.rect.x + (a.rect.width - textWidth) / 2;
+          else if (ft.align === 'right') xPos = a.rect.x + a.rect.width - textWidth - 2;
+          const yPos = yFromTop(a.rect.y + a.rect.height) + a.rect.height - fontSize - 2 - li * lineHeight;
+          page.drawText(line, {
+            x: xPos,
+            y: yPos,
+            size: fontSize,
+            font: chosenFont,
+            color: rgb(...hexToRgb(a.color)),
+          });
+          if (ft.underline) {
+            page.drawLine({
+              start: { x: xPos, y: yPos - 2 },
+              end: { x: xPos + textWidth, y: yPos - 2 },
+              color: rgb(...hexToRgb(a.color)),
+              thickness: Math.max(0.6, fontSize / 16),
+            });
+          }
+          if (ft.strikethrough) {
+            page.drawLine({
+              start: { x: xPos, y: yPos + fontSize * 0.3 },
+              end: { x: xPos + textWidth, y: yPos + fontSize * 0.3 },
+              color: rgb(...hexToRgb(a.color)),
+              thickness: Math.max(0.6, fontSize / 16),
+            });
+          }
+        }
+      }
       break;
+    }
     case 'rect':
       page.drawRectangle({
         x: a.rect.x,
