@@ -1,11 +1,13 @@
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import {
   Upload, FileText, Sparkles, ShieldCheck, ScanLine, Edit3, ListChecks, Layers,
   Stamp, FileSignature, Type, Image as ImageIcon, Combine, Diff, Workflow, Ruler, Crop, Highlighter,
+  Clock, Trash2,
 } from 'lucide-react';
 import { Button } from '@/ui/Button';
 import { useStore } from '@/stores';
-import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
+import { openFileAndLoad, finishDocumentHydration, reopenFromStore } from '@/core/pdf/openDocument';
+import { DocumentStore, type DocRecord } from '@/core/storage/DocumentStore';
 
 const FEATURES: Array<{ icon: any; label: string; sub: string }> = [
   { icon: Edit3, label: 'Edit text & images', sub: 'Click any text run, replace any image' },
@@ -47,6 +49,45 @@ export function HomeRoute() {
     },
     [openDocument, toast]
   );
+
+  const [recents, setRecents] = useState<DocRecord[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    DocumentStore.listDocs()
+      .then((all) => {
+        if (cancelled) return;
+        const sorted = [...all].sort((a, b) => b.lastOpenedAt - a.lastOpenedAt).slice(0, 8);
+        setRecents(sorted);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+
+  const openRecent = useCallback(
+    async (id: string, name: string) => {
+      setBusy(true);
+      try {
+        const r = await reopenFromStore(id);
+        if (!r) {
+          toast(`Could not reopen ${name}.`, 'error');
+          return;
+        }
+        openDocument(r.doc, r.name, r.size);
+        await finishDocumentHydration(r.bytes, r.contentHash);
+        toast(`Reopened ${r.name}`, 'success');
+      } catch (e: any) {
+        toast(`Reopen failed: ${e?.message ?? e}`, 'error');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [openDocument, toast]
+  );
+
+  const removeRecent = useCallback(async (id: string) => {
+    await DocumentStore.deleteDoc(id);
+    setRecents((prev) => prev.filter((r) => r.id !== id));
+  }, []);
 
   return (
     <div
@@ -123,6 +164,42 @@ export function HomeRoute() {
           </div>
         </div>
 
+        {/* Recent files */}
+        {recents.length > 0 && (
+          <div className="mt-12">
+            <div className="flex items-center gap-2 mb-3 text-ink-300">
+              <Clock size={14} />
+              <h3 className="text-[13px] font-semibold uppercase tracking-wider">Recent files</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
+              {recents.map((r) => (
+                <div
+                  key={r.id}
+                  className="group relative rounded-xl border border-ink-700 bg-ink-900/60 px-4 py-3 flex items-center gap-3 hover:border-accent-500/50 hover:bg-ink-900 transition-colors cursor-pointer"
+                  onClick={() => !busy && openRecent(r.id, r.name)}
+                >
+                  <div className="shrink-0 grid place-items-center w-9 h-9 rounded-lg bg-accent-500/15 text-accent-300">
+                    <FileText size={16} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13px] font-medium text-ink-50 truncate" title={r.name}>{r.name}</div>
+                    <div className="text-[11px] text-ink-400 mt-0.5">
+                      {(r.size / 1024 / 1024).toFixed(1)} MB · {timeAgo(r.lastOpenedAt)}
+                    </div>
+                  </div>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); removeRecent(r.id); }}
+                    className="opacity-0 group-hover:opacity-100 p-1.5 rounded hover:bg-red-700 text-ink-400"
+                    title="Remove from recents"
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Feature grid */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
           {FEATURES.map((f) => {
@@ -148,4 +225,16 @@ export function HomeRoute() {
       </div>
     </div>
   );
+}
+
+function timeAgo(ts: number): string {
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  const d = Math.floor(h / 24);
+  if (d < 30) return `${d}d ago`;
+  return new Date(ts).toLocaleDateString();
 }
