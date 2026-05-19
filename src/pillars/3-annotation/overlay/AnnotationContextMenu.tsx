@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@/stores';
-import { Trash2, Copy, ArrowUp, ArrowDown, Palette, BringToFront, SendToBack } from 'lucide-react';
+import { Trash2, Copy, ArrowUp, ArrowDown, Palette, BringToFront, SendToBack, Lock, Unlock } from 'lucide-react';
 import { newId } from '@/lib/id';
 import type { AnyAnnotation } from '../types/annotation';
 
@@ -155,6 +155,17 @@ export function AnnotationContextMenu() {
         icon={SendToBack}
       >
         Send to back
+      </MenuItem>
+      <Sep />
+      <MenuItem
+        onClick={() => {
+          if (!ann) return;
+          updateAnn(ann.id, (a) => { a.locked = !a.locked; });
+          setState(null);
+        }}
+        icon={ann?.locked ? Unlock : Lock}
+      >
+        {ann?.locked ? 'Unlock' : 'Lock'}
       </MenuItem>
       <Sep />
       <div className="px-3 py-1.5 text-[11px] text-ink-400 flex items-center gap-1.5"><Palette size={11} /> Opacity</div>

@@ -151,8 +151,15 @@ export function useKeyboardShortcuts() {
       // Delete / Backspace removes selected
       if ((e.key === 'Delete' || e.key === 'Backspace') && !isInput && state.selection.annotationIds.length) {
         e.preventDefault();
-        for (const id of state.selection.annotationIds) state.removeAnnotation(id);
+        const docId = state.doc?.id;
+        const map = docId ? state.annotations.byDoc[docId] ?? {} : {};
+        const lockedIds = new Set<string>();
+        for (const pageMap of Object.values(map)) for (const a of Object.values(pageMap)) if (a.locked) lockedIds.add(a.id);
+        const removable = state.selection.annotationIds.filter((id) => !lockedIds.has(id));
+        const skipped = state.selection.annotationIds.length - removable.length;
+        for (const id of removable) state.removeAnnotation(id);
         useStore.setState((s) => { s.selection.annotationIds = []; });
+        if (skipped > 0) state.toast(`${skipped} locked annotation(s) skipped.`, 'info');
         return;
       }
       // Arrow keys: if annotation selected, nudge it. Otherwise navigate.
@@ -161,7 +168,13 @@ export function useKeyboardShortcuts() {
         const step = e.shiftKey ? 10 : 1;
         const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
         const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
-        for (const id of state.selection.annotationIds) state.updateAnnotation(id, (a) => { a.rect.x += dx; a.rect.y += dy; });
+        for (const id of state.selection.annotationIds) {
+          state.updateAnnotation(id, (a) => {
+            if (a.locked) return;
+            a.rect.x += dx;
+            a.rect.y += dy;
+          });
+        }
         return;
       }
       if (!isInput) {

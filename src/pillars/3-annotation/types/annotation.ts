@@ -12,6 +12,8 @@ export interface AnnotationCommon {
   /** Page-space rect in PDF user units, origin top-left. */
   rect: { x: number; y: number; width: number; height: number };
   rotation?: number;
+  /** If true, annotation cannot be moved/resized/deleted without unlocking. */
+  locked?: boolean;
 }
 
 export interface StickyNoteAnnot extends AnnotationCommon {
