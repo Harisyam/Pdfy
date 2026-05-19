@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '@/stores';
-import { Trash2, Search, Layers, Eye, EyeOff } from 'lucide-react';
+import { Trash2, Search, Layers, Eye, EyeOff, Lock, Unlock } from 'lucide-react';
 import type { AnyAnnotation } from '../types/annotation';
 
 const TYPE_COLORS: Record<string, string> = {
@@ -98,9 +98,20 @@ export function AnnotationListPanel() {
                     {a.opacity > 0 ? <Eye size={11} /> : <EyeOff size={11} />}
                   </button>
                   <button
-                    onClick={(e) => { e.stopPropagation(); removeAnnotation(a.id); }}
-                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-700 rounded text-ink-400"
-                    title="Delete"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      updateAnn(a.id, (x) => { x.locked = !x.locked; });
+                    }}
+                    className={`p-1 hover:bg-ink-700 rounded ${a.locked ? 'text-amber-400' : 'opacity-0 group-hover:opacity-100 text-ink-400'}`}
+                    title={a.locked ? 'Unlock' : 'Lock'}
+                  >
+                    {a.locked ? <Lock size={11} /> : <Unlock size={11} />}
+                  </button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); if (!a.locked) removeAnnotation(a.id); }}
+                    disabled={!!a.locked}
+                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-700 rounded text-ink-400 disabled:opacity-30 disabled:cursor-not-allowed"
+                    title={a.locked ? 'Unlock first to delete' : 'Delete'}
                   >
                     <Trash2 size={11} />
                   </button>

@@ -103,7 +103,7 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
         p.x >= a.rect.x && p.x <= a.rect.x + a.rect.width && p.y >= a.rect.y && p.y <= a.rect.y + a.rect.height
       );
       setSelection(hit ? hit.id : null);
-      if (hit) {
+      if (hit && !hit.locked) {
         moveStateRef.current = { id: hit.id, startX: p.x, startY: p.y, origX: hit.rect.x, origY: hit.rect.y };
       } else {
         moveStateRef.current = null;
