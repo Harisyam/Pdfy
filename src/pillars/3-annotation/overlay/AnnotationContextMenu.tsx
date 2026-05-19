@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@/stores';
-import { Trash2, Copy, ArrowUp, ArrowDown, Palette } from 'lucide-react';
+import { Trash2, Copy, ArrowUp, ArrowDown, Palette, BringToFront, SendToBack } from 'lucide-react';
 import { newId } from '@/lib/id';
 import type { AnyAnnotation } from '../types/annotation';
 
@@ -103,6 +103,59 @@ export function AnnotationContextMenu() {
       <MenuItem onClick={duplicate} icon={Copy}>Duplicate <span className="ml-auto text-[10px] text-ink-500 font-mono">⌘D</span></MenuItem>
       <MenuItem onClick={() => { nudge(0, -8); }} icon={ArrowUp}>Nudge up</MenuItem>
       <MenuItem onClick={() => { nudge(0, 8); }} icon={ArrowDown}>Nudge down</MenuItem>
+      <Sep />
+      <MenuItem
+        onClick={() => {
+          if (!ann || !docId) return;
+          useStore.setState((s) => {
+            const pages = s.annotations.byDoc[docId];
+            if (!pages) return;
+            // Re-insert at end to bring forward (Object key insertion order)
+            for (const pageMap of Object.values(pages)) {
+              if (pageMap[ann.id]) {
+                const copy = { ...pageMap[ann.id] };
+                delete pageMap[ann.id];
+                pageMap[ann.id] = copy as any;
+                break;
+              }
+            }
+          });
+          setState(null);
+        }}
+        icon={BringToFront}
+      >
+        Bring to front
+      </MenuItem>
+      <MenuItem
+        onClick={() => {
+          if (!ann || !docId) return;
+          useStore.setState((s) => {
+            const pages = s.annotations.byDoc[docId];
+            if (!pages) return;
+            for (const pageMap of Object.values(pages)) {
+              if (pageMap[ann.id]) {
+                const order = Object.entries(pageMap);
+                const target = order.find(([k]) => k === ann.id);
+                if (target) {
+                  pageMap[ann.id] = undefined as any;
+                  delete pageMap[ann.id];
+                  const rest = order.filter(([k]) => k !== ann.id);
+                  const next: any = {};
+                  next[ann.id] = target[1];
+                  for (const [k, v] of rest) next[k] = v;
+                  for (const k of Object.keys(pageMap)) delete pageMap[k];
+                  Object.assign(pageMap, next);
+                }
+                break;
+              }
+            }
+          });
+          setState(null);
+        }}
+        icon={SendToBack}
+      >
+        Send to back
+      </MenuItem>
       <Sep />
       <div className="px-3 py-1.5 text-[11px] text-ink-400 flex items-center gap-1.5"><Palette size={11} /> Opacity</div>
       <div className="px-3 pb-2 flex gap-1">
