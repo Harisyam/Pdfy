@@ -30,10 +30,14 @@ export interface DocState {
   pageRotations: Record<number, 0 | 90 | 180 | 270>;
   /** Pages flagged for deletion in the working copy (lazy commit). */
   deletedPages: Set<number>;
-  /** Reorder map: working[i] = sourceIndex */
+  /** Reorder map: working[i] = sourceIndex (>=0) or `-1 - blankIndex` for blank inserts. */
   pageOrder: number[];
   /** Crop overrides keyed by page index. */
   pageCrops: Record<number, { x: number; y: number; width: number; height: number }>;
+  /** Inserted blank page sizes keyed by `-1 - blankIndex` slot id. */
+  blankPages: Record<number, { width: number; height: number }>;
+  /** Next blank slot id counter. */
+  nextBlankId: number;
 }
 
 export interface ViewportState {
@@ -150,6 +154,7 @@ export interface RootState {
   undoDelete(): void;
   reorderPages(newOrder: number[]): void;
   setPageCrop(pageIndex: number, crop: DocState['pageCrops'][number]): void;
+  insertBlankPage(atIndex: number, sizeRef?: number): void;
 
   addAnnotation(a: AnyAnnotation): void;
   updateAnnotation(id: string, mutator: (a: AnyAnnotation) => void): void;
@@ -245,10 +250,34 @@ export const useStore = create<RootState>()(
             deletedPages: new Set(),
             pageOrder: Array.from({ length: doc.pageCount }, (_, i) => i),
             pageCrops: {},
+            blankPages: {},
+            nextBlankId: 0,
           };
           s.viewport.currentPage = 0;
           s.viewport.visibleRange = [0, Math.min(2, doc.pageCount - 1)];
           if (!s.annotations.byDoc[id]) s.annotations.byDoc[id] = {};
+        });
+      },
+
+      insertBlankPage(atIndex: number, sizeRef?: number) {
+        useStore.setState((s) => {
+          if (!s.doc) return;
+          const refIdx = sizeRef ?? Math.max(0, s.doc.pageOrder.findIndex((p) => p >= 0));
+          const refSize = (() => {
+            const v = s.doc.pageOrder[refIdx];
+            if (typeof v === 'number' && v >= 0) {
+              // We don't have synchronous access to dimensions; pick US Letter as fallback
+              return { width: 612, height: 792 };
+            }
+            return { width: 612, height: 792 };
+          })();
+          const slot = -1 - s.doc.nextBlankId;
+          s.doc.blankPages[slot] = refSize;
+          s.doc.nextBlankId += 1;
+          const newOrder = [...s.doc.pageOrder];
+          newOrder.splice(Math.max(0, Math.min(atIndex, newOrder.length)), 0, slot);
+          s.doc.pageOrder = newOrder;
+          s.doc.dirty = true;
         });
       },
 

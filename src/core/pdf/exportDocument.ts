@@ -20,14 +20,22 @@ export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<B
 
   const pageOrder = doc.pageOrder;
   const deleted = doc.deletedPages;
-  const visible = pageOrder.filter((i) => !deleted.has(i));
-
-  const copied = await out.copyPages(original, visible);
+  const visible = pageOrder.filter((i) => i < 0 || !deleted.has(i));
+  const sourceIndices = visible.filter((i) => i >= 0);
+  const copied = await out.copyPages(original, sourceIndices);
+  const sourceMap = new Map<number, (typeof copied)[number]>();
+  sourceIndices.forEach((i, idx) => sourceMap.set(i, copied[idx]!));
   const helveticaBold = await out.embedFont(StandardFonts.HelveticaBold);
   const helvetica = await out.embedFont(StandardFonts.Helvetica);
 
   visible.forEach((sourceIdx, displayIdx) => {
-    const page = copied[displayIdx]!;
+    if (sourceIdx < 0) {
+      // blank page slot
+      const size = doc.blankPages[sourceIdx] ?? { width: 612, height: 792 };
+      out.addPage([size.width, size.height]);
+      return;
+    }
+    const page = sourceMap.get(sourceIdx)!;
     out.addPage(page);
 
     // Apply rotation override
