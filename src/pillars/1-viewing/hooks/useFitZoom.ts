@@ -17,7 +17,8 @@ export function useFitZoom(viewportSize: { width: number; height: number } | nul
     if (!viewportSize || !firstPage || fit === 'custom') return;
     const padding = 32;
     if (fit === 'width') {
-      const z = (viewportSize.width - padding) / firstPage.width;
+      // Cap fit-width at 2.5x to avoid absurdly large pages on ultrawide displays.
+      const z = Math.min(2.5, (viewportSize.width - padding) / firstPage.width);
       setZoom(z);
     } else if (fit === 'page') {
       const zw = (viewportSize.width - padding) / firstPage.width;
