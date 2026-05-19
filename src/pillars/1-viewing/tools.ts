@@ -25,6 +25,7 @@ export type Tool =
   | 'measure-area'
   | 'edit-text'
   | 'edit-object'
+  | 'insert-image'
   | 'form-text'
   | 'form-check'
   | 'form-radio'
@@ -35,7 +36,7 @@ export type Tool =
 
 export const TOOL_GROUPS: Array<{ id: string; label: string; tools: Tool[] }> = [
   { id: 'nav', label: 'Navigate', tools: ['select', 'hand', 'zoom'] },
-  { id: 'edit', label: 'Edit', tools: ['edit-text', 'edit-object'] },
+  { id: 'edit', label: 'Edit', tools: ['edit-text', 'edit-object', 'insert-image'] },
   { id: 'annotate', label: 'Annotate', tools: ['sticky', 'freetext', 'highlight', 'underline', 'strikeout', 'squiggly', 'ink', 'stamp'] },
   { id: 'shapes', label: 'Shapes', tools: ['rect', 'ellipse', 'line', 'arrow', 'polygon', 'polyline'] },
   { id: 'forms', label: 'Forms', tools: ['form-text', 'form-check', 'form-radio', 'form-dropdown', 'form-listbox', 'form-button', 'form-signature'] },

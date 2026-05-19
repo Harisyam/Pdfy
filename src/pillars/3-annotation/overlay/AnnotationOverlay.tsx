@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
-import { Stage, Layer, Rect as KRect, Ellipse as KEllipse, Line as KLine, Group, Text as KText, Path as KPath } from 'react-konva';
+import { Stage, Layer, Rect as KRect, Ellipse as KEllipse, Line as KLine, Group, Text as KText, Path as KPath, Image as KImage } from 'react-konva';
 import Konva from 'konva';
 import { useStore, selectAnnotationsForPage } from '@/stores';
 import type {
@@ -483,6 +483,10 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
           </Group>
         );
       case 'stamp': {
+        // Data-URL stamps (Insert Image / image replace) — render as image
+        if (typeof a.stampId === 'string' && a.stampId.startsWith('data:')) {
+          return <ImageStamp key={a.id} ann={a} scale={scale} />;
+        }
         const stamp = BUILTIN_STAMPS.find((s) => s.id === a.stampId);
         return (
           <Group key={a.id} x={a.rect.x * scale} y={a.rect.y * scale} opacity={a.opacity}>
@@ -628,5 +632,27 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
         {renderDraft()}
       </Layer>
     </Stage>
+  );
+}
+
+/** Stamp rendered as an image (data-URL stamps from Insert Image / Replace Image). */
+function ImageStamp({ ann, scale }: { ann: any; scale: number }) {
+  const [img, setImg] = useState<HTMLImageElement | null>(null);
+  useEffect(() => {
+    const i = new Image();
+    i.crossOrigin = 'anonymous';
+    i.onload = () => setImg(i);
+    i.src = ann.stampId;
+  }, [ann.stampId]);
+  if (!img) return null;
+  return (
+    <KImage
+      image={img}
+      x={ann.rect.x * scale}
+      y={ann.rect.y * scale}
+      width={ann.rect.width * scale}
+      height={ann.rect.height * scale}
+      opacity={ann.opacity}
+    />
   );
 }

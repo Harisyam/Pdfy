@@ -83,6 +83,34 @@ export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<B
     }
   });
 
+  // Post-pass: embed any data-URL image stamps and draw them.
+  for (const page of out.getPages()) {
+    const pending: AnyAnnotation[] = (page as any).__pendingImageStamps ?? [];
+    for (const a of pending) {
+      try {
+        const dataUrl = (a as any).stampId as string;
+        const mime = /data:(image\/[a-z+]+)/i.exec(dataUrl)?.[1] ?? 'image/png';
+        const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+        const img = mime.includes('jpeg') || mime.includes('jpg')
+          ? await out.embedJpg(bytes)
+          : await out.embedPng(bytes);
+        const ph = page.getHeight();
+        page.drawImage(img, {
+          x: a.rect.x,
+          y: ph - a.rect.y - a.rect.height,
+          width: a.rect.width,
+          height: a.rect.height,
+          opacity: a.opacity,
+        });
+      } catch (e) {
+        // eslint-disable-next-line no-console
+        console.warn('Could not embed stamp image', e);
+      }
+    }
+    delete (page as any).__pendingImageStamps;
+  }
+
   // Persist form values back onto AcroForm fields if present
   try {
     const form = original.getForm();
@@ -283,6 +311,13 @@ function drawAnnotation(
       }
       break;
     case 'stamp': {
+      // Data-URL stamps are images; embed + draw.
+      if (typeof a.stampId === 'string' && a.stampId.startsWith('data:image/')) {
+        // Marked: image stamps need async embed — drawn in a post-pass.
+        (page as any).__pendingImageStamps = (page as any).__pendingImageStamps ?? [];
+        (page as any).__pendingImageStamps.push(a);
+        break;
+      }
       const stamp = BUILTIN_STAMPS.find((s) => s.id === a.stampId);
       const sc = hexToRgb(stamp?.color ?? a.color);
       page.drawRectangle({
