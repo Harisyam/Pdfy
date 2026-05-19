@@ -209,6 +209,16 @@ export function useKeyboardShortcuts() {
         return;
       }
       if (!isInput) {
+        if (e.key === 'Escape') {
+          if (state.selection.annotationIds.length) {
+            useStore.setState((s) => { s.selection.annotationIds = []; });
+            return;
+          }
+          if (state.tool.active !== 'select') {
+            state.setActiveTool('select');
+            return;
+          }
+        }
         if (e.key === 'PageDown' || e.key === 'ArrowRight') {
           state.goToPage(state.viewport.currentPage + 1);
         } else if (e.key === 'PageUp' || e.key === 'ArrowLeft') {
