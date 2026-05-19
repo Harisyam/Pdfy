@@ -1,0 +1,327 @@
+import { PDFDocument, PDFName, degrees, rgb, StandardFonts, PDFRef } from 'pdf-lib';
+import { useStore } from '@/stores';
+import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
+import { BUILTIN_STAMPS } from '@/pillars/3-annotation/stamps/StampLibrary';
+
+// Export the current document with page reorder + rotation + annotations + redactions applied.
+// pdf-lib handles object-level mutation; redactions overlay opaque rects (true byte-wipe is Phase 7 via mupdf when integrated).
+export async function exportCurrentDocument(): Promise<Blob> {
+  const state = useStore.getState();
+  const doc = state.doc;
+  if (!doc) throw new Error('No open document.');
+
+  const original = await PDFDocument.load(doc.doc.rawBytes, { ignoreEncryption: true });
+  const out = await PDFDocument.create();
+
+  const pageOrder = doc.pageOrder;
+  const deleted = doc.deletedPages;
+  const visible = pageOrder.filter((i) => !deleted.has(i));
+
+  const copied = await out.copyPages(original, visible);
+  const helveticaBold = await out.embedFont(StandardFonts.HelveticaBold);
+  const helvetica = await out.embedFont(StandardFonts.Helvetica);
+
+  visible.forEach((sourceIdx, displayIdx) => {
+    const page = copied[displayIdx]!;
+    out.addPage(page);
+
+    // Apply rotation override
+    const extra = doc.pageRotations[sourceIdx] ?? 0;
+    if (extra) {
+      const cur = page.getRotation().angle;
+      page.setRotation(degrees((cur + extra) % 360));
+    }
+
+    // Apply crop override (CropBox)
+    const crop = doc.pageCrops[sourceIdx];
+    if (crop) {
+      page.setCropBox(crop.x, crop.y, crop.width, crop.height);
+    }
+
+    const { height } = page.getSize();
+
+    // Annotations
+    const annots = state.annotations.byDoc[doc.id]?.[sourceIdx];
+    if (annots) {
+      for (const a of Object.values(annots)) {
+        drawAnnotation(out, page, a, helvetica, helveticaBold, height);
+      }
+    }
+
+    // Redactions: draw opaque black rects (true byte-wipe will replace this in Phase 7)
+    const redactions = state.security.redactionMarkers.filter((m) => m.pageIndex === sourceIdx);
+    for (const r of redactions) {
+      const y = height - r.rect.y - r.rect.height;
+      page.drawRectangle({
+        x: r.rect.x,
+        y,
+        width: r.rect.width,
+        height: r.rect.height,
+        color: rgb(0, 0, 0),
+      });
+    }
+  });
+
+  // Persist form values back onto AcroForm fields if present
+  try {
+    const form = original.getForm();
+    if (form) {
+      for (const [id, value] of Object.entries(state.forms.values)) {
+        try {
+          const field = form.getFieldMaybe(state.forms.fields[id]?.name ?? '');
+          if (!field) continue;
+          if ((field as any).setText && typeof value === 'string') (field as any).setText(value);
+          else if ((field as any).check && typeof value === 'boolean') value ? (field as any).check() : (field as any).uncheck();
+          else if ((field as any).select && typeof value === 'string') (field as any).select(value);
+        } catch {
+          /* skip */
+        }
+      }
+    }
+  } catch {
+    /* no form */
+  }
+
+  const bytes = await out.save({ useObjectStreams: true });
+  return new Blob([bytes as BlobPart], { type: 'application/pdf' });
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  const m = /^#?([a-f0-9]{6})$/i.exec(hex.replace('#', ''));
+  if (!m) return [0, 0, 0];
+  const v = parseInt(m[1]!, 16);
+  return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+}
+
+function drawAnnotation(
+  doc: PDFDocument,
+  page: import('pdf-lib').PDFPage,
+  a: AnyAnnotation,
+  fontReg: import('pdf-lib').PDFFont,
+  fontBold: import('pdf-lib').PDFFont,
+  pageHeight: number
+) {
+  const [r, g, b] = hexToRgb(a.color);
+  const color = rgb(r, g, b);
+  const yFromTop = (y: number) => pageHeight - y;
+
+  switch (a.type) {
+    case 'sticky':
+      // Yellow square marker
+      page.drawRectangle({
+        x: a.rect.x,
+        y: yFromTop(a.rect.y + a.rect.height),
+        width: a.rect.width,
+        height: a.rect.height,
+        color: rgb(1, 0.85, 0.3),
+        opacity: 0.95,
+      });
+      break;
+    case 'freetext':
+      if ((a as any).text) {
+        page.drawText((a as any).text, {
+          x: a.rect.x + 2,
+          y: yFromTop(a.rect.y + a.rect.height) + 2,
+          size: (a as any).fontSize ?? 11,
+          font: fontReg,
+          color: rgb(0, 0, 0),
+        });
+      }
+      page.drawRectangle({
+        x: a.rect.x,
+        y: yFromTop(a.rect.y + a.rect.height),
+        width: a.rect.width,
+        height: a.rect.height,
+        borderColor: color,
+        borderWidth: 1,
+        opacity: 0,
+      });
+      break;
+    case 'rect':
+      page.drawRectangle({
+        x: a.rect.x,
+        y: yFromTop(a.rect.y + a.rect.height),
+        width: a.rect.width,
+        height: a.rect.height,
+        borderColor: color,
+        borderWidth: a.strokeWidth,
+        color: a.fill ? rgb(...hexToRgb(a.fill)) : undefined,
+        opacity: a.opacity,
+      });
+      break;
+    case 'ellipse':
+      page.drawEllipse({
+        x: a.rect.x + a.rect.width / 2,
+        y: yFromTop(a.rect.y + a.rect.height / 2),
+        xScale: a.rect.width / 2,
+        yScale: a.rect.height / 2,
+        borderColor: color,
+        borderWidth: a.strokeWidth,
+        color: a.fill ? rgb(...hexToRgb(a.fill)) : undefined,
+        opacity: a.opacity,
+      });
+      break;
+    case 'line':
+    case 'arrow':
+      page.drawLine({
+        start: { x: a.x1, y: yFromTop(a.y1) },
+        end: { x: a.x2, y: yFromTop(a.y2) },
+        color,
+        thickness: a.strokeWidth,
+        opacity: a.opacity,
+      });
+      if (a.type === 'arrow') {
+        // simple arrowhead
+        const dx = a.x2 - a.x1;
+        const dy = a.y2 - a.y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const headLen = 8 + a.strokeWidth;
+        const hx = a.x2 - ux * headLen;
+        const hy = a.y2 - uy * headLen;
+        const px = -uy * (headLen / 2);
+        const py = ux * (headLen / 2);
+        page.drawLine({ start: { x: a.x2, y: yFromTop(a.y2) }, end: { x: hx + px, y: yFromTop(hy + py) }, color, thickness: a.strokeWidth });
+        page.drawLine({ start: { x: a.x2, y: yFromTop(a.y2) }, end: { x: hx - px, y: yFromTop(hy - py) }, color, thickness: a.strokeWidth });
+      }
+      break;
+    case 'polygon':
+    case 'polyline': {
+      for (let i = 1; i < a.points.length; i++) {
+        const p0 = a.points[i - 1]!;
+        const p1 = a.points[i]!;
+        page.drawLine({
+          start: { x: p0.x, y: yFromTop(p0.y) },
+          end: { x: p1.x, y: yFromTop(p1.y) },
+          color,
+          thickness: a.strokeWidth,
+        });
+      }
+      if (a.type === 'polygon' && a.points.length > 2) {
+        const p0 = a.points[0]!;
+        const pn = a.points[a.points.length - 1]!;
+        page.drawLine({ start: { x: pn.x, y: yFromTop(pn.y) }, end: { x: p0.x, y: yFromTop(p0.y) }, color, thickness: a.strokeWidth });
+      }
+      break;
+    }
+    case 'ink':
+      for (const stroke of a.strokes) {
+        for (let i = 1; i < stroke.length; i++) {
+          const p0 = stroke[i - 1]!;
+          const p1 = stroke[i]!;
+          page.drawLine({
+            start: { x: p0.x, y: yFromTop(p0.y) },
+            end: { x: p1.x, y: yFromTop(p1.y) },
+            color,
+            thickness: a.strokeWidth,
+            opacity: a.opacity,
+          });
+        }
+      }
+      break;
+    case 'highlight':
+    case 'underline':
+    case 'strikeout':
+    case 'squiggly':
+      for (const q of a.quads) {
+        if (a.type === 'highlight') {
+          page.drawRectangle({
+            x: q.x,
+            y: yFromTop(q.y + q.height),
+            width: q.width,
+            height: q.height,
+            color,
+            opacity: 0.35,
+          });
+        } else {
+          const ly = a.type === 'underline' ? yFromTop(q.y + q.height) + 1 : a.type === 'strikeout' ? yFromTop(q.y + q.height / 2) : yFromTop(q.y);
+          page.drawLine({
+            start: { x: q.x, y: ly },
+            end: { x: q.x + q.width, y: ly },
+            color,
+            thickness: 1.2,
+          });
+        }
+      }
+      break;
+    case 'stamp': {
+      const stamp = BUILTIN_STAMPS.find((s) => s.id === a.stampId);
+      const sc = hexToRgb(stamp?.color ?? a.color);
+      page.drawRectangle({
+        x: a.rect.x,
+        y: yFromTop(a.rect.y + a.rect.height),
+        width: a.rect.width,
+        height: a.rect.height,
+        borderColor: rgb(...sc),
+        borderWidth: 2,
+        color: rgb(1, 1, 1),
+        opacity: 0.95,
+      });
+      const label = stamp?.label ?? a.stampId.toUpperCase();
+      const size = Math.max(10, Math.floor(a.rect.height * 0.45));
+      const textWidth = fontBold.widthOfTextAtSize(label, size);
+      page.drawText(label, {
+        x: a.rect.x + (a.rect.width - textWidth) / 2,
+        y: yFromTop(a.rect.y + a.rect.height) + (a.rect.height - size) / 2 + 2,
+        size,
+        font: fontBold,
+        color: rgb(...sc),
+      });
+      break;
+    }
+    case 'callout':
+      page.drawText((a as any).text, {
+        x: a.rect.x + 4,
+        y: yFromTop(a.rect.y + a.rect.height) + 4,
+        size: (a as any).fontSize ?? 11,
+        font: fontReg,
+        color,
+      });
+      break;
+    case 'measure-distance':
+    case 'measure-perimeter':
+    case 'measure-area': {
+      // Stroke the geometry; label the value
+      for (let i = 1; i < a.points.length; i++) {
+        const p0 = a.points[i - 1]!;
+        const p1 = a.points[i]!;
+        page.drawLine({
+          start: { x: p0.x, y: yFromTop(p0.y) },
+          end: { x: p1.x, y: yFromTop(p1.y) },
+          color,
+          thickness: 1.2,
+        });
+      }
+      if (a.type === 'measure-area' && a.points.length > 2) {
+        const p0 = a.points[0]!;
+        const pn = a.points[a.points.length - 1]!;
+        page.drawLine({ start: { x: pn.x, y: yFromTop(pn.y) }, end: { x: p0.x, y: yFromTop(p0.y) }, color, thickness: 1.2 });
+      }
+      page.drawText(`${a.value.toFixed(2)} ${a.unit}`, {
+        x: a.rect.x,
+        y: yFromTop(a.rect.y),
+        size: 10,
+        font: fontReg,
+        color,
+      });
+      break;
+    }
+    case 'attachment':
+      page.drawRectangle({
+        x: a.rect.x,
+        y: yFromTop(a.rect.y + a.rect.height),
+        width: a.rect.width,
+        height: a.rect.height,
+        color: rgb(0.95, 0.95, 0.85),
+        borderColor: rgb(0.7, 0.6, 0.2),
+        borderWidth: 1,
+      });
+      break;
+    case 'redact-mark':
+      // marks are converted to wipes by redaction execution; do nothing here
+      break;
+    default:
+      break;
+  }
+}

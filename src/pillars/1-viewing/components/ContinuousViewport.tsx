@@ -1,0 +1,214 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useStore } from '@/stores';
+import { PageRenderer } from '../rendering/PageRenderer';
+import { TextLayer } from '../rendering/TextLayerBuilder';
+import { useFitZoom } from '../hooks/useFitZoom';
+import { AnnotationOverlay } from '@/pillars/3-annotation/overlay/AnnotationOverlay';
+import { FormFieldsOverlay } from '@/pillars/4-forms/builder/FormFieldsOverlay';
+import { RedactionOverlay } from '@/pillars/6-security/redaction/RedactionOverlay';
+import { cn } from '@/lib/cn';
+import type { PdfDocument } from '@/core/pdf/PdfDocument';
+
+interface PageMeta {
+  pageIndex: number;
+  width: number;
+  height: number;
+  rotation: 0 | 90 | 180 | 270;
+}
+
+export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const zoom = useStore((s) => s.viewport.zoom);
+  const mode = useStore((s) => s.viewport.mode);
+  const pageGap = useStore((s) => s.viewport.pageGap);
+  const highDpi = useStore((s) => s.viewport.highDpi);
+  const pageOrder = useStore((s) => s.doc?.pageOrder ?? []);
+  const pageRotations = useStore((s) => s.doc?.pageRotations ?? {});
+  const showGrid = useStore((s) => s.viewport.showGrid);
+  const setVisibleRange = useStore((s) => s.setVisibleRange);
+  const goToPage = useStore((s) => s.goToPage);
+  const [viewportSize, setViewportSize] = useState<{ width: number; height: number } | null>(null);
+  const [pageMetas, setPageMetas] = useState<PageMeta[]>([]);
+
+  // Measure container
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      setViewportSize({ width: r.width, height: r.height });
+    });
+    ro.observe(el);
+    const r = el.getBoundingClientRect();
+    setViewportSize({ width: r.width, height: r.height });
+    return () => ro.disconnect();
+  }, []);
+
+  // Probe natural page sizes for each ordered page once
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const metas: PageMeta[] = [];
+      for (const sourceIdx of pageOrder) {
+        const size = await doc.pageSize(sourceIdx);
+        const additionalRotation = pageRotations[sourceIdx] ?? 0;
+        const totalRotation = ((size.rotation + additionalRotation) % 360) as 0 | 90 | 180 | 270;
+        // Apply rotation orthogonally to dimensions
+        const rotated = totalRotation % 180 === 0;
+        metas.push({
+          pageIndex: sourceIdx,
+          width: rotated ? size.width : size.height,
+          height: rotated ? size.height : size.width,
+          rotation: totalRotation,
+        });
+      }
+      if (!cancelled) setPageMetas(metas);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [doc, pageOrder, pageRotations]);
+
+  useFitZoom(viewportSize, pageMetas[0] ? { width: pageMetas[0].width, height: pageMetas[0].height } : null);
+
+  // Scroll → current page + visible range
+  const layout = useMemo(() => {
+    let y = pageGap;
+    let x = pageGap;
+    return pageMetas.map((m) => {
+      const w = m.width * zoom;
+      const h = m.height * zoom;
+      const top = y;
+      const left = x;
+      if (mode === 'continuousH') x += w + pageGap;
+      else y += h + pageGap;
+      return { ...m, top, left, w, h };
+    });
+  }, [pageMetas, zoom, pageGap, mode]);
+
+  const totalHeight = layout.length ? (layout[layout.length - 1]!.top + layout[layout.length - 1]!.h + pageGap) : 0;
+  const totalWidth = layout.length ? (layout[layout.length - 1]!.left + layout[layout.length - 1]!.w + pageGap) : 0;
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !layout.length) return;
+    const onScroll = () => {
+      const top = el.scrollTop;
+      const bottom = top + el.clientHeight;
+      const left = el.scrollLeft;
+      const right = left + el.clientWidth;
+      let first = -1;
+      let last = -1;
+      for (let i = 0; i < layout.length; i++) {
+        const p = layout[i]!;
+        const visible = mode === 'continuousH'
+          ? p.left + p.w >= left - 200 && p.left <= right + 200
+          : p.top + p.h >= top - 400 && p.top <= bottom + 400;
+        if (visible) {
+          if (first === -1) first = i;
+          last = i;
+        }
+      }
+      if (first !== -1) {
+        setVisibleRange([first, last]);
+        // current page = the one whose center is closest to viewport center
+        const viewCenter = mode === 'continuousH' ? (left + right) / 2 : (top + bottom) / 2;
+        let bestIdx = first;
+        let bestDist = Infinity;
+        for (let i = first; i <= last; i++) {
+          const p = layout[i]!;
+          const center = mode === 'continuousH' ? p.left + p.w / 2 : p.top + p.h / 2;
+          const d = Math.abs(center - viewCenter);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        goToPage(bestIdx);
+      }
+    };
+    onScroll();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [layout, mode, setVisibleRange, goToPage]);
+
+  // Programmatic goToPage from store
+  const currentPage = useStore((s) => s.viewport.currentPage);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !layout[currentPage]) return;
+    const target = layout[currentPage]!;
+    if (mode === 'continuousH') {
+      if (target.left < el.scrollLeft || target.left + target.w > el.scrollLeft + el.clientWidth) {
+        el.scrollTo({ left: target.left - pageGap, behavior: 'smooth' });
+      }
+    } else {
+      if (target.top < el.scrollTop || target.top + target.h > el.scrollTop + el.clientHeight - 8) {
+        el.scrollTo({ top: target.top - pageGap, behavior: 'smooth' });
+      }
+    }
+  }, [currentPage, layout, mode, pageGap]);
+
+  const range = useStore((s) => s.viewport.visibleRange);
+
+  return (
+    <div
+      ref={containerRef}
+      className={cn(
+        'flex-1 bg-canvas overflow-auto relative',
+        mode === 'continuousH' ? 'overflow-x-auto overflow-y-hidden' : 'overflow-y-auto overflow-x-auto'
+      )}
+      data-testid="continuous-viewport"
+    >
+      <div
+        className="relative"
+        style={{
+          width: mode === 'continuousH' ? totalWidth : 'max-content',
+          height: mode === 'continuousH' ? '100%' : totalHeight,
+          minHeight: '100%',
+          minWidth: '100%',
+        }}
+      >
+        {layout.map((p, i) => {
+          const inWindow = i >= Math.max(0, range[0] - 2) && i <= Math.min(layout.length - 1, range[1] + 2);
+          return (
+            <div
+              key={p.pageIndex + ':' + i}
+              data-page-index={i}
+              data-page-source={p.pageIndex}
+              className="absolute"
+              style={{
+                top: p.top,
+                left: mode === 'continuousH' ? p.left : `calc(50% - ${p.w / 2}px)`,
+                width: p.w,
+                height: p.h,
+              }}
+            >
+              {inWindow ? (
+                <PageRenderer
+                  doc={doc}
+                  pageIndex={p.pageIndex}
+                  zoom={zoom}
+                  rotation={p.rotation}
+                  highDpi={highDpi}
+                  className={showGrid ? 'outline outline-1 outline-accent-500/30' : ''}
+                >
+                  {({ width, height, scale }) => (
+                    <>
+                      <TextLayer doc={doc} pageIndex={p.pageIndex} zoom={scale} rotation={p.rotation} width={width} height={height} />
+                      <AnnotationOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <FormFieldsOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <RedactionOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                    </>
+                  )}
+                </PageRenderer>
+              ) : (
+                <div className="w-full h-full bg-page/40 shadow-page" />
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
