@@ -9,6 +9,7 @@ import { RedactionOverlay } from '@/pillars/6-security/redaction/RedactionOverla
 import { TextEditOverlay } from '@/pillars/2-editing/text/TextEditOverlay';
 import { TransformHandles } from '@/pillars/2-editing/objects/TransformHandles';
 import { ImageEditOverlay } from '@/pillars/2-editing/objects/ImageEditOverlay';
+import { InsertImageOverlay } from '@/pillars/2-editing/objects/InsertImageOverlay';
 import { CropOverlay } from '@/pillars/5-pages/components/CropOverlay';
 import { MeasureOverlay } from '@/pillars/8-production/measure/MeasureOverlay';
 import { cn } from '@/lib/cn';
@@ -217,6 +218,7 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
                       <RedactionOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <TextEditOverlay doc={doc} pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <ImageEditOverlay doc={doc} pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
+                      <InsertImageOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <TransformHandles pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <CropOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />
                       <MeasureOverlay pageIndex={p.pageIndex} width={width} height={height} scale={scale} />

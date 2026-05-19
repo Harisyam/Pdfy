@@ -99,7 +99,7 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       {!editing && runs.map((r, i) => (
         <button
           key={i}
-          className="absolute border border-dashed border-accent-500/50 bg-accent-500/5 hover:bg-accent-500/20 hover:border-accent-500"
+          className="absolute border border-transparent hover:border-accent-500 hover:bg-accent-500/20 hover:shadow-[0_0_0_2px_rgba(59,130,246,0.3)] rounded-sm transition-colors"
           style={{
             left: r.x * scale,
             top: r.y * scale,
