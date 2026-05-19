@@ -222,10 +222,35 @@ export function AnnotationOverlay({ pageIndex, width, height, scale }: Props) {
       const p = pxToPage(getStagePos(e));
       const dx = p.x - m.startX;
       const dy = p.y - m.startY;
+      // Snap to other annotations' edges/centers (within 4px in PDF units)
+      const moving = annotations.find((a) => a.id === m.id);
+      const others = annotations.filter((a) => a.id !== m.id);
+      let nx = m.origX + dx;
+      let ny = m.origY + dy;
+      if (moving) {
+        const w = moving.rect.width;
+        const h = moving.rect.height;
+        const threshold = 4;
+        const myEdgesX = (xp: number) => [xp, xp + w / 2, xp + w];
+        const myEdgesY = (yp: number) => [yp, yp + h / 2, yp + h];
+        let bestDx = Infinity, snapX = nx;
+        let bestDy = Infinity, snapY = ny;
+        for (const o of others) {
+          const otherX = [o.rect.x, o.rect.x + o.rect.width / 2, o.rect.x + o.rect.width];
+          const otherY = [o.rect.y, o.rect.y + o.rect.height / 2, o.rect.y + o.rect.height];
+          for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+            const d = Math.abs(myEdgesX(nx)[i]! - otherX[j]!);
+            if (d < bestDx && d < threshold) { bestDx = d; snapX = nx + (otherX[j]! - myEdgesX(nx)[i]!); }
+            const dy2 = Math.abs(myEdgesY(ny)[i]! - otherY[j]!);
+            if (dy2 < bestDy && dy2 < threshold) { bestDy = dy2; snapY = ny + (otherY[j]! - myEdgesY(ny)[i]!); }
+          }
+        }
+        if (bestDx < Infinity) nx = snapX;
+        if (bestDy < Infinity) ny = snapY;
+      }
       updateAnnotation(m.id, (a) => {
-        const orig = m;
-        a.rect.x = orig.origX + dx;
-        a.rect.y = orig.origY + dy;
+        a.rect.x = nx;
+        a.rect.y = ny;
       });
       return;
     }
