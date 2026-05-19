@@ -75,6 +75,65 @@ export function useKeyboardShortcuts() {
         redoAnnotation();
         return;
       }
+      // Select all annotations (Cmd/Ctrl+A)
+      if (meta && (e.key === 'a' || e.key === 'A') && !isInput) {
+        e.preventDefault();
+        const docId = state.doc?.id;
+        if (!docId) return;
+        const map = state.annotations.byDoc[docId] ?? {};
+        const ids: string[] = [];
+        for (const pageMap of Object.values(map)) for (const a of Object.values(pageMap)) ids.push(a.id);
+        useStore.setState((s) => { s.selection.annotationIds = ids; });
+        return;
+      }
+      // Copy / paste
+      if (meta && (e.key === 'c' || e.key === 'C') && !isInput) {
+        const docId = state.doc?.id;
+        const ids = state.selection.annotationIds;
+        if (!docId || !ids.length) return;
+        const map = state.annotations.byDoc[docId] ?? {};
+        const picked: any[] = [];
+        for (const pageMap of Object.values(map)) for (const a of Object.values(pageMap)) if (ids.includes(a.id)) picked.push(a);
+        if (picked.length) {
+          (window as any).__pdfyClipboard = JSON.parse(JSON.stringify(picked));
+          state.toast(`Copied ${picked.length} annotation(s).`, 'info');
+        }
+        return;
+      }
+      if (meta && (e.key === 'v' || e.key === 'V') && !isInput) {
+        const board: any[] = (window as any).__pdfyClipboard ?? [];
+        if (!board.length) return;
+        e.preventDefault();
+        const newIds: string[] = [];
+        for (const orig of board) {
+          const copy = JSON.parse(JSON.stringify(orig));
+          copy.id = 'a_' + Math.random().toString(36).slice(2, 12);
+          copy.rect.x += 12;
+          copy.rect.y += 12;
+          copy.pageIndex = state.viewport.currentPage;
+          state.addAnnotation(copy);
+          newIds.push(copy.id);
+        }
+        useStore.setState((s) => { s.selection.annotationIds = newIds; });
+        state.toast(`Pasted ${board.length} annotation(s).`, 'success');
+        return;
+      }
+      // Delete / Backspace removes selected
+      if ((e.key === 'Delete' || e.key === 'Backspace') && !isInput && state.selection.annotationIds.length) {
+        e.preventDefault();
+        for (const id of state.selection.annotationIds) state.removeAnnotation(id);
+        useStore.setState((s) => { s.selection.annotationIds = []; });
+        return;
+      }
+      // Arrow keys: if annotation selected, nudge it. Otherwise navigate.
+      if (!isInput && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && state.selection.annotationIds.length) {
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 1;
+        const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
+        const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
+        for (const id of state.selection.annotationIds) state.updateAnnotation(id, (a) => { a.rect.x += dx; a.rect.y += dy; });
+        return;
+      }
       if (!isInput) {
         if (e.key === 'PageDown' || e.key === 'ArrowRight') {
           state.goToPage(state.viewport.currentPage + 1);
