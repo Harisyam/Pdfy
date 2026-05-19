@@ -71,6 +71,37 @@ export function useKeyboardShortcuts() {
         state.setFit('page');
         return;
       }
+      if (meta && e.key === '1') {
+        e.preventDefault();
+        state.setZoom(1);
+        return;
+      }
+      if (meta && e.key === '9') {
+        e.preventDefault();
+        state.setFit('width');
+        return;
+      }
+      // Zen mode: Cmd+Shift+F toggles all panels
+      if (meta && e.shiftKey && (e.key === 'f' || e.key === 'F')) {
+        e.preventDefault();
+        const cur = state.ui.panels;
+        const anyVisible = !!(cur.left || cur.right);
+        useStore.setState((s) => {
+          if (anyVisible) {
+            (s.ui as any)._zenBackup = { ...s.ui.panels };
+            s.ui.panels.left = null;
+            s.ui.panels.right = null;
+            s.ui.panels.bottom = null;
+          } else {
+            const backup = (s.ui as any)._zenBackup ?? { left: 'thumbnails', right: 'properties', bottom: null };
+            s.ui.panels.left = backup.left ?? 'thumbnails';
+            s.ui.panels.right = backup.right ?? 'properties';
+            s.ui.panels.bottom = backup.bottom ?? null;
+          }
+        });
+        state.toast(anyVisible ? 'Zen mode on' : 'Zen mode off', 'info');
+        return;
+      }
       if (meta && (e.key === 'z' || e.key === 'Z') && !e.shiftKey) {
         e.preventDefault();
         undoAnnotation();
