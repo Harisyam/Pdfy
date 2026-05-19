@@ -3,6 +3,7 @@ import { useStore } from '@/stores';
 import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
 import { undoAnnotation, redoAnnotation } from '@/core/history/AnnotationHistory';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
+import { printCurrentDocument } from '@/core/pdf/printDocument';
 
 export function useKeyboardShortcuts() {
   useEffect(() => {
@@ -48,6 +49,11 @@ export function useKeyboardShortcuts() {
         } catch (err: any) {
           state.toast(`Save failed: ${err?.message ?? err}`, 'error');
         }
+        return;
+      }
+      if (meta && (e.key === 'p' || e.key === 'P') && !isInput) {
+        e.preventDefault();
+        if (state.doc) printCurrentDocument().catch((err) => state.toast(`Print failed: ${err?.message ?? err}`, 'error'));
         return;
       }
       if (meta && e.key === '=') {
