@@ -43,6 +43,18 @@ export async function openFileAndLoad(file: File, password?: string): Promise<Lo
   return { doc, bytes: new Uint8Array(buf), contentHash: hash };
 }
 
+/** Reopen a previously stored document by id. Returns null if not found. */
+export async function reopenFromStore(docId: string): Promise<{ doc: PdfDocument; bytes: Uint8Array; contentHash: string; name: string; size: number } | null> {
+  const rec = await DocumentStore.getDoc(docId);
+  if (!rec) return null;
+  const blob = await DocumentStore.latestBlob(docId);
+  if (!blob) return null;
+  const buf = await blob.blob.arrayBuffer();
+  const doc = await PdfDocument.open(docId, buf);
+  await DocumentStore.putDoc({ ...rec, lastOpenedAt: Date.now() });
+  return { doc, bytes: new Uint8Array(buf), contentHash: rec.contentHash, name: rec.name, size: rec.size };
+}
+
 /** Run after the store's openDocument action has set state.doc. */
 export async function finishDocumentHydration(bytes: Uint8Array, contentHash: string): Promise<void> {
   // Stop any prior autosave subscription
