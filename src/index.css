@@ -6,6 +6,67 @@
   :root {
     color-scheme: dark;
   }
+  /* Light theme — applied when document.documentElement has no .dark class */
+  html:not(.dark) {
+    color-scheme: light;
+    background: #f7f8fb;
+    color: #1f2330;
+  }
+  html:not(.dark) body {
+    background: #f7f8fb;
+    color: #1f2330;
+  }
+  /* Override the dark backdrop on the app container in light mode */
+  html:not(.dark) [data-testid="app"] {
+    background: linear-gradient(to bottom right, #f7f8fb, #ecf0f6 50%, #f7f8fb) !important;
+    color: #11141a !important;
+  }
+  html:not(.dark) [data-testid="topbar"],
+  html:not(.dark) [data-testid="toolrail"],
+  html:not(.dark) [data-testid="left-panel"],
+  html:not(.dark) [data-testid="right-panel"],
+  html:not(.dark) [data-testid="statusbar"] {
+    background: #ffffff !important;
+    color: #1f2330 !important;
+    border-color: #e2e6ec !important;
+  }
+  html:not(.dark) [data-testid="continuous-viewport"] {
+    background: #e9ecf2 !important;
+  }
+  html:not(.dark) .bg-ink-900,
+  html:not(.dark) .bg-ink-900\/95,
+  html:not(.dark) .bg-ink-900\/60,
+  html:not(.dark) .bg-ink-900\/40 {
+    background: #ffffff !important;
+    color: #1f2330 !important;
+  }
+  html:not(.dark) .bg-ink-800,
+  html:not(.dark) .bg-ink-800\/70,
+  html:not(.dark) .bg-ink-800\/60 {
+    background: #f1f3f7 !important;
+    color: #1f2330 !important;
+  }
+  html:not(.dark) .bg-ink-700,
+  html:not(.dark) .hover\:bg-ink-700:hover {
+    background: #e7eaf0 !important;
+    color: #1f2330 !important;
+  }
+  html:not(.dark) .border-ink-700 {
+    border-color: #d8dde6 !important;
+  }
+  html:not(.dark) .text-ink-50,
+  html:not(.dark) .text-ink-100,
+  html:not(.dark) .text-ink-200 {
+    color: #11141a !important;
+  }
+  html:not(.dark) .text-ink-300 {
+    color: #4a5160 !important;
+  }
+  html:not(.dark) .text-ink-400,
+  html:not(.dark) .text-ink-500 {
+    color: #6b7280 !important;
+  }
+
   * {
     box-sizing: border-box;
   }
@@ -32,6 +93,12 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.2);
+  }
+  html:not(.dark) ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+  }
+  html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.22);
   }
   input, textarea, select, button {
     font: inherit;
