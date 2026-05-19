@@ -30,21 +30,28 @@ export interface PrefsRecord {
   value: unknown;
 }
 
+export interface AnnotSnapshot {
+  contentHash: string;
+  annotsJSON: string;
+  savedAt: number;
+}
+
 interface Schema {
   documents: { key: string; value: DocRecord; indexes: { 'by-hash': string } };
   blobs: { key: [string, number]; value: BlobRecord; indexes: { 'by-doc': string } };
   history: { key: [string, number]; value: HistoryRecord; indexes: { 'by-doc': string } };
   prefs: { key: string; value: PrefsRecord };
+  annotSnapshots: { key: string; value: AnnotSnapshot };
 }
 
 const DB_NAME = 'pdfy';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 let dbPromise: Promise<IDBPDatabase<Schema>> | null = null;
 function getDb() {
   if (!dbPromise) {
     dbPromise = openDB<Schema>(DB_NAME, DB_VERSION, {
-      upgrade(db) {
+      upgrade(db, oldVersion) {
         if (!db.objectStoreNames.contains('documents')) {
           const docs = db.createObjectStore('documents', { keyPath: 'id' });
           docs.createIndex('by-hash', 'contentHash');
@@ -59,6 +66,9 @@ function getDb() {
         }
         if (!db.objectStoreNames.contains('prefs')) {
           db.createObjectStore('prefs', { keyPath: 'key' });
+        }
+        if (oldVersion < 2 && !db.objectStoreNames.contains('annotSnapshots')) {
+          db.createObjectStore('annotSnapshots', { keyPath: 'contentHash' });
         }
       },
     });
@@ -107,6 +117,18 @@ export const DocumentStore = {
   async setPref(key: string, value: unknown) {
     const db = await getDb();
     await db.put('prefs', { key, value });
+  },
+  async saveAnnotSnapshot(rec: AnnotSnapshot) {
+    const db = await getDb();
+    await db.put('annotSnapshots', rec);
+  },
+  async getAnnotSnapshot(contentHash: string): Promise<AnnotSnapshot | undefined> {
+    const db = await getDb();
+    return db.get('annotSnapshots', contentHash);
+  },
+  async deleteAnnotSnapshot(contentHash: string) {
+    const db = await getDb();
+    await db.delete('annotSnapshots', contentHash);
   },
 };
 

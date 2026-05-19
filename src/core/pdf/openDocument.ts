@@ -4,11 +4,13 @@ import { newId } from '@/lib/id';
 import { detectAcroForm } from '@/pillars/4-forms/detection/AcroFormParser';
 import { useStore } from '@/stores';
 import { rehydrateAnnotations } from './rehydrateAnnots';
+import { startAnnotationAutosave, restoreAnnotationSnapshot, stopAnnotationAutosave } from '@/core/storage/AnnotationAutosave';
 
 /** Side-effecting bag passed back so callers can finish hydration AFTER they call openDocument(store action). */
 export interface LoadResult {
   doc: PdfDocument;
   bytes: Uint8Array;
+  contentHash: string;
 }
 
 export async function openFileAndLoad(file: File, password?: string): Promise<LoadResult> {
@@ -37,11 +39,13 @@ export async function openFileAndLoad(file: File, password?: string): Promise<Lo
     /* storage best-effort */
   }
 
-  return { doc, bytes: new Uint8Array(buf) };
+  return { doc, bytes: new Uint8Array(buf), contentHash: hash };
 }
 
 /** Run after the store's openDocument action has set state.doc. */
-export async function finishDocumentHydration(bytes: Uint8Array): Promise<void> {
+export async function finishDocumentHydration(bytes: Uint8Array, contentHash: string): Promise<void> {
+  // Stop any prior autosave subscription
+  stopAnnotationAutosave();
   // Auto-detect AcroForm fields and hydrate forms slice
   try {
     const fields = await detectAcroForm(bytes);
@@ -62,4 +66,13 @@ export async function finishDocumentHydration(bytes: Uint8Array): Promise<void> 
     // eslint-disable-next-line no-console
     console.warn('Annotation rehydration failed', e);
   }
+  // Restore any prior autosaved snapshot (unsaved edits)
+  try {
+    await restoreAnnotationSnapshot(contentHash);
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn('Snapshot restore failed', e);
+  }
+  // Begin autosaving going forward
+  startAnnotationAutosave(contentHash);
 }

@@ -24,9 +24,9 @@ export function HomeRoute() {
     async (file: File) => {
       setBusy(true);
       try {
-        const { doc, bytes } = await openFileAndLoad(file);
+        const { doc, bytes, contentHash } = await openFileAndLoad(file);
         openDocument(doc, file.name, file.size);
-        await finishDocumentHydration(bytes);
+        await finishDocumentHydration(bytes, contentHash);
         toast(`Opened ${file.name}`, 'success');
       } catch (e: any) {
         // eslint-disable-next-line no-console
