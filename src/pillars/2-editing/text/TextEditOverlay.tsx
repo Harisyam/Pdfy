@@ -58,10 +58,11 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     const sameLine = allRuns.filter((rr) => Math.abs(rr.y - r.y) < r.height * 0.6 && rr.fontSize >= r.fontSize * 0.8 && rr.fontSize <= r.fontSize * 1.2);
     const xMin = sameLine.length ? Math.min(...sameLine.map((rr) => rr.x)) : r.x;
     const xMax = sameLine.length ? Math.max(...sameLine.map((rr) => rr.x + rr.width)) : r.x + r.width;
-    // Generous side padding — PDF glyphs can have negative left side-bearings
-    const padX = Math.max(10, r.height * 0.3);
-    const padTop = r.height * 0.8;
-    const padBottom = r.height * 0.6;
+    // Generous horizontal padding (PDF reporting quirks leave glyphs leaking) but tight
+    // vertical padding so adjacent lines aren't eaten.
+    const padX = Math.max(40, r.height * 2.0);
+    const padTop = Math.min(8, r.height * 0.25);
+    const padBottom = Math.min(8, r.height * 0.25);
     const cover: ShapeAnnot = {
       id: newId('a'),
       type: 'rect',
