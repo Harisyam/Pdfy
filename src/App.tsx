@@ -13,6 +13,7 @@ import { FindBar } from '@/pillars/1-viewing/components/FindBar';
 import { CommandPalette } from '@/shell/CommandPalette';
 import { KeyboardShortcutsOverlay } from '@/shell/KeyboardShortcutsOverlay';
 import { AnnotationContextMenu } from '@/pillars/3-annotation/overlay/AnnotationContextMenu';
+import { SelectionToolbar } from '@/pillars/3-annotation/overlay/SelectionToolbar';
 
 export function App() {
   const theme = useStore((s) => s.ui.theme);
@@ -25,7 +26,7 @@ export function App() {
       const meta = e.ctrlKey || e.metaKey;
       const tag = (e.target as HTMLElement)?.tagName;
       const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable;
-      if (meta && (e.key === 'f' || e.key === 'F')) {
+      if (meta && (e.key === 'f' || e.key === 'F') && !e.shiftKey) {
         e.preventDefault();
         setFindOpen(true);
       } else if (meta && (e.key === 'k' || e.key === 'K')) {
@@ -67,6 +68,7 @@ function AppShell({ findOpen, setFindOpen }: { findOpen: boolean; setFindOpen: (
       <ToastStack />
       <FindBar open={findOpen} onClose={() => setFindOpen(false)} />
       {hasDoc && <AnnotationContextMenu />}
+      {hasDoc && <SelectionToolbar />}
     </div>
   );
 }
