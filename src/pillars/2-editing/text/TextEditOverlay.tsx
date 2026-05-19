@@ -241,6 +241,9 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
             <input
               ref={inputRef}
               value={editing.value}
+              spellCheck
+              autoCorrect="on"
+              autoCapitalize="sentences"
               onChange={(e) => setEditing({ ...editing, value: e.target.value })}
               onBlur={(e) => {
                 // Don't commit if focus moved into the toolbar
