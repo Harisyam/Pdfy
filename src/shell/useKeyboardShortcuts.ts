@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useStore } from '@/stores';
-import { openFileAndLoad } from '@/core/pdf/openDocument';
+import { openFileAndLoad, finishDocumentHydration } from '@/core/pdf/openDocument';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
 
 export function useKeyboardShortcuts() {
@@ -21,8 +21,9 @@ export function useKeyboardShortcuts() {
           const f = input.files?.[0];
           if (!f) return;
           try {
-            const doc = await openFileAndLoad(f);
+            const { doc, bytes } = await openFileAndLoad(f);
             state.openDocument(doc, f.name, f.size);
+            await finishDocumentHydration(bytes);
             state.toast(`Opened ${f.name}`, 'success');
           } catch (err: any) {
             state.toast(`Open failed: ${err?.message ?? err}`, 'error');

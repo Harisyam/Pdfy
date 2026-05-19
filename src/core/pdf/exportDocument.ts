@@ -2,6 +2,7 @@ import { PDFDocument, PDFName, degrees, rgb, StandardFonts, PDFRef } from 'pdf-l
 import { useStore } from '@/stores';
 import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
 import { BUILTIN_STAMPS } from '@/pillars/3-annotation/stamps/StampLibrary';
+import { writeNativeAnnotation } from './writeNativeAnnots';
 
 export interface ExportOptions {
   /** When true, also scrub /Metadata, /Info and /Names trees (used by "Apply Redactions"). */
@@ -53,11 +54,17 @@ export async function exportCurrentDocument(opts: ExportOptions = {}): Promise<B
 
     const { height } = page.getSize();
 
-    // Annotations
+    // Annotations: draw visual + write native /Annot dict for round-trip.
     const annots = state.annotations.byDoc[doc.id]?.[sourceIdx];
     if (annots) {
       for (const a of Object.values(annots)) {
         drawAnnotation(out, page, a, helvetica, helveticaBold, height);
+        try {
+          writeNativeAnnotation(out, page, a);
+        } catch (e) {
+          // eslint-disable-next-line no-console
+          console.warn('native annot write failed', a.type, e);
+        }
       }
     }
 
