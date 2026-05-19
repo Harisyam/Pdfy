@@ -1,4 +1,4 @@
-import { Copy, Trash2, Lock, Unlock, Group, AlignLeft, AlignCenter, AlignRight, X } from 'lucide-react';
+import { Copy, Trash2, Lock, Unlock, Group, AlignLeft, AlignCenter, AlignRight, X, Palette } from 'lucide-react';
 import { useStore } from '@/stores';
 import { newId } from '@/lib/id';
 
@@ -49,6 +49,11 @@ export function SelectionToolbar() {
     useStore.getState().toast(lock ? `Locked ${picked.length}.` : `Unlocked ${picked.length}.`, 'info');
   }
 
+  function bulkColor(c: string) {
+    const updateAnnotation = useStore.getState().updateAnnotation;
+    for (const a of picked) if (!a.locked) updateAnnotation(a.id, (x) => { x.color = c; });
+  }
+
   function align(axis: 'left' | 'center-h' | 'right' | 'top' | 'middle-v' | 'bottom') {
     const updateAnnotation = useStore.getState().updateAnnotation;
     const xs = picked.map((a) => a.rect.x);
@@ -86,6 +91,15 @@ export function SelectionToolbar() {
       <ToolButton title="Middle" onClick={() => align('middle-v')}><AlignCenter size={14} className="rotate-90" /></ToolButton>
       <ToolButton title="Align bottom" onClick={() => align('bottom')}><AlignRight size={14} className="rotate-90" /></ToolButton>
       <span className="h-5 w-px bg-ink-700 mx-1" />
+      <label className="relative p-1.5 rounded hover:bg-ink-700 cursor-pointer text-ink-200 inline-flex items-center" title="Recolor all">
+        <Palette size={14} />
+        <input
+          type="color"
+          defaultValue={picked[0]?.color ?? '#ffeb3b'}
+          onChange={(e) => bulkColor(e.target.value)}
+          className="absolute inset-0 opacity-0 cursor-pointer"
+        />
+      </label>
       <ToolButton title="Duplicate (⌘D)" onClick={bulkDuplicate}><Copy size={14} /></ToolButton>
       <ToolButton title={allLocked ? 'Unlock all' : 'Lock all'} onClick={() => bulkLock(!allLocked)}>
         {allLocked ? <Unlock size={14} /> : <Lock size={14} />}
