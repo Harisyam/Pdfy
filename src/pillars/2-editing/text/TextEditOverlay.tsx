@@ -56,7 +56,20 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     return () => { cancelled = true; };
   }, [doc, pageIndex, tool]);
 
-  async function sampleColors(rect: { x: number; y: number; width: number; height: number }): Promise<{ fg: string; bg: string }> {
+  /**
+   * Render the page, then pixel-scan a generous band around the approximate bounds to find
+   * the *actual* visible glyph bounding box. Returns matched fg/bg colors AND tight bounds
+   * so cover & FreeText hide every original glyph pixel without leakage.
+   *
+   * For X bounds we scan a HORIZONTAL strip that extends from the click point
+   * outwards until we hit pure background — this catches glyphs the textLayer
+   * split into separate spans (the textLayer is unreliable for full-line bounds).
+   */
+  async function analyzeRun(approx: { x: number; y: number; width: number; height: number }): Promise<{
+    fg: string; bg: string; tight: { x: number; y: number; width: number; height: number };
+    fontSizePt: number; bold: boolean;
+  }> {
+    const fallback = { fg: '#000000', bg: '#ffffff', tight: approx, fontSizePt: approx.height, bold: false };
     try {
       const page = await doc.getPage(pageIndex);
       const k = 1.5;
@@ -65,43 +78,180 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       canvas.width = Math.ceil(vp.width);
       canvas.height = Math.ceil(vp.height);
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return { fg: '#000000', bg: '#ffffff' };
+      if (!ctx) return fallback;
       ctx.fillStyle = 'white';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       await page.render({ canvasContext: ctx, viewport: vp }).promise;
-      const sx = Math.max(0, Math.floor(rect.x * k));
-      const sy = Math.max(0, Math.floor(rect.y * k));
-      const sw = Math.min(canvas.width - sx, Math.ceil(rect.width * k));
-      const sh = Math.min(canvas.height - sy, Math.ceil(rect.height * k * 1.4));
-      if (sw <= 0 || sh <= 0) return { fg: '#000000', bg: '#ffffff' };
+      // Scan band: take the full line's vertical extent (height * 2.5) and the full page width.
+      // The line-finder below trims the X to only the actual glyph run.
+      const padBand = approx.height * 1.5;
+      const sx = 0;
+      const sy = Math.max(0, Math.floor((approx.y - padBand) * k));
+      const sw = canvas.width;
+      const sh = Math.min(canvas.height - sy, Math.ceil((approx.height + padBand * 2) * k));
+      if (sw <= 0 || sh <= 0) return fallback;
       const img = ctx.getImageData(sx, sy, sw, sh).data;
+
       const bucket = new Map<string, { r: number; g: number; b: number; n: number }>();
       let bgR = 0, bgG = 0, bgB = 0, bgN = 0;
-      for (let i = 0; i < img.length; i += 4) {
-        const r = img[i]!;
-        const g = img[i + 1]!;
-        const b = img[i + 2]!;
-        const a = img[i + 3]!;
-        if (a < 128) continue;
+      const isBg = (r: number, g: number, b: number) => {
         const brightness = r * 0.299 + g * 0.587 + b * 0.114;
-        if (brightness > 220) {
-          // background candidate
-          bgR += r; bgG += g; bgB += b; bgN += 1;
-          continue;
+        return brightness > 215;
+      };
+
+      // Build an X-projection (per-column count of fg pixels). Then walk outward from
+      // the clicked X to find the run boundaries (gap of >= gapThreshold columns of zero).
+      const colCounts = new Int32Array(sw);
+      const rowCounts = new Int32Array(sh);
+      for (let py = 0; py < sh; py++) {
+        for (let px = 0; px < sw; px++) {
+          const i = (py * sw + px) * 4;
+          const r = img[i]!;
+          const g = img[i + 1]!;
+          const b = img[i + 2]!;
+          const a = img[i + 3]!;
+          if (a < 128) continue;
+          if (isBg(r, g, b)) {
+            bgR += r; bgG += g; bgB += b; bgN += 1;
+            continue;
+          }
+          colCounts[px]! += 1;
+          rowCounts[py]! += 1;
+          // Sample fg colors only for pixels near the clicked X to avoid color contamination
+          // from neighbours.
+          const clickPx = Math.round((approx.x + approx.width / 2) * k);
+          if (Math.abs(px - clickPx) < approx.width * k) {
+            const qk = `${Math.round(r / 16)}-${Math.round(g / 16)}-${Math.round(b / 16)}`;
+            const e = bucket.get(qk);
+            if (e) { e.r += r; e.g += g; e.b += b; e.n += 1; }
+            else bucket.set(qk, { r, g, b, n: 1 });
+          }
         }
-        const qk = `${Math.round(r / 16)}-${Math.round(g / 16)}-${Math.round(b / 16)}`;
-        const e = bucket.get(qk);
-        if (e) { e.r += r; e.g += g; e.b += b; e.n += 1; }
-        else bucket.set(qk, { r, g, b, n: 1 });
       }
+
       let best: { r: number; g: number; b: number; n: number } | null = null;
       for (const v of bucket.values()) if (!best || v.n > best.n) best = v;
       const hex = (n: number, denom: number) => Math.round(n / denom).toString(16).padStart(2, '0');
       const fg = best ? `#${hex(best.r, best.n)}${hex(best.g, best.n)}${hex(best.b, best.n)}` : '#000000';
       const bg = bgN > 0 ? `#${hex(bgR, bgN)}${hex(bgG, bgN)}${hex(bgB, bgN)}` : '#ffffff';
-      return { fg, bg };
+
+      // Find the X run containing the clicked point. A "gap" is a sequence of columns
+      // with zero foreground pixels >= gapThreshold long.
+      const clickPxAbs = Math.round((approx.x + approx.width / 2) * k);
+      // Approx font height in image-px is approx.height * k. A space is ~0.4 of that.
+      // Treat gap >= 0.55× as line boundary; that captures inter-word spaces too tightly
+      // for headings — so use 1.5× of font height to be safe (we want to include words).
+      const gapThreshold = Math.max(8, approx.height * k * 1.2);
+
+      function findRunBound(startPx: number, dir: 1 | -1): number {
+        let p = startPx;
+        let gap = 0;
+        let last = p;
+        while (p >= 0 && p < sw) {
+          if (colCounts[p]! > 0) {
+            gap = 0;
+            last = p;
+          } else {
+            gap += 1;
+            if (gap >= gapThreshold) break;
+          }
+          p += dir;
+        }
+        return last;
+      }
+      let xLeftPx = findRunBound(clickPxAbs, -1);
+      let xRightPx = findRunBound(clickPxAbs, 1);
+      if (xRightPx < xLeftPx) {
+        const t = xLeftPx; xLeftPx = xRightPx; xRightPx = t;
+      }
+
+      // Find Y bounds inside [xLeftPx..xRightPx]
+      let minPy = sh, maxPy = 0;
+      for (let py = 0; py < sh; py++) {
+        // Recount within X range
+        let any = false;
+        for (let px = xLeftPx; px <= xRightPx; px++) {
+          if (colCounts[px]! > 0 && rowCounts[py]! > 0) {
+            // We need to actually check the pixel
+            const i = (py * sw + px) * 4;
+            const r = img[i]!;
+            const g = img[i + 1]!;
+            const b = img[i + 2]!;
+            const a = img[i + 3]!;
+            if (a >= 128 && !isBg(r, g, b)) { any = true; break; }
+          }
+        }
+        if (any) {
+          if (py < minPy) minPy = py;
+          if (py > maxPy) maxPy = py;
+        }
+      }
+      if (maxPy <= 0 || xRightPx <= xLeftPx) return fallback;
+
+      const tight = {
+        x: (sx + xLeftPx) / k,
+        y: (sy + minPy) / k,
+        width: (xRightPx - xLeftPx + 1) / k,
+        height: (maxPy - minPy + 1) / k,
+      };
+
+      // Derive font-size from tight cap-height. For most fonts: full em ≈ 1.35-1.45 × cap-height.
+      // Use 1.35 since headings rarely have descenders we sampled.
+      const fontSizePt = tight.height * 1.35;
+
+      // Detect bold by measuring average stroke thickness. For each row inside the bbox,
+      // count "runs" of fg pixels; thickness = totalFg / numRuns. Bolder text has thicker strokes.
+      let strokeSum = 0, strokeCount = 0;
+      for (let py = minPy; py <= maxPy; py++) {
+        let inRun = false;
+        let runLen = 0;
+        for (let px = xLeftPx; px <= xRightPx; px++) {
+          const i = (py * sw + px) * 4;
+          const r = img[i]!;
+          const g = img[i + 1]!;
+          const b = img[i + 2]!;
+          const a = img[i + 3]!;
+          const isFg = a >= 128 && !isBg(r, g, b);
+          if (isFg) {
+            inRun = true;
+            runLen += 1;
+          } else if (inRun) {
+            strokeSum += runLen;
+            strokeCount += 1;
+            inRun = false;
+            runLen = 0;
+          }
+        }
+        if (inRun) { strokeSum += runLen; strokeCount += 1; }
+      }
+      const avgStroke = strokeCount > 0 ? strokeSum / strokeCount : 0;
+      // Normalize stroke by font height. A regular weight has stroke ≈ 6-8% of cap-height;
+      // a bold has stroke ≈ 12-16% of cap-height.
+      const strokeRatio = avgStroke / (maxPy - minPy + 1);
+      const bold = strokeRatio > 0.10;
+
+      // Re-sample bg from a strip ABOVE the tight bbox (definitely clean of glyphs).
+      let bg2R = 0, bg2G = 0, bg2B = 0, bg2N = 0;
+      const stripTop = Math.max(0, minPy - 8);
+      const stripBot = Math.max(0, minPy - 2);
+      for (let py = stripTop; py < stripBot; py++) {
+        for (let px = Math.max(0, xLeftPx - 5); px <= Math.min(sw - 1, xRightPx + 5); px++) {
+          const i = (py * sw + px) * 4;
+          const r = img[i]!;
+          const g = img[i + 1]!;
+          const b = img[i + 2]!;
+          const a = img[i + 3]!;
+          if (a < 128) continue;
+          bg2R += r; bg2G += g; bg2B += b; bg2N += 1;
+        }
+      }
+      const bgFinal = bg2N > 0
+        ? `#${hex(bg2R, bg2N)}${hex(bg2G, bg2N)}${hex(bg2B, bg2N)}`
+        : bg;
+
+      return { fg, bg: bgFinal, tight, fontSizePt, bold };
     } catch {
-      return { fg: '#000000', bg: '#ffffff' };
+      return fallback;
     }
   }
 
@@ -202,9 +352,22 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       anchor: { x: sr.left, y: sr.top },
     });
     requestAnimationFrame(() => inputRef.current?.focus());
-    // Async-sample fg + bg color from rendered canvas
-    const { fg, bg } = await sampleColors(bounds);
-    setEditing((cur) => (cur && cur.run.x === run.x && cur.run.y === run.y ? { ...cur, bg, style: { ...cur.style, color: fg } } : cur));
+    // Pixel-scan the canvas to get TIGHT bounds + sampled colors + font metrics.
+    const { fg, bg, tight, fontSizePt, bold } = await analyzeRun(bounds);
+    setEditing((cur) => {
+      if (!cur || cur.run.x !== run.x || cur.run.y !== run.y) return cur;
+      return {
+        ...cur,
+        bg,
+        bounds: tight,
+        style: {
+          ...cur.style,
+          color: fg,
+          fontSize: Math.max(8, Math.round(fontSizePt)),
+          bold: bold || cur.style.bold,
+        },
+      };
+    });
   }
 
   function commitEdit() {
@@ -218,10 +381,11 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     const coverId = newId('a');
     const freetextId = newId('a');
     useStore.getState().addTextEdit(pageIndex, run.text, newText, coverId, freetextId);
-    // Tight padding — the merged bounds already contain everything visually.
-    const padX = Math.max(2, bounds.height * 0.15);
-    const padTop = Math.max(2, bounds.height * 0.1);
-    const padBottom = Math.max(2, bounds.height * 0.15);
+    // Generous padding even after pixel-tight bounds, to defeat antialiasing fringes
+    // and any subpixel rounding. Padding scales with font size.
+    const padX = Math.max(3, bounds.height * 0.2);
+    const padTop = Math.max(3, bounds.height * 0.25);
+    const padBottom = Math.max(3, bounds.height * 0.25);
     const cover: ShapeAnnot = {
       id: coverId,
       type: 'rect',
@@ -301,11 +465,14 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
             zIndex: 8,
           }}
         >
-          {/* Opaque mask covering the original text */}
+          {/* Opaque mask covering the original text — generous padding to defeat AA fringes */}
           <div
             className="absolute"
             style={{
-              inset: `-${Math.max(2, editing.bounds.height * 0.1) * scale}px -${Math.max(2, editing.bounds.height * 0.15) * scale}px`,
+              top: -Math.max(3, editing.bounds.height * 0.25) * scale,
+              bottom: -Math.max(3, editing.bounds.height * 0.25) * scale,
+              left: -Math.max(3, editing.bounds.height * 0.2) * scale,
+              right: -Math.max(3, editing.bounds.height * 0.2) * scale,
               background: editing.bg,
               borderRadius: 2,
             }}
