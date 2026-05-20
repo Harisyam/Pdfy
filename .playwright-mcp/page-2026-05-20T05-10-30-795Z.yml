@@ -1,0 +1,118 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: P
+      - generic [ref=e7]: Pdfy
+    - generic [ref=e8]:
+      - button "Open" [ref=e9] [cursor=pointer]:
+        - img [ref=e10]
+        - text: Open
+      - button "Save" [disabled]:
+        - img
+        - text: Save
+      - button [disabled]:
+        - img
+      - button [disabled]:
+        - img
+    - generic [ref=e14]:
+      - button [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button [disabled]:
+        - img
+      - button [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+      - button [ref=e27] [cursor=pointer]:
+        - img [ref=e28]
+  - main [ref=e33]:
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - img [ref=e39]
+            - text: Browser-native, 100% local
+          - heading "The PDF editor that doesn’t upload your file." [level=1] [ref=e41]:
+            - text: The PDF editor
+            - text: that doesn’t upload your file.
+          - paragraph [ref=e42]: Edit text and images, annotate, sign, redact, run OCR, compare and combine PDFs — all client-side, with feature parity to Adobe Acrobat Pro. Your document never leaves your device.
+          - generic [ref=e43]:
+            - button "Open file" [ref=e44] [cursor=pointer]:
+              - img [ref=e45]
+              - text: Open file
+            - generic [ref=e48]: or drag & drop anywhere
+          - generic [ref=e49]: "Supported: PDF 1.4 – 2.0 • Up to ~500 MB on desktop browsers • No account required"
+        - generic [ref=e50]:
+          - img [ref=e52]
+          - heading "Drop your PDF here" [level=2] [ref=e55]
+          - paragraph [ref=e56]: Everything runs locally in your browser. Your file never leaves your device.
+          - button "Open file" [ref=e57] [cursor=pointer]:
+            - img [ref=e58]
+            - text: Open file
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - img [ref=e64]
+          - generic [ref=e66]:
+            - generic [ref=e67]: Edit text & images
+            - generic [ref=e68]: Click any text run, replace any image
+        - generic [ref=e69]:
+          - img [ref=e71]
+          - generic [ref=e73]:
+            - generic [ref=e74]: Annotations & stamps
+            - generic [ref=e75]: 14+ shapes, ink, highlights, stamps
+        - generic [ref=e76]:
+          - img [ref=e78]
+          - generic [ref=e81]:
+            - generic [ref=e82]: Fillable AcroForms
+            - generic [ref=e83]: Detect, fill, XFDF/FDF import/export
+        - generic [ref=e84]:
+          - img [ref=e86]
+          - generic [ref=e89]:
+            - generic [ref=e90]: Sign & encrypt
+            - generic [ref=e91]: PAdES-B-T with PKCS#12, AES-256
+        - generic [ref=e92]:
+          - img [ref=e94]
+          - generic [ref=e99]:
+            - generic [ref=e100]: Redact & OCR
+            - generic [ref=e101]: Tesseract pipeline, byte-level wipe
+        - generic [ref=e102]:
+          - img [ref=e104]
+          - generic [ref=e108]:
+            - generic [ref=e109]: Reorder & merge
+            - generic [ref=e110]: Split, merge, rotate, crop, insert blank
+        - generic [ref=e111]:
+          - img [ref=e113]
+          - generic [ref=e116]:
+            - generic [ref=e117]: Bates / H&F / Watermark
+            - generic [ref=e118]: Token expander, batch decorate
+        - generic [ref=e119]:
+          - img [ref=e121]
+          - generic [ref=e122]:
+            - generic [ref=e123]: Compare documents
+            - generic [ref=e124]: Page-by-page LCS text diff
+        - generic [ref=e125]:
+          - img [ref=e127]
+          - generic [ref=e131]:
+            - generic [ref=e132]: Action Wizard
+            - generic [ref=e133]: Chain ops into reusable recipes
+        - generic [ref=e134]:
+          - img [ref=e136]
+          - generic [ref=e142]:
+            - generic [ref=e143]: Measure tools
+            - generic [ref=e144]: Distance, perimeter, area with calib
+        - generic [ref=e145]:
+          - img [ref=e147]
+          - generic [ref=e150]:
+            - generic [ref=e151]: Tagged PDF / UA
+            - generic [ref=e152]: Auto-tag for accessibility
+        - generic [ref=e153]:
+          - img [ref=e155]
+          - generic [ref=e162]:
+            - generic [ref=e163]: Combine to PDF
+            - generic [ref=e164]: Images, more formats coming
+      - generic [ref=e165]: Open-source PDF editing for the web. Powered by PDF.js, pdf-lib, Konva, Tesseract.js, node-forge, QuickJS WASM.
+  - contentinfo [ref=e166]:
+    - generic [ref=e167]: Page 1 of 0
+    - generic [ref=e168]: Zoom 100%
+    - generic [ref=e169]: Mode continuousV
+    - generic [ref=e170]: Tool select
+    - generic [ref=e171]: Annotations 0
+    - generic [ref=e172]: Fields 0
