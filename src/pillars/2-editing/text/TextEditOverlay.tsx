@@ -399,19 +399,28 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       anchor: { x: sr.left, y: sr.top },
     });
     requestAnimationFrame(() => inputRef.current?.focus());
-    // Pixel-scan to derive TRUE glyph bounds, font size, bold, and colors. The textLayer
-    // for CID-encoded fonts (as on this CV) reports unreliable metrics.
+    // Pixel-scan for colors, weight, and (sanity-clamped) bounds + font size.
     const { fg, bg, tight, fontSizePt, bold } = await analyzeRun(bounds);
+    // Sanity guards: if pixel detection blew up vertically (multi-line bleed), fall back
+    // to the textLayer-derived bounds. Width can grow modestly past textLayer (PDF.js
+    // split-span case) but cap at 2× of textLayer width.
+    const maxFontSize = Math.max(approxFontSize * 1.6, 14);
+    const safeFontSize = Math.min(fontSizePt, maxFontSize);
+    const heightRatio = tight.height / Math.max(1, bounds.height);
+    const widthRatio = tight.width / Math.max(1, bounds.width);
+    const safeBounds = (heightRatio > 1.8 || widthRatio > 2.5)
+      ? bounds
+      : tight;
     setEditing((cur) => {
       if (!cur || cur.run.x !== run.x || cur.run.y !== run.y) return cur;
       return {
         ...cur,
         bg,
-        bounds: tight,
+        bounds: safeBounds,
         style: {
           ...cur.style,
           color: fg,
-          fontSize: Math.max(8, Math.round(fontSizePt)),
+          fontSize: Math.max(8, Math.round(safeFontSize)),
           bold: bold || cur.style.bold,
         },
       };
