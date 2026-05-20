@@ -1,0 +1,496 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: P
+      - generic [ref=e7]: Pdfy
+    - generic [ref=e8]:
+      - button "Open" [ref=e9] [cursor=pointer]:
+        - img [ref=e10]
+        - text: Open
+      - button "Save" [ref=e173] [cursor=pointer]:
+        - img [ref=e174]
+        - text: Save
+      - button [disabled]:
+        - img
+      - button [disabled]:
+        - img
+    - generic [ref=e178]:
+      - generic "fizz.pdf" [ref=e179]:
+        - img [ref=e180]
+        - generic [ref=e183]: fizz.pdf
+      - generic [ref=e184]:
+        - button "First page" [disabled] [ref=e185]:
+          - img [ref=e186]
+        - button "Previous page" [ref=e189] [cursor=pointer]:
+          - img [ref=e190]
+        - spinbutton [ref=e192]: "1"
+        - generic [ref=e193]: / 14
+        - button "Next page" [ref=e194] [cursor=pointer]:
+          - img [ref=e195]
+        - button "Last page" [ref=e197] [cursor=pointer]:
+          - img [ref=e198]
+      - generic [ref=e201]:
+        - button "Zoom out" [ref=e202] [cursor=pointer]:
+          - img [ref=e203]
+        - textbox [ref=e204]: 59%
+        - button "Zoom in" [ref=e205] [cursor=pointer]:
+          - img [ref=e206]
+        - button "Fit page" [ref=e208] [cursor=pointer]:
+          - img [ref=e209]
+        - button "Fit width" [ref=e214] [cursor=pointer]:
+          - img [ref=e215]
+        - combobox "View mode" [ref=e219]:
+          - option "Continuous" [selected]
+          - option "Horizontal"
+          - option "Single page"
+          - option "Two-up"
+          - option "Cover"
+    - generic [ref=e14]:
+      - button [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button [ref=e220] [cursor=pointer]:
+        - img [ref=e221]
+      - button [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+      - button [ref=e27] [cursor=pointer]:
+        - img [ref=e28]
+  - generic [ref=e32]:
+    - complementary [ref=e225]:
+      - generic [ref=e226]:
+        - generic [ref=e227]: Navigate
+        - button "Select" [pressed] [ref=e228] [cursor=pointer]:
+          - img [ref=e229]
+          - generic [ref=e231]: Select
+        - button "Pan" [ref=e232] [cursor=pointer]:
+          - img [ref=e233]
+          - generic [ref=e238]: Pan
+        - button "Zoom" [ref=e239] [cursor=pointer]:
+          - img [ref=e240]
+          - generic [ref=e243]: Zoom
+      - generic [ref=e244]:
+        - generic [ref=e246]: Edit
+        - button "Edit text" [ref=e247] [cursor=pointer]:
+          - img [ref=e248]
+          - generic [ref=e250]: Edit text
+        - button "Edit images" [ref=e251] [cursor=pointer]:
+          - img [ref=e252]
+          - generic [ref=e254]: Edit images
+        - button "Insert image" [ref=e255] [cursor=pointer]:
+          - img [ref=e256]
+          - generic [ref=e260]: Insert image
+      - generic [ref=e261]:
+        - generic [ref=e263]: Annotate
+        - button "Sticky note" [ref=e264] [cursor=pointer]:
+          - img [ref=e265]
+          - generic [ref=e268]: Sticky note
+        - button "Text box" [ref=e269] [cursor=pointer]:
+          - img [ref=e270]
+          - generic [ref=e272]: Text box
+        - button "Highlight" [ref=e273] [cursor=pointer]:
+          - img [ref=e274]
+          - generic [ref=e277]: Highlight
+        - button "Underline" [ref=e278] [cursor=pointer]:
+          - img [ref=e279]
+          - generic [ref=e281]: Underline
+        - button "Strike through" [ref=e282] [cursor=pointer]:
+          - img [ref=e283]
+          - generic [ref=e286]: Strike through
+        - button "Squiggly" [ref=e287] [cursor=pointer]:
+          - img [ref=e288]
+          - generic [ref=e292]: Squiggly
+        - button "Freehand" [ref=e293] [cursor=pointer]:
+          - img [ref=e294]
+          - generic [ref=e296]: Freehand
+        - button "Stamp" [ref=e297] [cursor=pointer]:
+          - img [ref=e298]
+          - generic [ref=e301]: Stamp
+      - generic [ref=e302]:
+        - generic [ref=e304]: Shapes
+        - button "Rectangle" [ref=e305] [cursor=pointer]:
+          - img [ref=e306]
+          - generic [ref=e308]: Rectangle
+        - button "Ellipse" [ref=e309] [cursor=pointer]:
+          - img [ref=e310]
+          - generic [ref=e312]: Ellipse
+        - button "Line" [ref=e313] [cursor=pointer]:
+          - img [ref=e314]
+          - generic [ref=e315]: Line
+        - button "Arrow" [ref=e316] [cursor=pointer]:
+          - img [ref=e317]
+          - generic [ref=e319]: Arrow
+        - button "Polygon" [ref=e320] [cursor=pointer]:
+          - img [ref=e321]
+          - generic [ref=e325]: Polygon
+        - button "Polyline" [ref=e326] [cursor=pointer]:
+          - img [ref=e327]
+          - generic [ref=e331]: Polyline
+      - generic [ref=e332]:
+        - generic [ref=e334]: Forms
+        - button "Text field" [ref=e335] [cursor=pointer]:
+          - img [ref=e336]
+          - generic [ref=e338]: Text field
+        - button "Checkbox" [ref=e339] [cursor=pointer]:
+          - img [ref=e340]
+          - generic [ref=e343]: Checkbox
+        - button "Radio" [ref=e344] [cursor=pointer]:
+          - img [ref=e345]
+          - generic [ref=e348]: Radio
+        - button "Dropdown" [ref=e349] [cursor=pointer]:
+          - img [ref=e350]
+          - generic [ref=e351]: Dropdown
+        - button "List box" [ref=e352] [cursor=pointer]:
+          - img [ref=e353]
+          - generic [ref=e356]: List box
+        - button "Button" [ref=e357] [cursor=pointer]:
+          - img [ref=e358]
+          - generic [ref=e364]: Button
+        - button "Signature field" [ref=e365] [cursor=pointer]:
+          - img [ref=e366]
+          - generic [ref=e369]: Signature field
+      - generic [ref=e370]:
+        - generic [ref=e372]: Secure
+        - button "Sign" [ref=e373] [cursor=pointer]:
+          - img [ref=e374]
+          - generic [ref=e377]: Sign
+        - button "Redact" [ref=e378] [cursor=pointer]:
+          - img [ref=e379]
+          - generic [ref=e384]: Redact
+      - generic [ref=e385]:
+        - generic [ref=e387]: Pages
+        - button "Crop pages" [ref=e388] [cursor=pointer]:
+          - img [ref=e389]
+          - generic [ref=e392]: Crop pages
+      - generic [ref=e393]:
+        - generic [ref=e395]: Measure
+        - button "Measure distance" [ref=e396] [cursor=pointer]:
+          - img [ref=e397]
+          - generic [ref=e403]: Measure distance
+        - button "Measure perimeter" [ref=e404] [cursor=pointer]:
+          - img [ref=e405]
+          - generic [ref=e411]: Measure perimeter
+        - button "Measure area" [ref=e412] [cursor=pointer]:
+          - img [ref=e413]
+          - generic [ref=e419]: Measure area
+    - complementary [ref=e420]:
+      - navigation [ref=e421]:
+        - button "Pages" [ref=e422] [cursor=pointer]:
+          - img [ref=e423]
+        - button "Bookmarks" [ref=e427] [cursor=pointer]:
+          - img [ref=e428]
+        - button "Attachments" [ref=e430] [cursor=pointer]:
+          - img [ref=e431]
+        - button "Layers" [ref=e433] [cursor=pointer]:
+          - img [ref=e434]
+      - generic [ref=e438]:
+        - generic [ref=e439]: Pages
+        - generic [ref=e441]:
+          - generic [ref=e442]:
+            - button "page 1 1" [ref=e443]:
+              - img "page 1" [ref=e445]
+              - generic [ref=e446]:
+                - generic [ref=e447]: "1"
+                - generic [ref=e448]:
+                  - button "Rotate left" [ref=e449] [cursor=pointer]:
+                    - img [ref=e450]
+                  - button "Rotate right" [ref=e453] [cursor=pointer]:
+                    - img [ref=e454]
+                  - button "Delete" [ref=e457] [cursor=pointer]:
+                    - img [ref=e458]
+            - button "page 2 2" [ref=e461]:
+              - img "page 2" [ref=e463]
+              - generic [ref=e464]:
+                - generic [ref=e465]: "2"
+                - generic [ref=e466]:
+                  - button "Rotate left" [ref=e467] [cursor=pointer]:
+                    - img [ref=e468]
+                  - button "Rotate right" [ref=e471] [cursor=pointer]:
+                    - img [ref=e472]
+                  - button "Delete" [ref=e475] [cursor=pointer]:
+                    - img [ref=e476]
+            - button "page 3 3" [ref=e479]:
+              - img "page 3" [ref=e481]
+              - generic [ref=e482]:
+                - generic [ref=e483]: "3"
+                - generic [ref=e484]:
+                  - button "Rotate left" [ref=e485] [cursor=pointer]:
+                    - img [ref=e486]
+                  - button "Rotate right" [ref=e489] [cursor=pointer]:
+                    - img [ref=e490]
+                  - button "Delete" [ref=e493] [cursor=pointer]:
+                    - img [ref=e494]
+            - button "page 4 4" [ref=e497]:
+              - img "page 4" [ref=e499]
+              - generic [ref=e500]:
+                - generic [ref=e501]: "4"
+                - generic [ref=e502]:
+                  - button "Rotate left" [ref=e503] [cursor=pointer]:
+                    - img [ref=e504]
+                  - button "Rotate right" [ref=e507] [cursor=pointer]:
+                    - img [ref=e508]
+                  - button "Delete" [ref=e511] [cursor=pointer]:
+                    - img [ref=e512]
+            - button "page 5 5" [ref=e515]:
+              - img "page 5" [ref=e517]
+              - generic [ref=e518]:
+                - generic [ref=e519]: "5"
+                - generic [ref=e520]:
+                  - button "Rotate left" [ref=e521] [cursor=pointer]:
+                    - img [ref=e522]
+                  - button "Rotate right" [ref=e525] [cursor=pointer]:
+                    - img [ref=e526]
+                  - button "Delete" [ref=e529] [cursor=pointer]:
+                    - img [ref=e530]
+            - button "page 6 6" [ref=e533]:
+              - img "page 6" [ref=e535]
+              - generic [ref=e536]:
+                - generic [ref=e537]: "6"
+                - generic [ref=e538]:
+                  - button "Rotate left" [ref=e539] [cursor=pointer]:
+                    - img [ref=e540]
+                  - button "Rotate right" [ref=e543] [cursor=pointer]:
+                    - img [ref=e544]
+                  - button "Delete" [ref=e547] [cursor=pointer]:
+                    - img [ref=e548]
+            - button "page 7 7" [ref=e551]:
+              - img "page 7" [ref=e553]
+              - generic [ref=e554]:
+                - generic [ref=e555]: "7"
+                - generic [ref=e556]:
+                  - button "Rotate left" [ref=e557] [cursor=pointer]:
+                    - img [ref=e558]
+                  - button "Rotate right" [ref=e561] [cursor=pointer]:
+                    - img [ref=e562]
+                  - button "Delete" [ref=e565] [cursor=pointer]:
+                    - img [ref=e566]
+            - button "page 8 8" [ref=e569]:
+              - img "page 8" [ref=e571]
+              - generic [ref=e572]:
+                - generic [ref=e573]: "8"
+                - generic [ref=e574]:
+                  - button "Rotate left" [ref=e575] [cursor=pointer]:
+                    - img [ref=e576]
+                  - button "Rotate right" [ref=e579] [cursor=pointer]:
+                    - img [ref=e580]
+                  - button "Delete" [ref=e583] [cursor=pointer]:
+                    - img [ref=e584]
+            - button "page 9 9" [ref=e587]:
+              - img "page 9" [ref=e589]
+              - generic [ref=e590]:
+                - generic [ref=e591]: "9"
+                - generic [ref=e592]:
+                  - button "Rotate left" [ref=e593] [cursor=pointer]:
+                    - img [ref=e594]
+                  - button "Rotate right" [ref=e597] [cursor=pointer]:
+                    - img [ref=e598]
+                  - button "Delete" [ref=e601] [cursor=pointer]:
+                    - img [ref=e602]
+            - button "page 10 10" [ref=e605]:
+              - img "page 10" [ref=e607]
+              - generic [ref=e608]:
+                - generic [ref=e609]: "10"
+                - generic [ref=e610]:
+                  - button "Rotate left" [ref=e611] [cursor=pointer]:
+                    - img [ref=e612]
+                  - button "Rotate right" [ref=e615] [cursor=pointer]:
+                    - img [ref=e616]
+                  - button "Delete" [ref=e619] [cursor=pointer]:
+                    - img [ref=e620]
+            - button "page 11 11" [ref=e623]:
+              - img "page 11" [ref=e625]
+              - generic [ref=e626]:
+                - generic [ref=e627]: "11"
+                - generic [ref=e628]:
+                  - button "Rotate left" [ref=e629] [cursor=pointer]:
+                    - img [ref=e630]
+                  - button "Rotate right" [ref=e633] [cursor=pointer]:
+                    - img [ref=e634]
+                  - button "Delete" [ref=e637] [cursor=pointer]:
+                    - img [ref=e638]
+            - button "page 12 12" [ref=e641]:
+              - img "page 12" [ref=e643]
+              - generic [ref=e644]:
+                - generic [ref=e645]: "12"
+                - generic [ref=e646]:
+                  - button "Rotate left" [ref=e647] [cursor=pointer]:
+                    - img [ref=e648]
+                  - button "Rotate right" [ref=e651] [cursor=pointer]:
+                    - img [ref=e652]
+                  - button "Delete" [ref=e655] [cursor=pointer]:
+                    - img [ref=e656]
+            - button "page 13 13" [ref=e659]:
+              - img "page 13" [ref=e661]
+              - generic [ref=e662]:
+                - generic [ref=e663]: "13"
+                - generic [ref=e664]:
+                  - button "Rotate left" [ref=e665] [cursor=pointer]:
+                    - img [ref=e666]
+                  - button "Rotate right" [ref=e669] [cursor=pointer]:
+                    - img [ref=e670]
+                  - button "Delete" [ref=e673] [cursor=pointer]:
+                    - img [ref=e674]
+            - button "page 14 14" [ref=e677]:
+              - img "page 14" [ref=e679]
+              - generic [ref=e680]:
+                - generic [ref=e681]: "14"
+                - generic [ref=e682]:
+                  - button "Rotate left" [ref=e683] [cursor=pointer]:
+                    - img [ref=e684]
+                  - button "Rotate right" [ref=e687] [cursor=pointer]:
+                    - img [ref=e688]
+                  - button "Delete" [ref=e691] [cursor=pointer]:
+                    - img [ref=e692]
+          - status [ref=e695]
+    - main [ref=e33]:
+      - generic [ref=e697]:
+        - generic [ref=e700]:
+          - generic [ref=e702]: "BLN 674032648v3 Booking Overview Rental, Service and Internet Usage Agreement 1. Contract number T090800 2. Rental Property / Object of this Agreement Apartment No. 6.31 THE FIZZ Hamburg Altona Students, Kieler Str. 3, 22769 Hamburg (P. 2, § 1.1) Rental of furniture (P. 2, § 1.1) Move-In-Process and THE FIZZ Service (P. 5, § 11) Use of Internet access (P. 5, § 14) 3. Term of this Agreement 01-Oct-2023 through 30-Sep-2024 (P. 7, § 19.1) 4. Notice period With a notice period of four weeks to the end of the month, if a suitable subsequent lessee named by the current Lessee is provided, who concludes a rental agreement with a minimum term of 6 months ending September 30 of a year. (P. 7, § 19.6) 5. Transfer by the Lessee at least 14 Days before the Contract Commencement (in EUR) Rental Security Deposit: 2,316.00 (P. 3, §§ 3.1, 3.2) 6. Method of payment for first payments (in EUR) Transfer by the Lessee totalling: 2,316.00 7. Bank details of the Lessor (only for Rental Security Deposit) Account Holder: International Campus Hamburg S.à r.l. IBAN: DE86550104000945819545 BIC/SWIFT: AARBDE5WDOM Bank Name: Aareal Bank AG Reason for payment/transfer for the first payment according to Para. 5: Harisyam Murukan + T090800 8. Payment by credit card (in EUR) Admission Fee: 99.00 (P. 5 , § 12) 9. Rent/Payments as of the 1st month (in EUR) Net Rent exclusive of heating and other additional costs: 772.00 Lump sum for operating costs: 188.00 (P. 3 , § 2.1) Furniture Rent: 40.00 (P. 3 , § 2.2) Total rent for the apartment and furniture: 1,000.00 Service Fee: 20.00 Internet fee: 25.00 (P. 5, §§ 12, 16) Grand total for the Service Fee and Internet Fee: 45.00 Total monthly costs: EUR 1045.00 10. Method of payment as of the 1st month Automatic debiting from the Lessee account acc. SEPA Basic Direct Debit Mandates"
+          - 'button "…ã\u0005º%˝T−\u0004:-Ñ‹³{M{Ýî©łHŒUJ®\\wÞZÀ2" [ref=e705] [cursor=pointer]': Click to sign
+        - generic [ref=e710]: "Page 2 of 14 Rental, Service and Internet Usage Agreement International Campus Hamburg S.à r.l. 26A Boulevard Royal L-2449 Luxembourg Harisyam Murukan Kieler Str. 3, Apt. 6.10 22769 Hamburg Apartment No.: 6.31 Contract number: T090800 “Lessor” “Lessee” International Campus GmbH Blumenstr. 28 80331 Munich, Germany “Provider” PREAMBLE According to this Agreement, the Lessee receives three service components (rent, service, internet use), which are regulated in this uniform Agreement. This Agreement contains in Part A Special Arrangements that apply to the respective service components, and in Part B to General Arrangements (esp. term, termination, method of payment, liability), which apply to all service components. PART A - SPECIAL ARRANGEMENTS SECTION I - RENTAL AGREEMENTS - APARTMENT AND FURNITURE A rental relationship is established between the Lessor and the Lessee for an apartment in THE FIZZ student residence within the meaning of § 549 Para. 3 BGB (German Civil Code). §1 Rental Property, Rental Purpose 1. The Lessor of the student residence “THE FIZZ Hamburg Altona Students “, Kieler Str. 3, 22769 Hamburg (“THE FIZZ”) rents to the Lessee as rental property: a) Apartment no. 6.31, consisting of entrance area, shower room, living room (“Apartment”), which is rented for residential purposes and may only be occupied by the persons listed as Lessees in the Preamble; and b) The furnishings listed in the handover protocol (“Furniture” and together with the Apartment “Rental Property”) for exclusive use in the Apartment. 2. The mailboxes are marked exclusively with numbers. In addition to the Lessee’s name and address, the Lessee must also indicate the number of the Lessee’s Apartment so that mail can be delivered to the Lessee. 3. The ongoing construction work at the neighbouring “HAVENS LIVING” residence hall, located at Oeverseestraße 7 in 22769 Hamburg, Germany, is expected to be completed by December 31, 2023 (“Construction Phase”). The Lessee is aware that in the course of the completion of the aforementioned Construction Phase, there may be impairments in the use of the Rental Property, in particular due to access restrictions, vibrations, noise, dirt, etc. and recognises this condition as contractual until the completion of the work, which is why rent reductions, claims for damages and other claims due to the aforementioned impairments are excluded."
+        - generic [ref=e717]: "Page 3 of 14 §2 Rent / Operating Costs 1. The monthly rent payable to the Lessor for the Apartment is a) Rent (net rent exclusive of heating and other additional costs) EUR 772.00 b) Lump sum for operating costs EUR 188.00 2. The monthly rent for the Furniture to be paid to the Lessor is EUR 40.00 (“Furniture Rent”). 3. In addition to the rent, the Lessee shall bear the operating costs in accordance with § 2 No. 1 to 17 of the Operating Costs Ordinance as well as the costs of maintenance of fire extinguishers, electric lines and gas lines, gutter cleaning, legionella testing in accordance with the Drinking Water Ordinance and roof maintenance. These operating costs to be borne by the Lessee, including heating, hot water and electricity costs, are covered by the aforementioned lump sum for operating costs under § 2 Para. 1 lit. b). There is no separate billing of operating costs. 4. The replacement of illuminants is carried out by the Lessee at the Lessee’s own expense; these costs are not included in the lump sum for operating costs. All illuminants must be returned with the same type, watt strength as when the Rental Property was handed over to the Lessee and in working condition. 5. The Lessee is obliged to immediately register radio equipment used in the Apartment with the ARD, ZDF Deutschlandradio-Beitragsservice. The Lessee alone pays the broadcasting fees; they are not included in the lump sum for operating costs. 6. The Lessee is only entitled to operate the Lessee’s own refrigerators, cookers, air conditioners, electric heaters of any kind as well as aquariums and terrariums in the Apartment with the written consent of the Lessor. The operating costs for the operation of such equipment, in particular the electricity costs, are to be borne by the Lessee. 7. The Lessor is entitled to transfer increases in operating costs pro rata to the Lessee by means of a declaration in text form; the reason for the levy is to be indicated in the declaration. The Lessee shall owe the part of the levy attributable to the Lessee at the beginning of the second month following the declaration. The Lessor is entitled to claim any increases in operating costs incurred retroactively; however, at most from the beginning of the calendar year preceding the declaration of increase. 8. The Lessor is entitled to change the type of heating and hot water supply, in particular to heat contracting or district heating, without the consent of the Lessee. 9. After the first year from the Contract Commencement, the monthly rent (net rent) for the apartment increases as of the second year to EUR as of the third year to EUR §3 Rental Security Deposit 1. The Lessee shall provide the Lessor with a rental security deposit in the amount of EUR 2,316.00 to secure all claims of the Lessor arising from the rental relationship regarding the Apartment (“Rental Security Deposit”). This should be done 14 days before the Contract Commencement. 2. The Lessee shall transfer the Rental Security Deposit to the following account of the Lessor: Account Holder: International Campus Hamburg S.à r.l. IBAN: DE86550104000945819545 BIC/SWIFT: AARBDE5WDOM Bank Name: Aareal Bank AG 3. In the event of changes to the rent or the monthly lump sum for operating costs, the Lessor has the right to adjust the amount of the security deposit within a period of two weeks, taking into account the increase that has occurred in the meantime in accordance with § 315 BGB (German Civil Code). 4. The Lessor is not obliged to pay interest on the Rental Security Deposit, § 551 Para. 3 Sent. 5 BGB (German Civil Code). 5. The Rental Security Deposit is to be repaid to the Lessee no later than three months after the end of the tenancy and the return of the Rental Property by the Lessee. Insofar as claims of the Lessor against the Lessee from or in connection with the rental relationship still exist or may exist at this time, the Lessor is entitled to withhold a reasonable amount of the respective security deposit. For the repayment of the Rental Security Deposit, the Lessee is obliged to provide the Lessor with a valid SEPA account upon handover. If the Lessee does not notify the Lessor of a valid SEPA account, the Lessee shall bear the costs incurred and required for the repayment of the Rental Security Deposit; the Lessor has the right to withhold these costs from the respective sum of the Rental Security Deposit. §4 Other Obligations of the Lessee 1. The Rental Property may only be used for residential purposes and not for business and commercial activities. 2. The Lessee is obliged to register and de-register at the responsible Residents Registration Office (Einwohnermeldeamt) when moving in and out. 3. The Lessee may only remove the Furniture or parts of the Furniture from the Apartment during the Contractual Term if it is guaranteed that the Furniture or parts of the Furniture will not be endangered by the transport back and forth. Likewise, the temporary storage of the Furniture or parts of the Furniture outside the apartment must not endanger them. Before the Furniture is removed, the Lessor must be informed about this in"
+        - generic [ref=e724]: Page 4 of 14 text form. 4. The Lessor is not liable – subject to the provisions in § 22 – for theft of individual pieces of or all Furniture. §5 Sublease 1. The subletting of the Rental Property requires the written permission of the Lessor. 2. The Lessee is not allowed to hand over the Rental Property to tourists (airbnb, etc.). The use of the Rental Property is – in accordance with the agreed-upon rental purpose in § 1 Para. 1 – approved by public law only for residential purposes. Any commercial re-letting is strictly prohibited and entitles the Lessor to terminate the tenancy without notice. Any infringement in the aforementioned sense will be reported immediately to the relevant authorities (including the trade inspection office, tax office, regulatory office). §6 House Rules The House Rules attached to this Agreement as Appendix A are an integral part of this Agreement. The House Rules can be changed unilaterally by the Lessor if this is required for reasons of order or management. The Lessor shall then inform the Lessee of any new rules. In the event of contradictions between the House Rules and the provisions of this Agreement, the provisions of this Agreement shall take precedence. §7 Cosmetic Repairs concerning the Apartment; Maintenance/Repair of Furniture 1. The Lessee is obliged to carry out or have carried out professionally the cosmetic repairs necessary as a result of the use of the Rental Property inside the premises of the Apartment. Cosmetic repairs include wallpapering, painting or liming the walls and ceilings, painting the floors, painting the radiators including heating pipes, the interior doors, as well as the windows and exterior doors from the inside. 2. The Lessee is obliged to carry out or have carried out the maintenance and repair measures including replacement purchases of the Furniture (in particular illuminants) professionally. Maintenance also includes the necessary maintenance of the Furniture. The above obligations of the Lessee to carry out maintenance and repair measures, including replacement purchases, are excluded if the need for maintenance and/or repair (i) was already present at the time of the handover of the Furniture, (ii) was not caused by the use thereof or (iii) is not attributable to the risk sphere of the Lessee. The assertion of claims for damages by the Lessor against the Lessee due to culpable breaches of duty by the Lessee remains unaffected by the above regulations. §8 Handover and Return of the Rental Property 1. Upon termination of this Agreement, the Lessee shall have cleaned the Rental Property, vacated it completely, as far as the items brought in by the Lessee are concerned, and handed it over in accordance with this Agreement. 2. The Lessee shall remove the equipment and fixtures with which the Lessee has equipped the Apartment and restore the Apartment to its original condition, unless otherwise agreed with the Lessor. 3. The key, access chip and handover/return of the Apartment must be scheduled and can only be carried out during the opening hours of the office of the House Manager. §9 Right of Entry 1. In order to determine the necessity of work or the condition of the Rental Property, the Lessor is entitled, if there is a factual reason arising from proper management of the property, to enter the Apartment with the Lessee after prior notice of a viewing appointment. The Lessor may involve other persons for this purpose or have the inspection carried out by third parties. The Lessee is entitled to refuse the inspection for important reasons, provided that the Lessee notifies the Lessor immediately in text form and offers short-term alternative appointments for the inspection. 2. In case of cancellation and re-letting or in case of an intended sale of the Apartment, the Lessee shall allow visitations on working days in the period from 9 a.m. to 1 p.m. and from 3 p.m. to 7 p.m. and on Sundays and public holidays from 11 a.m. to 1 p.m. after reasonable advance notice. When carrying out necessary work, this obligation exists during the working hours of the relevant craftspeople, in cases of urgent danger, even without prior notice at any time of the day or night. §10 Operating Equipment 1. The Lessor is entitled to transfer to a special purpose vehicle all objects that are the Lessor’s property and are left to the Lessee for use and are or could be qualified as operating equipment or, in another form, as property for tax purposes, and is further entitled to hand them over to the Lessee in the Lessor’s own name (fiduciary) or in the name of the special purpose vehicle (directly through the special purpose vehicle). The Lessor can make use of this authorisation at any time without restriction, once or several times. 2. The Lessee shall support the Lessor in the execution of the transfer to the best of the Lessee’s ability and in particular make all declarations, including to third parties, which may be necessary for this purpose. The Lessor makes it clear that the rent for this operating equipment, including VAT and as agreed upon above, after the transfer has been made, is owed by the Lessee in the statutory amount in each case.
+    - complementary [ref=e747]:
+      - navigation [ref=e748]:
+        - button "Properties" [ref=e749] [cursor=pointer]:
+          - img [ref=e750]
+        - button "Comments" [ref=e751] [cursor=pointer]:
+          - img [ref=e752]
+        - button "Annotation list" [ref=e754] [cursor=pointer]:
+          - img [ref=e755]
+        - button "Pages" [ref=e756] [cursor=pointer]:
+          - img [ref=e757]
+        - button "Forms" [ref=e761] [cursor=pointer]:
+          - img [ref=e762]
+        - button "Stamps" [ref=e764] [cursor=pointer]:
+          - img [ref=e765]
+        - button "Sign" [ref=e768] [cursor=pointer]:
+          - img [ref=e769]
+        - button "Redact" [ref=e772] [cursor=pointer]:
+          - img [ref=e773]
+        - button "OCR & A11y" [ref=e778] [cursor=pointer]:
+          - img [ref=e779]
+        - button "Production" [ref=e784] [cursor=pointer]:
+          - img [ref=e785]
+      - generic [ref=e788]:
+        - generic [ref=e789]:
+          - generic [ref=e790]:
+            - generic [ref=e791]: Properties
+            - generic [ref=e792]: resize ⇔
+          - generic [ref=e794]:
+            - generic [ref=e795]:
+              - img [ref=e796]
+              - text: "Tool:"
+              - generic [ref=e797]: select
+            - generic [ref=e798]:
+              - generic [ref=e799]: Color
+              - generic [ref=e800]:
+                - textbox [ref=e801]: "#ffeb3b"
+                - textbox [ref=e802]: "#ffeb3b"
+            - generic [ref=e804]:
+              - generic [ref=e805]:
+                - button "#000000" [ref=e806] [cursor=pointer]
+                - button "#1f2937" [ref=e807] [cursor=pointer]
+                - button "#374151" [ref=e808] [cursor=pointer]
+                - button "#4b5563" [ref=e809] [cursor=pointer]
+                - button "#6b7280" [ref=e810] [cursor=pointer]
+                - button "#9ca3af" [ref=e811] [cursor=pointer]
+                - button "#d1d5db" [ref=e812] [cursor=pointer]
+                - button "#ffffff" [ref=e813] [cursor=pointer]
+                - button "#7f1d1d" [ref=e814] [cursor=pointer]
+                - button "#b91c1c" [ref=e815] [cursor=pointer]
+                - button "#dc2626" [ref=e816] [cursor=pointer]
+                - button "#ef4444" [ref=e817] [cursor=pointer]
+                - button "#f87171" [ref=e818] [cursor=pointer]
+                - button "#fb7185" [ref=e819] [cursor=pointer]
+                - button "#ec4899" [ref=e820] [cursor=pointer]
+                - button "#f472b6" [ref=e821] [cursor=pointer]
+                - button "#9a3412" [ref=e822] [cursor=pointer]
+                - button "#c2410c" [ref=e823] [cursor=pointer]
+                - button "#ea580c" [ref=e824] [cursor=pointer]
+                - button "#f97316" [ref=e825] [cursor=pointer]
+                - button "#f59e0b" [ref=e826] [cursor=pointer]
+                - button "#fbbf24" [ref=e827] [cursor=pointer]
+                - button "#fde047" [ref=e828] [cursor=pointer]
+                - button "#eab308" [ref=e829] [cursor=pointer]
+                - button "#365314" [ref=e830] [cursor=pointer]
+                - button "#4d7c0f" [ref=e831] [cursor=pointer]
+                - button "#65a30d" [ref=e832] [cursor=pointer]
+                - button "#84cc16" [ref=e833] [cursor=pointer]
+                - button "#22c55e" [ref=e834] [cursor=pointer]
+                - button "#16a34a" [ref=e835] [cursor=pointer]
+                - button "#15803d" [ref=e836] [cursor=pointer]
+                - button "#10b981" [ref=e837] [cursor=pointer]
+                - button "#0f766e" [ref=e838] [cursor=pointer]
+                - button "#14b8a6" [ref=e839] [cursor=pointer]
+                - button "#06b6d4" [ref=e840] [cursor=pointer]
+                - button "#0891b2" [ref=e841] [cursor=pointer]
+                - button "#0ea5e9" [ref=e842] [cursor=pointer]
+                - button "#0369a1" [ref=e843] [cursor=pointer]
+                - button "#1d4ed8" [ref=e844] [cursor=pointer]
+                - button "#3b82f6" [ref=e845] [cursor=pointer]
+                - button "#312e81" [ref=e846] [cursor=pointer]
+                - button "#4338ca" [ref=e847] [cursor=pointer]
+                - button "#6366f1" [ref=e848] [cursor=pointer]
+                - button "#8b5cf6" [ref=e849] [cursor=pointer]
+                - button "#a855f7" [ref=e850] [cursor=pointer]
+                - button "#9333ea" [ref=e851] [cursor=pointer]
+                - button "#c026d3" [ref=e852] [cursor=pointer]
+                - button "#d946ef" [ref=e853] [cursor=pointer]
+              - generic [ref=e854]:
+                - textbox "Custom color" [ref=e855] [cursor=pointer]: "#ffeb3b"
+                - textbox "#000000" [ref=e856]: "#ffeb3b"
+            - generic [ref=e857]:
+              - generic [ref=e858]: Opacity
+              - generic [ref=e859]:
+                - slider [ref=e860]: "1"
+                - generic [ref=e861]: 100%
+            - generic [ref=e862]:
+              - generic [ref=e863]: Stroke width
+              - generic [ref=e864]:
+                - slider [ref=e865]: "2"
+                - generic [ref=e866]: "2.0"
+            - generic [ref=e867]:
+              - generic [ref=e868]: Font family
+              - generic [ref=e870]:
+                - combobox [ref=e871]:
+                  - option "Courier"
+                  - option "Helvetica" [selected]
+                  - option "Inter"
+                  - option "Lato"
+                  - option "Merriweather"
+                  - option "Montserrat"
+                  - option "Nunito"
+                  - option "Open Sans"
+                  - option "Playfair Display"
+                  - option "Poppins"
+                  - option "Quicksand"
+                  - option "Raleway"
+                  - option "Roboto"
+                  - option "Source Sans 3"
+                  - option "Symbol"
+                  - option "Times"
+                  - option "ZapfDingbats"
+                - generic "Upload TTF/OTF" [ref=e872] [cursor=pointer]:
+                  - img [ref=e873]
+            - generic [ref=e876]:
+              - generic [ref=e877]: Font size
+              - generic [ref=e878]:
+                - spinbutton [ref=e879]: "12"
+                - generic [ref=e880]: pt
+        - generic "Drag to resize" [ref=e881]
+  - contentinfo [ref=e166]:
+    - generic [ref=e167]: Page 1 of 14
+    - generic [ref=e168]: Zoom 59%
+    - generic [ref=e169]: Mode continuousV
+    - generic [ref=e170]: Tool select
+    - generic [ref=e171]: Annotations 0
+    - generic [ref=e172]: Fields 1
+    - generic [ref=e882]:
+      - generic [ref=e883]: PDF 1.7
+      - generic "Saved (autosaved to IndexedDB)" [ref=e884]:
+        - img [ref=e885]
+        - text: saved
+  - generic [ref=e890]:
+    - img [ref=e891]
+    - generic [ref=e894]: Opened fizz.pdf
+    - button [ref=e895] [cursor=pointer]:
+      - img [ref=e896]
