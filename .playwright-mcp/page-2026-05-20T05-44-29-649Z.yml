@@ -1,0 +1,357 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: P
+      - generic [ref=e7]: Pdfy
+    - generic [ref=e8]:
+      - button "Open" [ref=e9] [cursor=pointer]:
+        - img [ref=e10]
+        - text: Open
+      - button "Save" [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - text: Save
+      - button [disabled]:
+        - img
+      - button [disabled]:
+        - img
+    - generic [ref=e19]:
+      - generic "d2.pdf" [ref=e20]:
+        - img [ref=e21]
+        - generic [ref=e24]: d2.pdf
+      - generic [ref=e25]:
+        - button "First page" [disabled] [ref=e26]:
+          - img [ref=e27]
+        - button "Previous page" [ref=e30] [cursor=pointer]:
+          - img [ref=e31]
+        - spinbutton [ref=e33]: "1"
+        - generic [ref=e34]: / 2
+        - button "Next page" [ref=e35] [cursor=pointer]:
+          - img [ref=e36]
+        - button "Last page" [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+      - generic [ref=e42]:
+        - button "Zoom out" [ref=e43] [cursor=pointer]:
+          - img [ref=e44]
+        - textbox [ref=e45]: 56%
+        - button "Zoom in" [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+        - button "Fit page" [ref=e49] [cursor=pointer]:
+          - img [ref=e50]
+        - button "Fit width" [ref=e55] [cursor=pointer]:
+          - img [ref=e56]
+        - combobox "View mode" [ref=e60]:
+          - option "Continuous" [selected]
+          - option "Horizontal"
+          - option "Single page"
+          - option "Two-up"
+          - option "Cover"
+    - generic [ref=e61]:
+      - button [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+      - button [ref=e66] [cursor=pointer]:
+        - img [ref=e67]
+      - button [ref=e71] [cursor=pointer]:
+        - img [ref=e72]
+      - button [ref=e79] [cursor=pointer]:
+        - img [ref=e80]
+  - generic [ref=e84]:
+    - complementary [ref=e85]:
+      - generic [ref=e86]:
+        - generic [ref=e87]: Navigate
+        - button "Select" [pressed] [ref=e88] [cursor=pointer]:
+          - img [ref=e89]
+          - generic [ref=e91]: Select
+        - button "Pan" [ref=e92] [cursor=pointer]:
+          - img [ref=e93]
+          - generic [ref=e98]: Pan
+        - button "Zoom" [ref=e99] [cursor=pointer]:
+          - img [ref=e100]
+          - generic [ref=e103]: Zoom
+      - generic [ref=e104]:
+        - generic [ref=e106]: Edit
+        - button "Edit text" [ref=e107] [cursor=pointer]:
+          - img [ref=e108]
+          - generic [ref=e110]: Edit text
+        - button "Edit images" [ref=e111] [cursor=pointer]:
+          - img [ref=e112]
+          - generic [ref=e114]: Edit images
+        - button "Insert image" [ref=e115] [cursor=pointer]:
+          - img [ref=e116]
+          - generic [ref=e120]: Insert image
+      - generic [ref=e121]:
+        - generic [ref=e123]: Annotate
+        - button "Sticky note" [ref=e124] [cursor=pointer]:
+          - img [ref=e125]
+          - generic [ref=e128]: Sticky note
+        - button "Text box" [ref=e129] [cursor=pointer]:
+          - img [ref=e130]
+          - generic [ref=e132]: Text box
+        - button "Highlight" [ref=e133] [cursor=pointer]:
+          - img [ref=e134]
+          - generic [ref=e137]: Highlight
+        - button "Underline" [ref=e138] [cursor=pointer]:
+          - img [ref=e139]
+          - generic [ref=e141]: Underline
+        - button "Strike through" [ref=e142] [cursor=pointer]:
+          - img [ref=e143]
+          - generic [ref=e146]: Strike through
+        - button "Squiggly" [ref=e147] [cursor=pointer]:
+          - img [ref=e148]
+          - generic [ref=e152]: Squiggly
+        - button "Freehand" [ref=e153] [cursor=pointer]:
+          - img [ref=e154]
+          - generic [ref=e156]: Freehand
+        - button "Stamp" [ref=e157] [cursor=pointer]:
+          - img [ref=e158]
+          - generic [ref=e161]: Stamp
+      - generic [ref=e162]:
+        - generic [ref=e164]: Shapes
+        - button "Rectangle" [ref=e165] [cursor=pointer]:
+          - img [ref=e166]
+          - generic [ref=e168]: Rectangle
+        - button "Ellipse" [ref=e169] [cursor=pointer]:
+          - img [ref=e170]
+          - generic [ref=e172]: Ellipse
+        - button "Line" [ref=e173] [cursor=pointer]:
+          - img [ref=e174]
+          - generic [ref=e175]: Line
+        - button "Arrow" [ref=e176] [cursor=pointer]:
+          - img [ref=e177]
+          - generic [ref=e179]: Arrow
+        - button "Polygon" [ref=e180] [cursor=pointer]:
+          - img [ref=e181]
+          - generic [ref=e185]: Polygon
+        - button "Polyline" [ref=e186] [cursor=pointer]:
+          - img [ref=e187]
+          - generic [ref=e191]: Polyline
+      - generic [ref=e192]:
+        - generic [ref=e194]: Forms
+        - button "Text field" [ref=e195] [cursor=pointer]:
+          - img [ref=e196]
+          - generic [ref=e198]: Text field
+        - button "Checkbox" [ref=e199] [cursor=pointer]:
+          - img [ref=e200]
+          - generic [ref=e203]: Checkbox
+        - button "Radio" [ref=e204] [cursor=pointer]:
+          - img [ref=e205]
+          - generic [ref=e208]: Radio
+        - button "Dropdown" [ref=e209] [cursor=pointer]:
+          - img [ref=e210]
+          - generic [ref=e211]: Dropdown
+        - button "List box" [ref=e212] [cursor=pointer]:
+          - img [ref=e213]
+          - generic [ref=e216]: List box
+        - button "Button" [ref=e217] [cursor=pointer]:
+          - img [ref=e218]
+          - generic [ref=e224]: Button
+        - button "Signature field" [ref=e225] [cursor=pointer]:
+          - img [ref=e226]
+          - generic [ref=e229]: Signature field
+      - generic [ref=e230]:
+        - generic [ref=e232]: Secure
+        - button "Sign" [ref=e233] [cursor=pointer]:
+          - img [ref=e234]
+          - generic [ref=e237]: Sign
+        - button "Redact" [ref=e238] [cursor=pointer]:
+          - img [ref=e239]
+          - generic [ref=e244]: Redact
+      - generic [ref=e245]:
+        - generic [ref=e247]: Pages
+        - button "Crop pages" [ref=e248] [cursor=pointer]:
+          - img [ref=e249]
+          - generic [ref=e252]: Crop pages
+      - generic [ref=e253]:
+        - generic [ref=e255]: Measure
+        - button "Measure distance" [ref=e256] [cursor=pointer]:
+          - img [ref=e257]
+          - generic [ref=e263]: Measure distance
+        - button "Measure perimeter" [ref=e264] [cursor=pointer]:
+          - img [ref=e265]
+          - generic [ref=e271]: Measure perimeter
+        - button "Measure area" [ref=e272] [cursor=pointer]:
+          - img [ref=e273]
+          - generic [ref=e279]: Measure area
+    - complementary [ref=e280]:
+      - navigation [ref=e281]:
+        - button "Pages" [ref=e282] [cursor=pointer]:
+          - img [ref=e283]
+        - button "Bookmarks" [ref=e287] [cursor=pointer]:
+          - img [ref=e288]
+        - button "Attachments" [ref=e290] [cursor=pointer]:
+          - img [ref=e291]
+        - button "Layers" [ref=e293] [cursor=pointer]:
+          - img [ref=e294]
+      - generic [ref=e298]:
+        - generic [ref=e299]: Pages
+        - generic [ref=e301]:
+          - generic [ref=e302]:
+            - button "page 1 1" [ref=e303]:
+              - img "page 1" [ref=e305]
+              - generic [ref=e306]:
+                - generic [ref=e307]: "1"
+                - generic [ref=e308]:
+                  - button "Rotate left" [ref=e309] [cursor=pointer]:
+                    - img [ref=e310]
+                  - button "Rotate right" [ref=e313] [cursor=pointer]:
+                    - img [ref=e314]
+                  - button "Delete" [ref=e317] [cursor=pointer]:
+                    - img [ref=e318]
+            - button "page 2 2" [ref=e321]:
+              - img "page 2" [ref=e323]
+              - generic [ref=e324]:
+                - generic [ref=e325]: "2"
+                - generic [ref=e326]:
+                  - button "Rotate left" [ref=e327] [cursor=pointer]:
+                    - img [ref=e328]
+                  - button "Rotate right" [ref=e331] [cursor=pointer]:
+                    - img [ref=e332]
+                  - button "Delete" [ref=e335] [cursor=pointer]:
+                    - img [ref=e336]
+          - status [ref=e339]
+    - main [ref=e340]
+    - complementary [ref=e357]:
+      - navigation [ref=e358]:
+        - button "Properties" [ref=e359] [cursor=pointer]:
+          - img [ref=e360]
+        - button "Comments" [ref=e361] [cursor=pointer]:
+          - img [ref=e362]
+        - button "Annotation list" [ref=e364] [cursor=pointer]:
+          - img [ref=e365]
+        - button "Pages" [ref=e366] [cursor=pointer]:
+          - img [ref=e367]
+        - button "Forms" [ref=e371] [cursor=pointer]:
+          - img [ref=e372]
+        - button "Stamps" [ref=e374] [cursor=pointer]:
+          - img [ref=e375]
+        - button "Sign" [ref=e378] [cursor=pointer]:
+          - img [ref=e379]
+        - button "Redact" [ref=e382] [cursor=pointer]:
+          - img [ref=e383]
+        - button "OCR & A11y" [ref=e388] [cursor=pointer]:
+          - img [ref=e389]
+        - button "Production" [ref=e394] [cursor=pointer]:
+          - img [ref=e395]
+      - generic [ref=e398]:
+        - generic [ref=e399]:
+          - generic [ref=e400]:
+            - generic [ref=e401]: Properties
+            - generic [ref=e402]: resize ⇔
+          - generic [ref=e404]:
+            - generic [ref=e405]:
+              - img [ref=e406]
+              - text: "Tool:"
+              - generic [ref=e407]: select
+            - generic [ref=e408]:
+              - generic [ref=e409]: Color
+              - generic [ref=e410]:
+                - textbox [ref=e411]: "#ffeb3b"
+                - textbox [ref=e412]: "#ffeb3b"
+            - generic [ref=e414]:
+              - generic [ref=e415]:
+                - button "#000000" [ref=e416] [cursor=pointer]
+                - button "#1f2937" [ref=e417] [cursor=pointer]
+                - button "#374151" [ref=e418] [cursor=pointer]
+                - button "#4b5563" [ref=e419] [cursor=pointer]
+                - button "#6b7280" [ref=e420] [cursor=pointer]
+                - button "#9ca3af" [ref=e421] [cursor=pointer]
+                - button "#d1d5db" [ref=e422] [cursor=pointer]
+                - button "#ffffff" [ref=e423] [cursor=pointer]
+                - button "#7f1d1d" [ref=e424] [cursor=pointer]
+                - button "#b91c1c" [ref=e425] [cursor=pointer]
+                - button "#dc2626" [ref=e426] [cursor=pointer]
+                - button "#ef4444" [ref=e427] [cursor=pointer]
+                - button "#f87171" [ref=e428] [cursor=pointer]
+                - button "#fb7185" [ref=e429] [cursor=pointer]
+                - button "#ec4899" [ref=e430] [cursor=pointer]
+                - button "#f472b6" [ref=e431] [cursor=pointer]
+                - button "#9a3412" [ref=e432] [cursor=pointer]
+                - button "#c2410c" [ref=e433] [cursor=pointer]
+                - button "#ea580c" [ref=e434] [cursor=pointer]
+                - button "#f97316" [ref=e435] [cursor=pointer]
+                - button "#f59e0b" [ref=e436] [cursor=pointer]
+                - button "#fbbf24" [ref=e437] [cursor=pointer]
+                - button "#fde047" [ref=e438] [cursor=pointer]
+                - button "#eab308" [ref=e439] [cursor=pointer]
+                - button "#365314" [ref=e440] [cursor=pointer]
+                - button "#4d7c0f" [ref=e441] [cursor=pointer]
+                - button "#65a30d" [ref=e442] [cursor=pointer]
+                - button "#84cc16" [ref=e443] [cursor=pointer]
+                - button "#22c55e" [ref=e444] [cursor=pointer]
+                - button "#16a34a" [ref=e445] [cursor=pointer]
+                - button "#15803d" [ref=e446] [cursor=pointer]
+                - button "#10b981" [ref=e447] [cursor=pointer]
+                - button "#0f766e" [ref=e448] [cursor=pointer]
+                - button "#14b8a6" [ref=e449] [cursor=pointer]
+                - button "#06b6d4" [ref=e450] [cursor=pointer]
+                - button "#0891b2" [ref=e451] [cursor=pointer]
+                - button "#0ea5e9" [ref=e452] [cursor=pointer]
+                - button "#0369a1" [ref=e453] [cursor=pointer]
+                - button "#1d4ed8" [ref=e454] [cursor=pointer]
+                - button "#3b82f6" [ref=e455] [cursor=pointer]
+                - button "#312e81" [ref=e456] [cursor=pointer]
+                - button "#4338ca" [ref=e457] [cursor=pointer]
+                - button "#6366f1" [ref=e458] [cursor=pointer]
+                - button "#8b5cf6" [ref=e459] [cursor=pointer]
+                - button "#a855f7" [ref=e460] [cursor=pointer]
+                - button "#9333ea" [ref=e461] [cursor=pointer]
+                - button "#c026d3" [ref=e462] [cursor=pointer]
+                - button "#d946ef" [ref=e463] [cursor=pointer]
+              - generic [ref=e464]:
+                - textbox "Custom color" [ref=e465] [cursor=pointer]: "#ffeb3b"
+                - textbox "#000000" [ref=e466]: "#ffeb3b"
+            - generic [ref=e467]:
+              - generic [ref=e468]: Opacity
+              - generic [ref=e469]:
+                - slider [ref=e470]: "1"
+                - generic [ref=e471]: 100%
+            - generic [ref=e472]:
+              - generic [ref=e473]: Stroke width
+              - generic [ref=e474]:
+                - slider [ref=e475]: "2"
+                - generic [ref=e476]: "2.0"
+            - generic [ref=e477]:
+              - generic [ref=e478]: Font family
+              - generic [ref=e480]:
+                - combobox [ref=e481]:
+                  - option "Courier"
+                  - option "Helvetica" [selected]
+                  - option "Inter"
+                  - option "Lato"
+                  - option "Merriweather"
+                  - option "Montserrat"
+                  - option "Nunito"
+                  - option "Open Sans"
+                  - option "Playfair Display"
+                  - option "Poppins"
+                  - option "Quicksand"
+                  - option "Raleway"
+                  - option "Roboto"
+                  - option "Source Sans 3"
+                  - option "Symbol"
+                  - option "Times"
+                  - option "ZapfDingbats"
+                - generic "Upload TTF/OTF" [ref=e482] [cursor=pointer]:
+                  - img [ref=e483]
+            - generic [ref=e486]:
+              - generic [ref=e487]: Font size
+              - generic [ref=e488]:
+                - spinbutton [ref=e489]: "12"
+                - generic [ref=e490]: pt
+        - generic "Drag to resize" [ref=e491]
+  - contentinfo [ref=e492]:
+    - generic [ref=e493]: Page 1 of 2
+    - generic [ref=e494]: Zoom 56%
+    - generic [ref=e495]: Mode continuousV
+    - generic [ref=e496]: Tool select
+    - generic [ref=e497]: Annotations 0
+    - generic [ref=e498]: Fields 0
+    - generic [ref=e499]:
+      - generic [ref=e500]: PDF 1.3
+      - generic "Saved (autosaved to IndexedDB)" [ref=e501]:
+        - img [ref=e502]
+        - text: saved
+  - generic [ref=e507]:
+    - img [ref=e508]
+    - generic [ref=e511]: Opened d2.pdf
+    - button [ref=e512] [cursor=pointer]:
+      - img [ref=e513]
