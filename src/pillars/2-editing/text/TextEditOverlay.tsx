@@ -153,26 +153,35 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
         }
       }
 
-      // Find Y bounds inside [xLeftPx..xRightPx]
-      let minPy = sh, maxPy = 0;
+      // Find Y bounds — only the contiguous run of fg rows containing the click.
+      // First, mark each row in [xLeftPx..xRightPx] as has-fg or not.
+      const rowHasFg = new Uint8Array(sh);
       for (let py = 0; py < sh; py++) {
-        // Recount within X range
-        let any = false;
         for (let px = xLeftPx; px <= xRightPx; px++) {
-          if (colCounts[px]! > 0 && rowCounts[py]! > 0) {
-            // We need to actually check the pixel
-            const i = (py * sw + px) * 4;
-            const r = img[i]!;
-            const g = img[i + 1]!;
-            const b = img[i + 2]!;
-            const a = img[i + 3]!;
-            if (a >= 128 && !isBg(r, g, b)) { any = true; break; }
-          }
+          const i = (py * sw + px) * 4;
+          const r = img[i]!;
+          const g = img[i + 1]!;
+          const b = img[i + 2]!;
+          const a = img[i + 3]!;
+          if (a >= 128 && !isBg(r, g, b)) { rowHasFg[py] = 1; break; }
         }
-        if (any) {
-          if (py < minPy) minPy = py;
-          if (py > maxPy) maxPy = py;
-        }
+      }
+      // Find click row (clamp to bounds)
+      const clickPyBand = Math.max(0, Math.min(sh - 1, Math.round((approx.y + approx.height / 2 - sy / k) * k)));
+      // Allow small gaps inside the run (descender or AA dropout) — gap tolerance ~1/8 of approx.height in px
+      const yGapTol = Math.max(2, Math.round(approx.height * k * 0.15));
+      let minPy = clickPyBand, maxPy = clickPyBand;
+      // Walk up
+      let gap = 0;
+      for (let py = clickPyBand; py >= 0; py--) {
+        if (rowHasFg[py]) { minPy = py; gap = 0; }
+        else { gap += 1; if (gap > yGapTol) break; }
+      }
+      // Walk down
+      gap = 0;
+      for (let py = clickPyBand; py < sh; py++) {
+        if (rowHasFg[py]) { maxPy = py; gap = 0; }
+        else { gap += 1; if (gap > yGapTol) break; }
       }
       if (maxPy <= 0 || xRightPx <= xLeftPx) return fallback;
 
@@ -288,13 +297,23 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
     let mergedText = '';
     const sortedMates = [...mates].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    let prevRight = -Infinity;
+    let prevHeight = 0;
     for (const m of sortedMates) {
       const mr = m.getBoundingClientRect();
       xMin = Math.min(xMin, mr.left);
       xMax = Math.max(xMax, mr.right);
       yMin = Math.min(yMin, mr.top);
       yMax = Math.max(yMax, mr.bottom);
-      mergedText += (mergedText ? ' ' : '') + (m.textContent || '');
+      const txt = m.textContent || '';
+      // Insert a space between mates only if there's a real visible gap (>= 0.25 × span height).
+      // PDF.js splits a single word into multiple spans ("A","ppo","i"); those should be joined
+      // without a space, but truly separate words (with a textLayer span containing " ") get one.
+      const gap = mr.left - prevRight;
+      const needSpace = prevRight > -Infinity && gap > Math.max(prevHeight, mr.height) * 0.25 && !mergedText.endsWith(' ') && !txt.startsWith(' ');
+      mergedText += (needSpace ? ' ' : '') + txt;
+      prevRight = mr.right;
+      prevHeight = mr.height;
     }
     // If we couldn't find mates, fall back to the clicked span alone
     if (xMin === Infinity) {
