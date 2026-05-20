@@ -230,23 +230,43 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       const strokeRatio = avgStroke / (maxPy - minPy + 1);
       const bold = strokeRatio > 0.10;
 
-      // Re-sample bg from a strip ABOVE the tight bbox (definitely clean of glyphs).
-      let bg2R = 0, bg2G = 0, bg2B = 0, bg2N = 0;
-      const stripTop = Math.max(0, minPy - 8);
-      const stripBot = Math.max(0, minPy - 2);
-      for (let py = stripTop; py < stripBot; py++) {
-        for (let px = Math.max(0, xLeftPx - 5); px <= Math.min(sw - 1, xRightPx + 5); px++) {
-          const i = (py * sw + px) * 4;
-          const r = img[i]!;
-          const g = img[i + 1]!;
-          const b = img[i + 2]!;
-          const a = img[i + 3]!;
-          if (a < 128) continue;
-          bg2R += r; bg2G += g; bg2B += b; bg2N += 1;
-        }
+      // Sample bg from FOUR strips around the bbox (above, below, sides) and use the
+      // most common color — this prevents picking up adjacent text or graphics.
+      const bgVotes = new Map<string, { r: number; g: number; b: number; n: number }>();
+      const addBgPx = (px: number, py: number) => {
+        if (px < 0 || px >= sw || py < 0 || py >= sh) return;
+        const i = (py * sw + px) * 4;
+        const r = img[i]!;
+        const g = img[i + 1]!;
+        const b = img[i + 2]!;
+        const a = img[i + 3]!;
+        if (a < 128) return;
+        const qk = `${Math.round(r / 8)}-${Math.round(g / 8)}-${Math.round(b / 8)}`;
+        const e = bgVotes.get(qk);
+        if (e) { e.r += r; e.g += g; e.b += b; e.n += 1; }
+        else bgVotes.set(qk, { r, g, b, n: 1 });
+      };
+      const margin = Math.max(3, Math.round((maxPy - minPy) * 0.3));
+      // Above strip
+      for (let py = Math.max(0, minPy - margin); py < minPy - 1; py++) {
+        for (let px = xLeftPx; px <= xRightPx; px++) addBgPx(px, py);
       }
-      const bgFinal = bg2N > 0
-        ? `#${hex(bg2R, bg2N)}${hex(bg2G, bg2N)}${hex(bg2B, bg2N)}`
+      // Below strip
+      for (let py = maxPy + 2; py < Math.min(sh, maxPy + margin); py++) {
+        for (let px = xLeftPx; px <= xRightPx; px++) addBgPx(px, py);
+      }
+      // Left strip
+      for (let py = minPy; py <= maxPy; py++) {
+        for (let px = Math.max(0, xLeftPx - margin); px < xLeftPx - 1; px++) addBgPx(px, py);
+      }
+      // Right strip
+      for (let py = minPy; py <= maxPy; py++) {
+        for (let px = xRightPx + 2; px < Math.min(sw, xRightPx + margin); px++) addBgPx(px, py);
+      }
+      let bgBest: { r: number; g: number; b: number; n: number } | null = null;
+      for (const v of bgVotes.values()) if (!bgBest || v.n > bgBest.n) bgBest = v;
+      const bgFinal = bgBest
+        ? `#${hex(bgBest.r, bgBest.n)}${hex(bgBest.g, bgBest.n)}${hex(bgBest.b, bgBest.n)}`
         : bg;
 
       return { fg, bg: bgFinal, tight, fontSizePt, bold };
@@ -332,8 +352,26 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       itemIndex: -1,
     };
 
+    // PDF.js loads embedded fonts as `g_d<page>_f<idx>` and registers them in
+    // document.fonts, but the textLayer span CSS often shows just "sans-serif".
+    // To get a PIXEL-PERFECT font match, look up the loaded PDF.js fonts and use
+    // the one most-likely associated with this page (heuristic: first or by size).
+    function pickPdfJsFont(approxFontSize: number): string {
+      const loaded: string[] = [];
+      for (const ff of (document as any).fonts) {
+        if (ff.status === 'loaded' && /^g_d\d+_f\d+$/.test(ff.family)) loaded.push(ff.family);
+      }
+      // For headings (large size), prefer the LAST g_d*_f* (often the heading font);
+      // for body, prefer the FIRST. This is a coarse heuristic.
+      if (!loaded.length) return 'Inter';
+      if (approxFontSize > 18) return loaded[loaded.length - 1]!;
+      return loaded[0]!;
+    }
+    const generatedFontMatch = /^"?(g_d\d+_f\d+)"?/.exec(fontFamilyCss);
+    const approxFontSize = cssFontSize / scale;
+    const replacementFamily = generatedFontMatch ? generatedFontMatch[1]! : pickPdfJsFont(approxFontSize);
     const style: TextStyle = {
-      fontFamily: fontFamilyCss || resolveFontFromName(run.fontName).family,
+      fontFamily: replacementFamily,
       fontSize: Math.round(cssFontSize / scale),
       bold: /bold|700|800|900/i.test(cs.fontWeight) || /bold/i.test(run.fontName),
       italic: cs.fontStyle === 'italic' || /italic|oblique/i.test(run.fontName),

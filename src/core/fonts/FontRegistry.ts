@@ -31,6 +31,29 @@ const STANDARD_FONTS: FontEntry[] = [
   { id: 'ZapfDingbats', family: 'ZapfDingbats', weight: 'normal', style: 'normal', source: 'standard' },
 ];
 
+/** Web fonts loaded via Bunny Fonts CDN in index.html. Available for in-place edits. */
+export const WEB_FONTS = [
+  'Inter',
+  'Quicksand',
+  'Poppins',
+  'Roboto',
+  'Open Sans',
+  'Montserrat',
+  'Lato',
+  'Source Sans 3',
+  'Nunito',
+  'Raleway',
+  'Playfair Display',
+  'Merriweather',
+];
+
+// Register web fonts so the picker shows them. They aren't embedded in pdf-lib export
+// (they'll fall back to Helvetica on save), but they're correct for the on-screen edit
+// preview and AcroForm widget styles.
+for (const family of WEB_FONTS) {
+  STANDARD_FONTS.push({ id: family, family, weight: 'normal', style: 'normal', source: 'standard' });
+}
+
 const customFonts = new Map<string, FontEntry>();
 
 export const FontRegistry = {
