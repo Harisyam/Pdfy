@@ -18,6 +18,8 @@ export function FormFieldsOverlay({ pageIndex, width, height, scale }: Props) {
   const pageFields = useMemo(() => Object.values(fields).filter((f) => f.pageIndex === pageIndex), [fields, pageIndex]);
 
   const formToolActive = activeTool.startsWith('form-');
+  // Hide field widgets while user is editing text/images so they don't clutter the page
+  if (activeTool === 'edit-text' || activeTool === 'edit-object') return null;
   if (!pageFields.length && !formToolActive) return null;
 
   return (
