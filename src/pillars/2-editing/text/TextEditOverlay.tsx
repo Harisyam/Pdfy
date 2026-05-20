@@ -135,34 +135,22 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       const fg = best ? `#${hex(best.r, best.n)}${hex(best.g, best.n)}${hex(best.b, best.n)}` : '#000000';
       const bg = bgN > 0 ? `#${hex(bgR, bgN)}${hex(bgG, bgN)}${hex(bgB, bgN)}` : '#ffffff';
 
-      // Find the X run containing the clicked point. A "gap" is a sequence of columns
-      // with zero foreground pixels >= gapThreshold long.
+      // Find leftmost/rightmost foreground pixel within a sensible "line zone" around the click.
+      // Zone width = 8× the font height (~enough for a full line, but bounded so we don't
+      // include text from a multi-column layout's other column). This catches glyphs that
+      // were separated from each other by gaps (the previous gap-detection approach missed
+      // the leftmost stroke of "H" when there was a decoration bar slightly to its left).
       const clickPxAbs = Math.round((approx.x + approx.width / 2) * k);
-      // Approx font height in image-px is approx.height * k. A space is ~0.4 of that.
-      // Treat gap >= 0.55× as line boundary; that captures inter-word spaces too tightly
-      // for headings — so use 1.5× of font height to be safe (we want to include words).
-      const gapThreshold = Math.max(8, approx.height * k * 1.2);
-
-      function findRunBound(startPx: number, dir: 1 | -1): number {
-        let p = startPx;
-        let gap = 0;
-        let last = p;
-        while (p >= 0 && p < sw) {
-          if (colCounts[p]! > 0) {
-            gap = 0;
-            last = p;
-          } else {
-            gap += 1;
-            if (gap >= gapThreshold) break;
-          }
-          p += dir;
+      const zoneW = Math.round(approx.height * k * 8);
+      const zoneLeft = Math.max(0, clickPxAbs - zoneW);
+      const zoneRight = Math.min(sw - 1, clickPxAbs + zoneW);
+      let xLeftPx = clickPxAbs;
+      let xRightPx = clickPxAbs;
+      for (let px = zoneLeft; px <= zoneRight; px++) {
+        if (colCounts[px]! > 0) {
+          if (px < xLeftPx) xLeftPx = px;
+          if (px > xRightPx) xRightPx = px;
         }
-        return last;
-      }
-      let xLeftPx = findRunBound(clickPxAbs, -1);
-      let xRightPx = findRunBound(clickPxAbs, 1);
-      if (xRightPx < xLeftPx) {
-        const t = xLeftPx; xLeftPx = xRightPx; xRightPx = t;
       }
 
       // Find Y bounds inside [xLeftPx..xRightPx]
@@ -275,16 +263,18 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     }
   }
 
-  /** Find all textLayer spans visually adjacent to the clicked one (same baseline + similar height). */
+  /** Find all textLayer spans visually adjacent to the clicked one (same baseline). */
   function lineSpans(clicked: HTMLSpanElement, pageEl: HTMLElement): HTMLSpanElement[] {
     const all = Array.from(pageEl.querySelectorAll('.textLayer span')) as HTMLSpanElement[];
     const cr = clicked.getBoundingClientRect();
-    const cy = cr.top + cr.height / 2;
+    // Use the BASELINE (bottom of the span) as the primary signal — height can vary
+    // span-to-span if PDF.js splits a heading but baseline is stable.
+    const cBaseline = cr.bottom;
     const ch = cr.height;
     return all.filter((s) => {
       const r = s.getBoundingClientRect();
-      const sy = r.top + r.height / 2;
-      return Math.abs(sy - cy) < ch * 0.5 && Math.abs(r.height - ch) < ch * 0.35;
+      // Match if baseline within 0.4 × clicked height (covers ascender/descender variations).
+      return Math.abs(r.bottom - cBaseline) < ch * 0.4;
     });
   }
 
@@ -390,7 +380,8 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
       anchor: { x: sr.left, y: sr.top },
     });
     requestAnimationFrame(() => inputRef.current?.focus());
-    // Pixel-scan the canvas to get TIGHT bounds + sampled colors + font metrics.
+    // Pixel-scan to derive TRUE glyph bounds, font size, bold, and colors. The textLayer
+    // for CID-encoded fonts (as on this CV) reports unreliable metrics.
     const { fg, bg, tight, fontSizePt, bold } = await analyzeRun(bounds);
     setEditing((cur) => {
       if (!cur || cur.run.x !== run.x || cur.run.y !== run.y) return cur;
@@ -419,11 +410,11 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     const coverId = newId('a');
     const freetextId = newId('a');
     useStore.getState().addTextEdit(pageIndex, run.text, newText, coverId, freetextId);
-    // Generous padding even after pixel-tight bounds, to defeat antialiasing fringes
-    // and any subpixel rounding. Padding scales with font size.
-    const padX = Math.max(3, bounds.height * 0.2);
-    const padTop = Math.max(3, bounds.height * 0.25);
-    const padBottom = Math.max(3, bounds.height * 0.25);
+    // Very generous padding so subpixel rounding, AA fringes, or detector misses don't
+    // leave any glyph stroke peeking through.
+    const padX = Math.max(6, bounds.height * 0.5);
+    const padTop = Math.max(4, bounds.height * 0.35);
+    const padBottom = Math.max(4, bounds.height * 0.35);
     const cover: ShapeAnnot = {
       id: coverId,
       type: 'rect',
@@ -443,6 +434,8 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
     };
     addAnnotation(cover);
     if (newText.trim().length) {
+      // FreeText fills the full cover rect so the text positions consistently with the
+      // covered original. Width = cover width to avoid Konva text-wrapping.
       const ft: FreeTextAnnot = {
         id: freetextId,
         type: 'freetext',
@@ -451,7 +444,12 @@ export function TextEditOverlay({ doc, pageIndex, width, height, scale }: Props)
         modifiedAt: now,
         color: style.color,
         opacity: 1,
-        rect: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height + padTop + padBottom },
+        rect: {
+          x: bounds.x - padX,
+          y: bounds.y - padTop,
+          width: bounds.width + padX * 2,
+          height: bounds.height + padTop + padBottom,
+        },
         text: newText,
         fontFamily: style.fontFamily,
         fontSize: style.fontSize,
