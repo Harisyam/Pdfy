@@ -9,10 +9,10 @@ test.describe('smoke', () => {
   test('home renders dropzone and feature grid', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('topbar')).toBeVisible();
-    await expect(page.getByTestId('toolrail')).toBeVisible();
     await expect(page.getByTestId('home-dropzone')).toBeVisible();
-    await expect(page.getByText('Open a PDF to begin')).toBeVisible();
-    await expect(page.getByText('Edit text & objects')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Drop your PDF here' })).toBeVisible();
+    await expect(page.getByText('Browser-native, 100% local')).toBeVisible();
+    await expect(page.getByText('Edit text & images')).toBeVisible();
     await page.screenshot({ path: 'test-results/01-home.png', fullPage: true });
   });
 

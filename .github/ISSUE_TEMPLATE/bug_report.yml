@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible problem in Pdfy.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use a generated or public test document. Do not attach private PDFs.
+      placeholder: |
+        1. Run npm run fixtures
+        2. Open sample.pdf
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Browser, OS, commit SHA"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context

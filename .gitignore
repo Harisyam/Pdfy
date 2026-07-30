@@ -12,3 +12,12 @@ test-results
 coverage
 .cache
 .vite
+tsconfig.tsbuildinfo
+
+# Generated test/demo artifacts. Keep binary PDF and PNG outputs out of git
+# history; generate fixtures locally with `npm run fixtures`.
+*.png
+*.pdf
+.playwright-mcp/
+docs/screenshots/
+tests/fixtures/**/*.pdf

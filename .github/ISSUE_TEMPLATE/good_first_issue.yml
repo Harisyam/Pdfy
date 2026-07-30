@@ -1,0 +1,28 @@
+name: Good first issue
+description: Suggest a small, well-scoped contribution.
+title: "[Good first issue]: "
+labels: ["good first issue", "help wanted"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What should a contributor change?
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Likely files
+      description: List the files or folders a contributor should inspect first.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - The change is covered by a focused test or docs update.
+        - No generated .png or .pdf files are committed.
+    validations:
+      required: true
