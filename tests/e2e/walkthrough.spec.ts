@@ -18,7 +18,8 @@ test.describe('walkthrough', () => {
   test('01 — home dropzone', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('topbar')).toBeVisible();
-    await expect(page.getByText('Open a PDF to begin')).toBeVisible();
+    await expect(page.getByTestId('home-dropzone')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Drop your PDF here' })).toBeVisible();
     await shot(page, 'home');
   });
 
