@@ -13,6 +13,7 @@ coverage
 .cache
 .vite
 tsconfig.tsbuildinfo
+CLAUDE.md
 
 # Generated test/demo artifacts. Keep binary PDF and PNG outputs out of git
 # history; generate fixtures locally with `npm run fixtures`.
