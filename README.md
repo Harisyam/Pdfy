@@ -48,6 +48,10 @@ npm run e2e
 
 Generated `.png` screenshots and `.pdf` files are intentionally ignored and should not be committed. If a test needs a PDF, add or update a generator script instead of adding a binary fixture.
 
+Playwright writes e2e artifacts to `test-results/` and `playwright-report/` during local and CI runs. Both directories are ignored and must never be committed.
+
+When a screenshot helps explain a change, attach it directly to the pull request or an issue comment instead of adding the file to the repository. Use `npm run fixtures` whenever a generated PDF is needed.
+
 ## Contributing
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md), then look for issues labeled `good first issue` or `help wanted`.
