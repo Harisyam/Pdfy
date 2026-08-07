@@ -1,5 +1,5 @@
 import { PDFDocument, PDFName, PDFDict, PDFString, PDFHexString, PDFNumber, PDFArray, rgb, StandardFonts } from 'pdf-lib';
-import { loadPkcs12, signBytes, type SignerCertificate } from './Pkcs7Signer';
+import { loadPkcs12, signBytes } from './Pkcs7Signer';
 
 export interface PadesOptions {
   p12Bytes: Uint8Array;
@@ -68,7 +68,7 @@ export async function signPdfPades(srcBytes: Uint8Array | ArrayBuffer, opts: Pad
         PDFName.of('ByteRange'),
         ctx.obj([PDFNumber.of(0), PDFNumber.of(0), PDFNumber.of(0), PDFNumber.of(0)]),
       ],
-      [PDFName.of('M'), PDFString.of(`D:${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}Z`)],
+      [PDFName.of('M'), PDFString.of(`D:${new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14)}Z`)],
       [PDFName.of('Name'), PDFString.of(opts.name ?? appearance)],
       ...(opts.reason ? [[PDFName.of('Reason'), PDFString.of(opts.reason)]] as [any, any][] : []),
       ...(opts.location ? [[PDFName.of('Location'), PDFString.of(opts.location)]] as [any, any][] : []),

@@ -22,3 +22,4 @@ CLAUDE.md
 .playwright-mcp/
 docs/screenshots/
 tests/fixtures/**/*.pdf
+playwright.local.ts

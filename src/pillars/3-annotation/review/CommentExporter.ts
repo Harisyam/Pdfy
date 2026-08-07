@@ -17,7 +17,7 @@ export async function exportAnnotationsToXfdf(): Promise<Blob> {
 
   const annots = all
     .map(({ page, a }) => {
-      const common = `page="${page}" date="D:${new Date(a.createdAt).toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}"
+      const common = `page="${page}" date="D:${new Date(a.createdAt).toISOString().replace(/[^0-9]/g, '').slice(0, 14)}"
         rect="${rectStr(a)}" color="${a.color}" opacity="${a.opacity}"`;
       switch (a.type) {
         case 'sticky':

@@ -1,4 +1,4 @@
-import { PDFDocument, PDFName, PDFDict, PDFString, PDFNumber, PDFArray, PDFRef } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFDict, PDFString, PDFRef } from 'pdf-lib';
 import type { PdfDocument } from '@/core/pdf/PdfDocument';
 import { pdfjs } from '@/core/pdf/pdfjsSetup';
 

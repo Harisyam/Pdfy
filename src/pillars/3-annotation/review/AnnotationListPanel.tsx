@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '@/stores';
-import { Trash2, Search, Layers, Eye, EyeOff, Lock, Unlock } from 'lucide-react';
+import { Trash2, Search, Eye, EyeOff, Lock, Unlock } from 'lucide-react';
 import type { AnyAnnotation } from '../types/annotation';
 
 const TYPE_COLORS: Record<string, string> = {
