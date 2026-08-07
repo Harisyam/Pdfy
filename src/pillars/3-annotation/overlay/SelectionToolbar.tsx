@@ -1,4 +1,4 @@
-import { Copy, Trash2, Lock, Unlock, Group, AlignLeft, AlignCenter, AlignRight, X, Palette } from 'lucide-react';
+import { Copy, Trash2, Lock, Unlock, AlignLeft, AlignCenter, AlignRight, X, Palette } from 'lucide-react';
 import { useStore } from '@/stores';
 import { newId } from '@/lib/id';
 

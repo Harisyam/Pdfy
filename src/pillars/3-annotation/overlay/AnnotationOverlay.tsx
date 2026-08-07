@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Stage, Layer, Rect as KRect, Ellipse as KEllipse, Line as KLine, Group, Text as KText, Path as KPath, Image as KImage } from 'react-konva';
 import Konva from 'konva';
 import { useStore, selectAnnotationsForPage } from '@/stores';
@@ -15,7 +15,6 @@ import type {
   CalloutAnnot,
 } from '../types/annotation';
 import { newId } from '@/lib/id';
-import { MessageSquare } from 'lucide-react';
 import { BUILTIN_STAMPS } from '../stamps/StampLibrary';
 
 interface Props {

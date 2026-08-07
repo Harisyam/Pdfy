@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { Upload, Download, Save, FileText, Undo2, Redo2, Search, Type, Menu, Sun, Moon, Settings, MoreHorizontal, Printer, Image as ImageIcon, FileImage } from 'lucide-react';
+import { Upload, Save, FileText, Undo2, Redo2, Search, Sun, Moon, MoreHorizontal, Printer, Image as ImageIcon, FileImage } from 'lucide-react';
 import { printCurrentDocument, exportAllPagesAsPng } from '@/core/pdf/printDocument';
 import { useStore } from '@/stores';
 import { Button } from '@/ui/Button';

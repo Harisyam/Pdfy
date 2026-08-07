@@ -5,7 +5,6 @@ import { extractPageTextRuns, type TextRun } from './extractTextRuns';
 import { newId } from '@/lib/id';
 import type { FreeTextAnnot, ShapeAnnot } from '@/pillars/3-annotation/types/annotation';
 import { TextFormatToolbar, type TextStyle } from './TextFormatToolbar';
-import { resolveFontFromName } from '@/core/fonts/FontRegistry';
 
 interface Props {
   doc: PdfDocument;

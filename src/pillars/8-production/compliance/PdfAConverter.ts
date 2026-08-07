@@ -1,4 +1,4 @@
-import { PDFDocument, PDFName, PDFDict, PDFString, PDFNumber, PDFHexString } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFDict, PDFString } from 'pdf-lib';
 
 // Best-effort PDF/A-1b conversion.
 // - Sets PDF version, embeds standard fonts where missing, writes XMP, declares OutputIntent (sRGB).

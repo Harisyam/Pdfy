@@ -1,4 +1,4 @@
-import { PDFDocument, PDFName, PDFDict, PDFNumber, PDFString, PDFArray, PDFHexString, PDFPage } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFDict, PDFNumber, PDFString, PDFArray, PDFPage } from 'pdf-lib';
 import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
 
 // Writes each annotation as a native PDF /Annot dictionary attached to its page.

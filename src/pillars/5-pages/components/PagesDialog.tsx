@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Dialog } from '@/ui/Dialog';
 import { Button } from '@/ui/Button';
 import { useStore } from '@/stores';
-import { splitByRanges, splitEveryN } from '../operations/PageSplitter';
+import { splitEveryN } from '../operations/PageSplitter';
 import { mergeDocuments } from '../operations/DocumentMerger';
 import { exportCurrentDocument } from '@/core/pdf/exportDocument';
-import { Scissors, Combine, FileInput } from 'lucide-react';
+import { Scissors, Combine } from 'lucide-react';
 
 type Mode = 'split' | 'merge';
 

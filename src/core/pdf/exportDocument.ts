@@ -1,9 +1,8 @@
-import { PDFDocument, PDFName, degrees, rgb, StandardFonts, PDFRef } from 'pdf-lib';
+import { PDFDocument, PDFName, degrees, rgb, StandardFonts } from 'pdf-lib';
 import { useStore } from '@/stores';
 import type { AnyAnnotation } from '@/pillars/3-annotation/types/annotation';
 import { BUILTIN_STAMPS } from '@/pillars/3-annotation/stamps/StampLibrary';
 import { writeNativeAnnotation } from './writeNativeAnnots';
-import { embedFont } from '@/core/fonts/FontRegistry';
 import { applyTextEdits } from './replaceTextInStream';
 
 export interface ExportOptions {
