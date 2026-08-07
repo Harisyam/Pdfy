@@ -219,13 +219,21 @@ export function useKeyboardShortcuts() {
             return;
           }
         }
+        // These four keys also scroll the viewport natively. Without
+        // preventDefault the browser's scroll lands *on top of* our page jump,
+        // so one PageDown advanced two pages (and Home/End jumped past the
+        // target) by an amount that varied with zoom.
         if (e.key === 'PageDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
           state.goToPage(state.viewport.currentPage + 1);
         } else if (e.key === 'PageUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
           state.goToPage(state.viewport.currentPage - 1);
         } else if (e.key === 'Home') {
+          e.preventDefault();
           state.goToPage(0);
         } else if (e.key === 'End') {
+          e.preventDefault();
           state.goToPage((state.doc?.pageOrder.length ?? 1) - 1);
         } else if (e.key.toLowerCase() === 'v') state.setActiveTool('select');
         else if (e.key.toLowerCase() === 'h') state.setActiveTool('hand');
