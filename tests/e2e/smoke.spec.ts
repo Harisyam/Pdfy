@@ -16,6 +16,56 @@ test.describe('smoke', () => {
     await page.screenshot({ path: 'test-results/01-home.png', fullPage: true });
   });
 
+  test('a11y: home file-open controls are named, reachable and fire once', async ({ page }) => {
+    await page.goto('/');
+
+    // Both visible open controls expose an accessible name, and the decorative
+    // upload icons are hidden from the a11y tree.
+    const openButtons = page.getByRole('button', { name: 'Open PDF file' });
+    await expect(openButtons).toHaveCount(2);
+
+    // Every aria-describedby must point at an element that exists — a dangling
+    // IDREF is silently dropped, so the description never reaches the user.
+    const dangling = await page.evaluate(() =>
+      [...document.querySelectorAll('[aria-describedby]')]
+        .flatMap((el) => el.getAttribute('aria-describedby')!.split(/\s+/))
+        .filter((id) => !document.getElementById(id))
+    );
+    expect(dangling).toEqual([]);
+
+    // The dropzone must not be an interactive control: it wraps a real button,
+    // and role="button" on the wrapper both nests interactive elements and makes
+    // the heading and privacy copy presentational.
+    const dropzone = page.getByTestId('home-dropzone');
+    await expect(dropzone).not.toHaveAttribute('role', 'button');
+    await expect(page.getByRole('heading', { name: 'Drop your PDF here' })).toBeVisible();
+    await expect(
+      dropzone.getByText('Everything runs locally in your browser.', { exact: false })
+    ).toBeVisible();
+
+    // Keyboard users can reach and activate an open-file control (issue #8).
+    await page.evaluate(() => {
+      const input = document.querySelector<HTMLInputElement>('#home-file-input')!;
+      (window as { __opens?: number }).__opens = 0;
+      input.addEventListener(
+        'click',
+        (e) => {
+          (window as { __opens?: number }).__opens!++;
+          e.preventDefault();
+        },
+        true
+      );
+    });
+    await page.getByRole('button', { name: 'Open PDF file' }).first().focus();
+    await page.keyboard.press('Enter');
+    // Exactly once: a nested-interactive wrapper would bubble and double-fire.
+    expect(await page.evaluate(() => (window as { __opens?: number }).__opens)).toBe(1);
+
+    // ...and a mouse click on the button inside the dropzone also fires once.
+    await page.getByRole('button', { name: 'Open PDF file' }).nth(1).click();
+    expect(await page.evaluate(() => (window as { __opens?: number }).__opens)).toBe(2);
+  });
+
   test('open fixture, render pages, exercise zoom & navigation', async ({ page }) => {
     await page.goto('/');
     const fileInputs = await page.locator('input[type=file]').all();

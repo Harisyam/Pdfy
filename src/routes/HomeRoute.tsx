@@ -123,10 +123,18 @@ export function HomeRoute() {
               your device.
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="primary" onClick={() => fileRef.current?.click()} disabled={busy} className="h-11 px-5 text-[14px]">
-                <Upload size={16} /> {busy ? 'Loading…' : 'Open file'}
+              <Button
+                variant="primary"
+                onClick={() => fileRef.current?.click()}
+                disabled={busy}
+                className="h-11 px-5 text-[14px]"
+                aria-label={busy ? 'Loading PDF' : 'Open PDF file'}
+              >
+                <Upload size={16} aria-hidden="true" /> {busy ? 'Loading…' : 'Open file'}
               </Button>
-              <span className="text-[12px] text-ink-400">or drag &amp; drop anywhere</span>
+              <span className="text-[12px] text-ink-400" id="home-file-hint">
+                or drag &amp; drop anywhere
+              </span>
             </div>
             <div className="text-[11px] text-ink-500">
               Supported: PDF 1.4 – 2.0 • Up to ~500 MB on desktop browsers • No account required
@@ -140,14 +148,15 @@ export function HomeRoute() {
             }`}
             data-testid="home-dropzone"
           >
-            <div className="mx-auto mb-4 grid place-items-center w-20 h-20 rounded-2xl bg-gradient-to-br from-accent-500/30 to-fuchsia-500/30 border border-accent-500/40 shadow-lg shadow-accent-500/20">
+            <div className="mx-auto mb-4 grid place-items-center w-20 h-20 rounded-2xl bg-gradient-to-br from-accent-500/30 to-fuchsia-500/30 border border-accent-500/40 shadow-lg shadow-accent-500/20" aria-hidden="true">
               <FileText size={36} className="text-accent-300" />
             </div>
             <h2 className="text-xl font-semibold text-ink-50 mb-2">Drop your PDF here</h2>
-            <p className="text-ink-300 text-[13px] mb-5">
+            <p id="home-dropzone-desc" className="text-ink-300 text-[13px] mb-5">
               Everything runs locally in your browser. Your file never leaves your device.
             </p>
             <input
+              id="home-file-input"
               ref={fileRef}
               type="file"
               accept="application/pdf"
@@ -158,8 +167,15 @@ export function HomeRoute() {
                 e.target.value = '';
               }}
             />
-            <Button variant="primary" onClick={() => fileRef.current?.click()} disabled={busy} className="h-10 px-5">
-              <Upload size={14} /> {busy ? 'Loading…' : 'Open file'}
+            <Button
+              variant="primary"
+              onClick={() => fileRef.current?.click()}
+              disabled={busy}
+              className="h-10 px-5"
+              aria-label={busy ? 'Loading PDF' : 'Open PDF file'}
+              aria-describedby="home-dropzone-desc"
+            >
+              <Upload size={14} aria-hidden="true" /> {busy ? 'Loading…' : 'Open file'}
             </Button>
           </div>
         </div>
