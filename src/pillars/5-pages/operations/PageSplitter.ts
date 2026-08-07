@@ -11,8 +11,15 @@ export interface SplitRange {
 
 export async function splitByRanges(srcBytes: Uint8Array | ArrayBuffer, ranges: SplitRange[]): Promise<Array<{ name: string; blob: Blob }>> {
   const src = await PDFDocument.load(srcBytes, { ignoreEncryption: true });
+  const total = src.getPageCount();
   const out: Array<{ name: string; blob: Blob }> = [];
   for (const r of ranges) {
+    if (!Number.isInteger(r.from) || !Number.isInteger(r.to) || r.from < 1 || r.to < r.from) {
+      throw new RangeError(`invalid page range ${r.from}-${r.to}`);
+    }
+    if (r.to > total) {
+      throw new RangeError(`page range ${r.from}-${r.to} exceeds document page count ${total}`);
+    }
     const dst = await PDFDocument.create();
     const indices: number[] = [];
     for (let p = r.from; p <= r.to; p++) indices.push(p - 1);
@@ -25,8 +32,14 @@ export async function splitByRanges(srcBytes: Uint8Array | ArrayBuffer, ranges: 
 }
 
 export async function splitEveryN(srcBytes: Uint8Array | ArrayBuffer, pagesPerFile: number, baseName: string): Promise<Array<{ name: string; blob: Blob }>> {
+  if (!Number.isInteger(pagesPerFile) || pagesPerFile < 1) {
+    throw new RangeError(`pagesPerFile must be a positive integer, got ${pagesPerFile}`);
+  }
   const src = await PDFDocument.load(srcBytes, { ignoreEncryption: true });
   const total = src.getPageCount();
+  if (total === 0) {
+    return [];
+  }
   const ranges: SplitRange[] = [];
   let i = 1;
   let part = 1;
