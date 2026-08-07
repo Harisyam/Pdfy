@@ -3,6 +3,7 @@ import { useStore } from '@/stores';
 import { PageRenderer } from '../rendering/PageRenderer';
 import { TextLayer } from '../rendering/TextLayerBuilder';
 import { useFitZoom } from '../hooks/useFitZoom';
+import { pickCurrentPage } from '../utils/pickCurrentPage';
 import { AnnotationOverlay } from '@/pillars/3-annotation/overlay/AnnotationOverlay';
 import { TextSelectionHighlight } from '@/pillars/3-annotation/overlay/TextSelectionHighlight';
 import { FormFieldsOverlay } from '@/pillars/4-forms/builder/FormFieldsOverlay';
@@ -195,20 +196,16 @@ export function ContinuousViewport({ doc }: { doc: PdfDocument }) {
       }
       if (first !== -1) {
         setVisibleRange([first, last]);
-        // current page = the one whose center is closest to viewport center
-        const viewCenter = mode === 'continuousH' ? (left + right) / 2 : (top + bottom) / 2;
-        let bestIdx = first;
-        let bestDist = Infinity;
-        for (let i = first; i <= last; i++) {
-          const p = layout[i]!;
-          const center = mode === 'continuousH' ? p.left + p.w / 2 : p.top + p.h / 2;
-          const d = Math.abs(center - viewCenter);
-          if (d < bestDist) {
-            bestDist = d;
-            bestIdx = i;
-          }
-        }
-        goToPage(bestIdx);
+        // Current page = the one occupying the most of the viewport. See
+        // pickCurrentPage for why nearest-centre is wrong for pages taller than
+        // the viewport (it fights the programmatic-scroll effect below).
+        const viewStart = mode === 'continuousH' ? left : top;
+        const viewEnd = mode === 'continuousH' ? right : bottom;
+        const boxes = layout.map((p) =>
+          mode === 'continuousH' ? { start: p.left, size: p.w } : { start: p.top, size: p.h }
+        );
+        const bestIdx = pickCurrentPage(boxes, viewStart, viewEnd);
+        if (bestIdx !== -1) goToPage(bestIdx);
       }
     };
     onScroll();

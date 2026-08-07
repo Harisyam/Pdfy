@@ -25,6 +25,45 @@ test.describe('pillar coverage', () => {
     await expect(page.getByTestId('statusbar')).toContainText('Page 2 of 5');
   });
 
+  // Regression: these keys scroll the viewport natively as well as driving
+  // goToPage. Without preventDefault the native scroll stacked on top of the
+  // jump, so one PageDown advanced two pages by a zoom-dependent amount — which
+  // made the test above pass or fail depending on which test ran before it.
+  test('viewport: each Page Down advances exactly one page', async ({ page }) => {
+    await page.locator('body').click();
+    for (const expected of [2, 3, 4, 5]) {
+      await page.keyboard.press('PageDown');
+      await expect(page.getByTestId('statusbar')).toContainText(`Page ${expected} of 5`);
+    }
+  });
+
+  test('viewport: Page Up steps back one page at a time', async ({ page }) => {
+    await page.locator('body').click();
+    await page.keyboard.press('End');
+    await expect(page.getByTestId('statusbar')).toContainText('Page 5 of 5');
+    for (const expected of [4, 3, 2, 1]) {
+      await page.keyboard.press('PageUp');
+      await expect(page.getByTestId('statusbar')).toContainText(`Page ${expected} of 5`);
+    }
+  });
+
+  test('viewport: Home and End jump to the first and last page', async ({ page }) => {
+    await page.locator('body').click();
+    await page.keyboard.press('End');
+    await expect(page.getByTestId('statusbar')).toContainText('Page 5 of 5');
+    await page.keyboard.press('Home');
+    await expect(page.getByTestId('statusbar')).toContainText('Page 1 of 5');
+  });
+
+  test('viewport: navigation clamps at both ends', async ({ page }) => {
+    await page.locator('body').click();
+    await page.keyboard.press('PageUp');
+    await expect(page.getByTestId('statusbar')).toContainText('Page 1 of 5');
+    await page.keyboard.press('End');
+    await page.keyboard.press('PageDown');
+    await expect(page.getByTestId('statusbar')).toContainText('Page 5 of 5');
+  });
+
   test('pillar 3: highlight tool then ink tool toggles', async ({ page }) => {
     await page.locator('[data-tool="highlight"]').click();
     await expect(page.locator('[data-tool="highlight"][aria-pressed="true"]')).toBeVisible();
