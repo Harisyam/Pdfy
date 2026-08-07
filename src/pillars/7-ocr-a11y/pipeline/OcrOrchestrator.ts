@@ -3,10 +3,45 @@ import type { PdfDocument } from '@/core/pdf/PdfDocument';
 import { useStore } from '@/stores';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
-interface RecognizedWord {
+export interface RecognizedWord {
   text: string;
   bbox: { x0: number; y0: number; x1: number; y1: number };
   confidence: number;
+}
+
+/**
+ * Flattens tesseract.js's nested recognition result into a flat word list.
+ *
+ * Up to v5 the result carried a flat `data.words` array. From v6 onward word
+ * output is opt-in (`{ blocks: true }`, see `recognizePage`) and arrives nested
+ * as blocks → paragraphs → lines → words, so this walk replaces what used to be
+ * a single property read.
+ *
+ * Every level is defensive: `blocks` is typed `Block[] | null` and is null
+ * whenever word output was not requested, and a page that recognises no text
+ * yields empty arrays rather than absent ones on some builds.
+ *
+ * Exported separately from `recognizePage` so it can be tested without a real
+ * OCR engine, language pack or network access.
+ */
+export function flattenRecognizedWords(blocks: unknown): RecognizedWord[] {
+  if (!Array.isArray(blocks)) return [];
+  const words: RecognizedWord[] = [];
+  for (const block of blocks) {
+    for (const paragraph of block?.paragraphs ?? []) {
+      for (const line of paragraph?.lines ?? []) {
+        for (const word of line?.words ?? []) {
+          if (!word) continue;
+          words.push({
+            text: word.text ?? '',
+            bbox: word.bbox,
+            confidence: word.confidence ?? 0,
+          });
+        }
+      }
+    }
+  }
+  return words;
 }
 
 interface PageRecognition {
@@ -47,13 +82,12 @@ export async function recognizePage(doc: PdfDocument, pageIndex: number, lang: s
   const setJob = useStore.getState().setOcrJob;
   setJob(pageIndex, { state: 'running', progress: 0.5 });
   const worker = await ensureWorker(lang);
-  const result = await worker.recognize(canvas);
+  // `blocks` must be requested explicitly: tesseract.js defaults it to false
+  // from v6 onward, and without it `data.blocks` comes back null and the
+  // invisible text layer below would silently be written with no words.
+  const result = await worker.recognize(canvas, undefined, { blocks: true });
   setJob(pageIndex, { state: 'done', progress: 1, text: result.data.text });
-  const words: RecognizedWord[] = (result.data.words ?? []).map((w: any) => ({
-    text: w.text,
-    bbox: w.bbox,
-    confidence: w.confidence,
-  }));
+  const words = flattenRecognizedWords(result.data.blocks);
   return { pageIndex, words, rasterWidth: canvas.width, rasterHeight: canvas.height, text: result.data.text };
 }
 
